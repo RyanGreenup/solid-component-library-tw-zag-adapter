@@ -10,6 +10,7 @@
     {
       "label": "The Zag adapter packages and the ECharts charts target Solid 2, while the TUI component kit is pinned to Solid 1; their Solid peer ranges cannot agree.",
       "packages": [
+        "@ryangreenup/diagram",
         "@ryangreenup/echarts",
         "@ryangreenup/tanstack-solid",
         "@ryangreenup/zag-framework-adapter-datatable",

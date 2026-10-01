@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@ryangreenup/design-system": "workspace:*",
+    "@ryangreenup/diagram": "workspace:*",
     "@ryangreenup/echarts": "workspace:*",
     "@ryangreenup/zag-framework-adapter-button": "workspace:*",
     "@ryangreenup/zag-framework-adapter-datatable": "workspace:*",
