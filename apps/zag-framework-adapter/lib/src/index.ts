@@ -1,17 +1,16 @@
 /**
- * START HERE. This file is the one seam between Solid components and Zag.
+ * START HERE. This file is the package's whole public surface, and the one
+ * seam between Solid components and Zag.
  *
- * A component imports `createZag` from this package and nothing from
- * `@zag-js/core`, `@zag-js/vanilla` or `@zag-js/solid`. Which runtime runs the
- * machines is decided on the first export line below, so a swap is a one-line
- * change.
+ * A component imports `createZag` from this package and its machines from
+ * their own `@zag-js/*` packages. It never imports a Zag runtime
+ * (`@zag-js/vanilla`, `@zag-js/solid`), so how machines are run is decided
+ * here and nowhere else.
  *
  * Reading order:
  * 1. this file, for what a component may use;
- * 2. `vanilla.ts`, where the body of `createZag` lists the flow step by step;
- * 3. `tests/adapter-contract.test.tsx`, the ten clauses any runtime must pass.
+ * 2. `createZag` at the bottom of `vanilla.ts`, for the flow;
+ * 3. `tests/adapter-contract.test.tsx`, the ten clauses the adapter must pass.
  */
 export { createZag } from "./vanilla.js";
 export type { Connect, ZagProps } from "./vanilla.js";
-export { cssObject, normalizeProps, toSolidProps } from "./normalize-props.js";
-export type { PropTypes } from "./normalize-props.js";

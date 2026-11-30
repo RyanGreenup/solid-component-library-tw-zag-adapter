@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { cssObject, toSolidProps } from "../src/index.js";
+import { cssObject, toSolidProps } from "../src/normalize-props.js";
 
 vi.setConfig({ testTimeout: 5000 });
 

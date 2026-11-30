@@ -10,6 +10,9 @@ type PropTypes = JSX.IntrinsicElements & {
   style: JSX.CSSProperties;
 };
 
+/** The normalizer a machine's `connect` takes, typed for Solid. */
+type Normalize = NormalizeProps<PropTypes>;
+
 type Dict = Record<string, unknown>;
 type CssObject = Record<string, number | string>;
 
@@ -126,8 +129,7 @@ const toSolidProps = (props: Dict): Dict => {
 };
 
 /** The normalizer handed to every machine's `connect`. */
-const normalizeProps: NormalizeProps<PropTypes> =
-  createNormalizer<PropTypes>(toSolidProps);
+const normalizeProps: Normalize = createNormalizer<PropTypes>(toSolidProps);
 
 export { cssObject, normalizeProps, toSolidProps };
-export type { PropTypes };
+export type { Normalize, PropTypes };

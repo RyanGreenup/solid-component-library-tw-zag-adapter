@@ -12,15 +12,15 @@ import {
 
 import type { Connect, ZagProps } from "../../src/index.js";
 
-import { normalizeProps } from "../../src/index.js";
+import { normalizeProps } from "../../src/normalize-props.js";
 
 /**
  * `createZag` on Zag's official Solid adapter, `@zag-js/solid`.
  *
- * Not part of the library: kept so adapter-contract.test.tsx can hold it to
- * the same clauses as the vanilla adapter. Its gaps in 2.0.0-next.4 are listed
- * there, each with its reason. Delete the vanilla adapter if this one comes
- * to pass every clause.
+ * Not part of the library, and not a runtime a component can choose: it is
+ * kept only so adapter-contract.test.tsx can hold it to the same clauses as
+ * the library's adapter. Its gaps in 2.0.0-next.4 are listed there, each with
+ * its reason.
  *
  * @param machine - The machine definition from a `@zag-js/*` package.
  * @param connect - The same package's `connect`.

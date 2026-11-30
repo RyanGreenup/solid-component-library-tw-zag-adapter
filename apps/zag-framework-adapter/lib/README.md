@@ -16,8 +16,8 @@ return <button {...api.getRootProps()}>{props.children}</button>;
 
 ```text
 src/
-  index.ts            START HERE. The one seam: what a component may import.
-  vanilla.ts          createZag. Its body lists the flow, one step per pipe.
+  index.ts            START HERE. The whole public surface: createZag and its types.
+  vanilla.ts          createZag. It owns all of the adapter's mutable state.
   normalize-props.ts  Zag's React-style prop names to Solid's. Pure.
 tests/
   adapter-contract.test.tsx  The ten-clause contract, run against two adapters.
@@ -37,15 +37,29 @@ tests/
 2. `createZag` at the bottom of `src/vanilla.ts`, for the flow.
 3. `tests/adapter-contract.test.tsx`, for what the adapter must guarantee.
 
-## One call, by type
+## How createZag is built
 
-```text
-Accessor<ZagProps<S>>    the caller's props
-  to PropsPipe<S>        pipe 1: live inside a tracking scope, committed outside
-  to MachineRef<S>       pipe 3a: the one VanillaMachine, built in a memo
-  to Accessor<number>    pipes 3b and 2a: start, sync, stop; a version per publish
-  to Store<Api>          pipe 2b: connect(), reconciled by createProjection
+`createZag` is three pipes in one function: props in, lifecycle, state out. It
+owns the adapter's only mutable state, two values:
+
+```ts
+/** Which call Solid is making into the machine right now. */
+type Phase = "idle" | "starting" | "stopping" | "syncing";
+
+/** Where the machine is in its life. */
+type Run<S> =
+  | { status: "built" }
+  | { status: "running"; committed: InputProps<S>; vm: VanillaMachine<S> };
 ```
+
+Three decisions read them:
+
+- a callback prop flushes after it returns only when the phase is `idle`;
+- a machine publish counts as news unless the phase is `syncing`;
+- an untracked props read gets `run.committed`, and throws while `built`.
+
+The helpers `createZag` calls (wrapping callbacks, building the machine once,
+projecting the API) take values and own nothing.
 
 ## The contract
 
@@ -58,14 +72,19 @@ which are asserted, not skipped:
   marked as expected to fail);
 - a watched prop change raises `EFFECT_RELAY_TEAR` (the test requires it).
 
-If an upstream release closes a gap, its test turns red. When the official
-adapter passes every clause, delete `vanilla.ts` and export the official one.
+If an upstream release closes a gap, its test turns red. The official adapter is
+not a runtime a component can choose: it lives in `tests/support` only. If it
+ever passes every clause, this package has no reason left to exist.
 
 ## What enforces the shape
 
 `tests/structure.test.ts` holds the rules no type can express:
 
-- only `vanilla.ts` imports `@zag-js/vanilla` or `@zag-js/solid`;
+- every `@zag-js` package is imported by exactly one file in `src`: `core` and
+  `vanilla` by `vanilla.ts`, `types` by `normalize-props.ts`. A new package
+  fails the test until it is given a home, so an upstream move or rename touches
+  one file;
+- the package's runtime exports are exactly `createZag`;
 - no file under `src` calls `untrack`;
 - every `@zag-js/*` entry in the workspace catalog is one exact version;
 - `VanillaMachine` still has `start`, `stop`, `updateProps`, `subscribe` and
