@@ -257,6 +257,12 @@ catalogs:
     '@zag-js/core':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
+    '@zag-js/dialog':
+      specifier: 2.0.0-next.4
+      version: 2.0.0-next.4
+    '@zag-js/presence':
+      specifier: 2.0.0-next.4
+      version: 2.0.0-next.4
     '@zag-js/solid':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
@@ -1028,9 +1034,64 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
+  apps/zag-framework-adapter/dialog:
+    dependencies:
+      '@ryangreenup/zag-framework-adapter-lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@zag-js/dialog':
+        specifier: 'catalog:'
+        version: 2.0.0-next.4
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/diagnostics':
+        specifier: catalog:solid2
+        version: 2.0.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vitest@5.1.2)
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      jsdom:
+        specifier: 'catalog:'
+        version: 30.1.3
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   apps/zag-framework-adapter/lib:
     dependencies:
       '@zag-js/core':
+        specifier: 'catalog:'
+        version: 2.0.0-next.4
+      '@zag-js/presence':
         specifier: 'catalog:'
         version: 2.0.0-next.4
       '@zag-js/types':
@@ -4805,11 +4866,32 @@ packages:
   '@zag-js/anatomy@2.0.0-next.4':
     resolution: {integrity: sha512-uq84ASdEh3iinTmOg9kHKHI/qF0qpPls24xLrfqvy/w/YXBvBbrOwAi3ZtxaaRHItC+j4+V9b0YdgoqUvlWmfA==}
 
+  '@zag-js/aria-hidden@2.0.0-next.4':
+    resolution: {integrity: sha512-raFCRU3ovh+oTJJ1JLViCzXqwrXl4MBzaXDg2ZMfJHYPQq/xj9TPiEmX50Sa55DY5u5a22V0ZQCQoMIGRnpgAw==}
+
   '@zag-js/core@2.0.0-next.4':
     resolution: {integrity: sha512-h8AHt6pFc8M6V9ErE+6bqy9yTylr20U+2r46qHmuvZF3hCyCdb1p8pGUvGIVmbAA0YwEtQGVU4xr65Tyl+Xikg==}
 
+  '@zag-js/dialog@2.0.0-next.4':
+    resolution: {integrity: sha512-smH3/EBA+W6hxUF4xtPikZrd/1rHB/fG86ZgCnwKudYUEadpfgBgoHvw8bld/G/DljBh5bSjqlhUssQAYTHPGg==}
+
+  '@zag-js/dismissable@2.0.0-next.4':
+    resolution: {integrity: sha512-wbNWFBWzeXseYdfIDuWw/nwk1kY5smmhj91Cj1u+ZhA/lfZh9F5CvIxhNJGnytmvs99cu+LjkTftl4opHaSq7Q==}
+
   '@zag-js/dom-query@2.0.0-next.4':
     resolution: {integrity: sha512-PS/RcCu+X2rdjsh7+BoHZRurZhJCsrpOPeKFw5knooP3yoQW4YegYINebe6r+lcTXdMh7GegjbgjTgZz60GPXg==}
+
+  '@zag-js/focus-trap@2.0.0-next.4':
+    resolution: {integrity: sha512-aWft6N+y/hWOCPoCLnSsJcUhxlm5//VOzx94qyeFVZcviF4lgQa/1ONNaILPrFT9AqnZXw0L+9WvJWCK5KTTdw==}
+
+  '@zag-js/interact-outside@2.0.0-next.4':
+    resolution: {integrity: sha512-NeP5iRMta58NIS97fcDxUxdTorJiJVaIX+osislsZiWzsibiKIABrnNbvmDavYiNYmRGzWqNrrloLoCM7lA4IQ==}
+
+  '@zag-js/presence@2.0.0-next.4':
+    resolution: {integrity: sha512-o7WZHhBVS0i+bP2EnNfrC6RdMrtszu0hq4EPdEq5O+ur3HthJ8MzOb5wT+H6fkmVIcevxSjR9iIbvps1EXxBoA==}
+
+  '@zag-js/remove-scroll@2.0.0-next.4':
+    resolution: {integrity: sha512-5nCDNsCxzysUioWTNuNtdkPRDLfUwOGSyHyC4qe7/38kTFjWFuNF7/QBzYapL6D/Oad9fLD8GeEMPAQI+ZmisA==}
 
   '@zag-js/solid@2.0.0-next.4':
     resolution: {integrity: sha512-ht8wyIX1gFnWIQQNn6+FGQ5xVsSD4dYmdMH0NIn48Eao7kIHMe9OLehOKeJiFJUB7oNYDb76/+Q2qb0kuuw0cw==}
@@ -10966,14 +11048,55 @@ snapshots:
 
   '@zag-js/anatomy@2.0.0-next.4': {}
 
+  '@zag-js/aria-hidden@2.0.0-next.4':
+    dependencies:
+      '@zag-js/dom-query': 2.0.0-next.4
+
   '@zag-js/core@2.0.0-next.4':
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
       '@zag-js/utils': 2.0.0-next.4
 
+  '@zag-js/dialog@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/aria-hidden': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dismissable': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/focus-trap': 2.0.0-next.4
+      '@zag-js/remove-scroll': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
+  '@zag-js/dismissable@2.0.0-next.4':
+    dependencies:
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/interact-outside': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
   '@zag-js/dom-query@2.0.0-next.4':
     dependencies:
       '@zag-js/types': 2.0.0-next.4
+
+  '@zag-js/focus-trap@2.0.0-next.4':
+    dependencies:
+      '@zag-js/dom-query': 2.0.0-next.4
+
+  '@zag-js/interact-outside@2.0.0-next.4':
+    dependencies:
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
+  '@zag-js/presence@2.0.0-next.4':
+    dependencies:
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+
+  '@zag-js/remove-scroll@2.0.0-next.4':
+    dependencies:
+      '@zag-js/dom-query': 2.0.0-next.4
 
   '@zag-js/solid@2.0.0-next.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
     dependencies:

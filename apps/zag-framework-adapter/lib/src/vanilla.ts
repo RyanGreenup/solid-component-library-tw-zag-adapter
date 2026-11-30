@@ -62,6 +62,15 @@ type Phase = "idle" | "starting" | "stopping" | "syncing";
 /**
  * Where the machine is in its life. Committed props, the props as of the last
  * committed render, exist only once it runs.
+ *
+ * One decision reads it: which props an untracked read gets.
+ * - `running`: the committed ones. The reader is the machine's own imperative
+ *   code (an event handler, a queued transition), which must not see props
+ *   that have not rendered.
+ * - `built`: the live ones. The machine has not started and ignores events,
+ *   so the only possible reader is the caller, using the API before the first
+ *   commit (from a component's setup code, or on the server, where effects
+ *   never run). Nothing older exists to give it.
  */
 type Run<S extends MachineSchema> =
   | { committed: InputProps<S>; status: "running"; vm: VanillaMachine<S> }
@@ -114,27 +123,6 @@ const createMachineOnce = <S extends MachineSchema>(
   createMemo<VanillaMachine<S>>(
     (existing) => existing ?? new VanillaMachine(machine, readProps),
   );
-
-/**
- * The props for the machine's own imperative code (event handlers, queued
- * transitions): those of the last committed render.
- *
- * @param run - Where the machine is in its life.
- * @returns The committed props.
- * @throws If the machine has not started. Zag ignores events until `start`,
- *   and its constructor runs inside a memo, so nothing reads props untracked
- *   that early; if something does, that is a bug to report, not to hide.
- */
-const committedProps = <S extends MachineSchema>(
-  run: Run<S>,
-): InputProps<S> => {
-  if (run.status === "built") {
-    throw new Error(
-      "createZag: the machine read its props outside a tracking scope before it started.",
-    );
-  }
-  return run.committed;
-};
 
 /**
  * Turn the API objects `connect` builds into one store. `connect` returns a
@@ -216,7 +204,7 @@ const createZag = <S extends MachineSchema, Api extends object>(
       wrapHandlers({ id, ...props() }, flushIfIdle) as InputProps<S>,
   );
   const readProps = (): InputProps<S> =>
-    getObserver() ? current() : committedProps(run);
+    getObserver() || run.status === "built" ? current() : run.committed;
 
   // Lifecycle. Start after the first commit. On a props change, an empty
   // update makes the machine publish and so re-check the props it watches.

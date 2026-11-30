@@ -16,12 +16,14 @@ return <button {...api.getRootProps()}>{props.children}</button>;
 
 ```text
 src/
-  index.ts            START HERE. The whole public surface: createZag and its types.
+  index.ts            START HERE. The whole public surface: createZag, createPresence.
   vanilla.ts          createZag. It owns all of the adapter's mutable state.
   normalize-props.ts  Zag's React-style prop names to Solid's. Pure.
+  presence.ts         createPresence: keeps content mounted while it animates out.
 tests/
-  adapter-contract.test.tsx  The ten-clause contract, run against two adapters.
+  adapter-contract.test.tsx  The eleven-clause contract, run against two adapters.
   normalize-props.test.ts    Unit tests for the prop translation.
+  presence.test.tsx          Mounting, hiding and unmounting around an exit.
   toggle.test.tsx            A real machine on a real element.
   toggle.fixture.tsx         The reference caller: a Toggle on createZag.
   structure.test.ts          Guards for the rules no type can express.
@@ -56,17 +58,19 @@ Three decisions read them:
 
 - a callback prop flushes after it returns only when the phase is `idle`;
 - a machine publish counts as news unless the phase is `syncing`;
-- an untracked props read gets `run.committed`, and throws while `built`.
+- an untracked props read gets `run.committed` once `running`. While `built` it
+  gets the live props: the machine has not started, so the only reader is the
+  caller using the API before the first commit.
 
 The helpers `createZag` calls (wrapping callbacks, building the machine once,
 projecting the API) take values and own nothing.
 
 ## The contract
 
-`tests/adapter-contract.test.tsx` states ten clauses and runs each one against
-both adapters, under Solid's dev diagnostics guard. The vanilla adapter passes
-all ten. The official `@zag-js/solid` adapter, at `2.0.0-next.4`, has two gaps,
-which are asserted, not skipped:
+`tests/adapter-contract.test.tsx` states eleven clauses and runs each one
+against both adapters, under Solid's dev diagnostics guard. The vanilla adapter
+passes all eleven. The official `@zag-js/solid` adapter, at `2.0.0-next.4`, has
+two gaps, which are asserted, not skipped:
 
 - events sent in one task do not each see the parent's answer (the test is
   marked as expected to fail);
@@ -81,10 +85,10 @@ ever passes every clause, this package has no reason left to exist.
 `tests/structure.test.ts` holds the rules no type can express:
 
 - every `@zag-js` package is imported by exactly one file in `src`: `core` and
-  `vanilla` by `vanilla.ts`, `types` by `normalize-props.ts`. A new package
-  fails the test until it is given a home, so an upstream move or rename touches
-  one file;
-- the package's runtime exports are exactly `createZag`;
+  `vanilla` by `vanilla.ts`, `types` by `normalize-props.ts`, `presence` by
+  `presence.ts`. A new package fails the test until it is given a home, so an
+  upstream move or rename touches one file;
+- the package's runtime exports are exactly `createZag` and `createPresence`;
 - no file under `src` calls `untrack`;
 - every `@zag-js/*` entry in the workspace catalog is one exact version;
 - `VanillaMachine` still has `start`, `stop`, `updateProps`, `subscribe` and

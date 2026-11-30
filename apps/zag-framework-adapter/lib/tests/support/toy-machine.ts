@@ -9,6 +9,10 @@ import { createMachine } from "@zag-js/core";
  * - `disabled`: a prop the machine reads on demand;
  * - `max`: a prop the machine watches, and reacts to when it changes.
  *
+ * `remaining` goes through Zag's `computed`, and `isAtMax` reads props when
+ * it is called, not when the API is built: the two other ways a `connect`
+ * reaches props.
+ *
  * It has no DOM, so the adapter contract can be tested without rendering.
  */
 interface CounterProps {
@@ -28,6 +32,7 @@ type CounterEvent = { type: "INCREMENT" } | { type: "SET"; value: number };
 
 interface CounterSchema {
   action: "clampToMax" | "increment" | "setValue";
+  computed: { remaining: number };
   context: { value: number };
   defaultPropKey: "defaultValue" | "disabled" | "max";
   event: CounterEvent;
@@ -41,7 +46,11 @@ interface CounterApi {
   /** The id the adapter gave this instance. */
   readonly id: string | undefined;
   increment: () => void;
+  /** Reads the props when called. */
+  isAtMax: () => boolean;
   readonly max: number;
+  /** How far the value is below `max`. */
+  readonly remaining: number;
   setValue: (value: number) => void;
   readonly value: number;
 }
@@ -49,6 +58,9 @@ interface CounterApi {
 const DEFAULT_MAX = 100;
 
 const machine: Machine<CounterSchema> = createMachine<CounterSchema>({
+  computed: {
+    remaining: ({ context, prop }) => prop("max") - context.get("value"),
+  },
   context: ({ bindable, prop }) => ({
     value: bindable<number>(() => ({
       defaultValue: prop("defaultValue"),
@@ -111,7 +123,9 @@ const connect = (service: Service<CounterSchema>): CounterApi => ({
   increment: () => {
     service.send({ type: "INCREMENT" });
   },
+  isAtMax: () => service.context.get("value") >= service.prop("max"),
   max: service.prop("max"),
+  remaining: service.computed("remaining"),
   setValue: (value) => {
     service.send({ type: "SET", value });
   },

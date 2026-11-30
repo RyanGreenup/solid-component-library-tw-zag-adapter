@@ -28,6 +28,7 @@
   },
   "dependencies": {
     "@zag-js/core": "catalog:",
+    "@zag-js/presence": "catalog:",
     "@zag-js/types": "catalog:",
     "@zag-js/vanilla": "catalog:"
   },

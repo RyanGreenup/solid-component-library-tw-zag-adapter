@@ -1,5 +1,5 @@
 /**
- * The adapter contract: ten clauses that any Zag runtime for Solid must pass.
+ * The adapter contract: eleven clauses that any Zag runtime for Solid must pass.
  * The contract is the spec for `createZag` (see notes.md, principle 5).
  *
  * Both adapters run the same clauses: the vanilla one this library exports,
@@ -63,6 +63,25 @@ const CONTRACT = {
     expect(view.queryByRole("status")?.textContent).toBe("4");
 
     view.unmount();
+  },
+
+  "an API method that reads props works before the machine starts": async (
+    adapt,
+  ) => {
+    // What a component does when it calls the API from its setup code: the
+    // first render has not committed, so the machine has not started.
+    const { api, dispose } = createCounterProbe(adapt, () => ({
+      max: 3,
+      value: 3,
+    }));
+
+    expect(api.isAtMax()).toBe(true);
+
+    await settle();
+
+    expect(api.isAtMax()).toBe(true);
+
+    dispose();
   },
 
   "builds the machine once: its state survives a prop change": async (
@@ -135,6 +154,8 @@ const CONTRACT = {
     flush();
 
     expect(api.value).toBe(7);
+    // Through Zag's `computed` as well as through a direct prop read.
+    expect(api.remaining).toBe(93);
     expect(seen.value).toStrictEqual([1, 7]);
 
     // And the machine works from the new value.
@@ -330,6 +351,8 @@ const ADAPTERS: Adapter[] = [
   },
 ];
 
+// The filter is always true. It is there to narrow `string` to `Clause`
+// without a type assertion.
 const CLAUSES = Object.keys(CONTRACT).filter(
   (clause): clause is Clause => clause in CONTRACT,
 );

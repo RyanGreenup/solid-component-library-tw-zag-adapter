@@ -8,8 +8,11 @@
       "pinVersion": "workspace:*"
     },
     {
-      "label": "The Zag adapter library targets Solid 2, while the TUI component kit is pinned to Solid 1; their Solid peer ranges cannot agree.",
-      "packages": ["@ryangreenup/zag-framework-adapter-lib"],
+      "label": "The Zag adapter packages target Solid 2, while the TUI component kit is pinned to Solid 1; their Solid peer ranges cannot agree.",
+      "packages": [
+        "@ryangreenup/zag-framework-adapter-lib",
+        "@ryangreenup/zag-framework-adapter-dialog"
+      ],
       "dependencies": ["solid-js", "@solidjs/web"],
       "dependencyTypes": ["peer"],
       "isIgnored": true
