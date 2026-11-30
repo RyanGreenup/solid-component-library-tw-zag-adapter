@@ -4,7 +4,9 @@ TypeScript CLI, library, SolidJS web apps, and a Rust-backed OpenTUI example.
 
 ## Packages
 
-- `apps/zag-framework-adapter/lib` exports reusable placeholder library functions.
+- `apps/zag-framework-adapter/lib` is the Solid 2 adapter over Zag's `VanillaMachine`
+  (`createZag`). It is a scaffold: the shape is checked and the bodies are empty.
+  Start at its README.
 - `apps/zag-framework-adapter/cli` exposes the `zag-framework-adapter-cli` command and depends on `@ryangreenup/zag-framework-adapter-lib` via `workspace:*`.
 - `apps/zag-framework-adapter-rs` is a Cargo workspace with the
   `zag_framework_adapter` library crate, a thin `cli` crate (clap, with shell

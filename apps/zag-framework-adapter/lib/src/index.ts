@@ -1,26 +1,17 @@
-export interface FormatMessageInput {
-  name: string;
-  punctuation?: string;
-}
-
 /**
- * Build the greeting that the CLI prints.
+ * START HERE. This file is the one seam between Solid components and Zag.
  *
- * @param input - Who to greet, and the punctuation to close the greeting with.
- * @returns The greeting, ready to write to stdout.
- */
-export const formatMessage = (input: FormatMessageInput): string => {
-  const { name, punctuation = "!" } = input;
-
-  return `Hello, ${name}${punctuation}`;
-};
-
-/**
- * Sum two numbers. A placeholder for real library logic, kept so the test suite
- * and the coverage thresholds have something to exercise.
+ * A component imports `createZag` from this package and nothing from
+ * `@zag-js/core`, `@zag-js/vanilla` or `@zag-js/solid`. Which runtime runs the
+ * machines is decided on the first export line below, so a swap is a one-line
+ * change.
  *
- * @param left - First addend.
- * @param right - Second addend.
- * @returns The total of both addends.
+ * Reading order:
+ * 1. this file, for what a component may use;
+ * 2. `vanilla.ts`, where the body of `createZag` lists the flow step by step;
+ * 3. `tests/adapter-contract.test.tsx`, the ten clauses any runtime must pass.
  */
-export const add = (left: number, right: number): number => left + right;
+export { createZag } from "./vanilla.js";
+export type { Connect, ZagProps } from "./vanilla.js";
+export { normalizeProps, toSolidProps } from "./normalize-props.js";
+export type { PropTypes } from "./normalize-props.js";
