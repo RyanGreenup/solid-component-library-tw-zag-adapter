@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -18,6 +18,24 @@ import {
 } from "../src/index.js";
 
 vi.setConfig({ testTimeout: 5000 });
+
+// Long enough for a dialog that was going to open or close to have done so.
+// `support/harness.ts` has the same wait, but it imports from Node.
+const nextFrame = async (): Promise<void> => {
+  // oxlint-disable-next-line promise/avoid-new -- requestAnimationFrame has no promise form
+  await new Promise<void>((resolve) => {
+    requestAnimationFrame(() => {
+      resolve();
+    });
+  });
+};
+
+const settleFrames = async (): Promise<void> => {
+  flush();
+  await nextFrame();
+  await nextFrame();
+  flush();
+};
 
 const ProfileContent = (): JSX.Element => (
   <DialogContent>
@@ -379,6 +397,70 @@ describe("dialog", () => {
     const content = await screen.findByRole("dialog", { name: "Rename" });
 
     expect(received).toStrictEqual([content]);
+  });
+
+  it("lets the caller's handler veto opening and closing", async () => {
+    render(() => (
+      <Dialog>
+        <DialogTrigger
+          onClick={(event) => {
+            event.preventDefault();
+          }}
+        >
+          Blocked
+        </DialogTrigger>
+        <DialogTrigger>Edit</DialogTrigger>
+        <DialogContent showCloseButton={false}>
+          <DialogHeader title="Unsaved" />
+          <DialogClose
+            onClick={(event) => {
+              event.preventDefault();
+            }}
+          >
+            Stay
+          </DialogClose>
+          <DialogClose>Leave</DialogClose>
+        </DialogContent>
+      </Dialog>
+    ));
+    screen.getByRole("button", { name: "Blocked" }).click();
+    await settleFrames();
+
+    expect(screen.queryByRole("dialog")).toBeNull();
+
+    screen.getByRole("button", { name: "Edit" }).click();
+    await screen.findByRole("dialog", { name: "Unsaved" });
+    screen.getByRole("button", { name: "Stay" }).click();
+    await settleFrames();
+
+    expect(screen.queryByRole("dialog", { name: "Unsaved" })).not.toBeNull();
+
+    screen.getByRole("button", { name: "Leave" }).click();
+    await vi.waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
+  });
+
+  it("takes the parts' ids from the root", async () => {
+    render(() => (
+      <Dialog ids={{ content: "profile-box", trigger: "profile-open" }}>
+        <DialogTrigger>Edit</DialogTrigger>
+        <ProfileContent />
+      </Dialog>
+    ));
+    const trigger = screen.getByRole("button", { name: "Edit" });
+    trigger.click();
+    const content = await screen.findByRole("dialog", { name: "Edit profile" });
+
+    expect({
+      content: content.id,
+      controls: trigger.getAttribute("aria-controls"),
+      trigger: trigger.id,
+    }).toStrictEqual({
+      content: "profile-box",
+      controls: "profile-box",
+      trigger: "profile-open",
+    });
   });
 
   it("renders the trigger and a close action through the render prop", async () => {
