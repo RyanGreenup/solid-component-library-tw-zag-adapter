@@ -1,3 +1,32 @@
 /** The package's whole public surface. */
-export { Dialog } from "./dialog.jsx";
-export type { DialogProps } from "./dialog.jsx";
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogOverlay,
+  DialogPositioner,
+  DialogRootProvider,
+  DialogTrigger,
+  useDialog,
+  useDialogContext,
+} from "./dialog.jsx";
+export type {
+  DialogContentProps,
+  DialogProps,
+  DialogRootProviderProps,
+  UseDialogProps,
+  UseDialogReturn,
+} from "./dialog.jsx";
+export {
+  DialogBody,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "./dialog-parts.jsx";
+export type {
+  DialogBodyProps,
+  DialogFooterProps,
+  DialogHeaderProps,
+} from "./dialog-parts.jsx";
+export type { DialogSize } from "./dialog-classes.js";

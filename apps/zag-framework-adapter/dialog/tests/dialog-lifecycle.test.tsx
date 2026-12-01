@@ -1,14 +1,17 @@
 /**
- * The dialog's controlled state round trip, and its exit from the DOM.
- *
- * Focus trapping, outside clicks and scroll lock need a real browser, which
- * this package does not have yet.
+ * The dialog's controlled state round trip and its exit from the DOM, each
+ * under the Solid diagnostics guard. `dialog.test.tsx` covers the parts.
  */
 import { fireEvent, render, within } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 
-import { Dialog } from "../src/index.js";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTrigger,
+} from "../src/index.js";
 import { settleFrames, withoutDiagnostics } from "./support/harness.js";
 
 vi.setConfig({ testTimeout: 5000 });
@@ -29,11 +32,16 @@ describe("dialog, controlled", () => {
       });
       const view = render(() => (
         <Dialog
-          onOpenChange={onOpenChange}
+          onOpenChange={(details) => {
+            onOpenChange(details.open);
+          }}
           open={open()}
-          title="Controlled dialog"
-          trigger="Open controlled dialog"
-        />
+        >
+          <DialogTrigger>Open controlled dialog</DialogTrigger>
+          <DialogContent>
+            <DialogHeader title="Controlled dialog" />
+          </DialogContent>
+        </Dialog>
       ));
       await settleFrames();
 
@@ -77,11 +85,16 @@ describe("dialog, controlled", () => {
       const onOpenChange = vi.fn<(next: boolean) => void>();
       const view = render(() => (
         <Dialog
-          onOpenChange={onOpenChange}
+          onOpenChange={(details) => {
+            onOpenChange(details.open);
+          }}
           open
-          title="Rejecting dialog"
-          trigger="Open rejecting dialog"
-        />
+        >
+          <DialogTrigger>Open rejecting dialog</DialogTrigger>
+          <DialogContent>
+            <DialogHeader title="Rejecting dialog" />
+          </DialogContent>
+        </Dialog>
       ));
       await settleFrames();
       fireEvent.keyDown(
@@ -112,7 +125,12 @@ describe("dialog, unmounted while open", () => {
 
     await withoutDiagnostics("dialog: unmounted while open", async () => {
       const view = render(() => (
-        <Dialog defaultOpen title="Leaving dialog" trigger="Open leaving" />
+        <Dialog defaultOpen>
+          <DialogTrigger>Open leaving</DialogTrigger>
+          <DialogContent>
+            <DialogHeader title="Leaving dialog" />
+          </DialogContent>
+        </Dialog>
       ));
       await settleFrames();
 
@@ -134,7 +152,12 @@ describe("dialog, uncontrolled", () => {
 
     await withoutDiagnostics("dialog: uncontrolled", async () => {
       const view = render(() => (
-        <Dialog description="Details" title="Own dialog" trigger="Open own" />
+        <Dialog>
+          <DialogTrigger>Open own</DialogTrigger>
+          <DialogContent>
+            <DialogHeader description="Details" title="Own dialog" />
+          </DialogContent>
+        </Dialog>
       ));
       await settleFrames();
 
