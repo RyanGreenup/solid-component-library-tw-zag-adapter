@@ -29,4 +29,8 @@ export type {
   DialogFooterProps,
   DialogHeaderProps,
 } from "./dialog-parts.jsx";
-export type { DialogSize } from "./dialog-classes.js";
+export {
+  dialogContentVariants,
+  dialogOverlayVariants,
+} from "./dialog-variants.js";
+export type { DialogSize } from "./dialog-variants.js";

@@ -6,32 +6,29 @@
  * no state of its own.
  *
  * The parts that only arrange content (header, body, footer) are in
- * `dialog-parts.tsx`. The look is in `dialog-classes.ts`.
+ * `dialog-parts.tsx`. The look of the scrim and the box is in
+ * `dialog-variants.ts`.
  */
 import type { Presence } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/dialog";
 
+import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import {
   createPresence,
   createZag,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { connect, machine } from "@zag-js/dialog";
+import { cn } from "cn";
 import { Show, createContext, omit, useContext } from "solid-js";
 
-import type { DialogSize } from "./dialog-classes.js";
+import type { DialogSize } from "./dialog-variants.js";
 
 import {
-  buttonClass,
-  contentBottomStickClass,
-  contentClass,
-  contentSizeClass,
-  cornerCloseClass,
-  overlayClass,
-  positionerBottomStickClass,
-  positionerClass,
-} from "./dialog-classes.js";
+  dialogContentVariants,
+  dialogOverlayVariants,
+} from "./dialog-variants.js";
 
 // Each part renders `props.children` itself and keeps it out of the spread. A
 // spread re-reads every prop when any of them changes, and the machine's props
@@ -181,7 +178,7 @@ const DialogOverlay = (props: ComponentProps<"div">): JSX.Element => {
         data-slot="dialog-overlay"
         {...rest}
         {...dialog.api.getBackdropProps()}
-        class={[overlayClass, props.class]}
+        class={cn(dialogOverlayVariants(), props.class)}
       >
         {props.children}
       </div>
@@ -204,7 +201,10 @@ const DialogPositioner = (props: ComponentProps<"div">): JSX.Element => {
       data-slot="dialog-positioner"
       {...rest}
       {...dialog.api.getPositionerProps()}
-      class={[positionerClass, props.class]}
+      class={cn(
+        "z-50 grid grid-rows-[1fr_auto_1fr] justify-items-center p-4 fixed inset-0 h-svh w-screen",
+        props.class,
+      )}
     >
       {props.children}
     </div>
@@ -246,30 +246,32 @@ const DialogContent = (props: DialogContentProps): JSX.Element => {
       <Portal>
         <DialogOverlay />
         <DialogPositioner
-          class={[
-            sticks() && positionerBottomStickClass,
+          class={cn(
+            sticks() && "max-sm:grid-rows-[1fr_auto] max-sm:p-0 max-sm:pt-12",
             props.positionerClassName,
-          ]}
+          )}
         >
           <div
             data-slot="dialog-content"
             {...rest}
             {...dialog.api.getContentProps()}
             {...dialog.presence.props()}
-            class={[
-              contentClass,
-              contentSizeClass[props.size ?? "md"],
-              sticks() && contentBottomStickClass,
+            class={cn(
+              dialogContentVariants({
+                bottomStickOnMobile: sticks(),
+                size: props.size ?? "md",
+              }),
               props.class,
-            ]}
+            )}
           >
             {props.children}
             <Show when={props.showCloseButton ?? true}>
-              <DialogClose
-                class={[buttonClass, cornerCloseClass]}
-                data-button=""
-                data-size="icon-sm"
-                data-variant="ghost"
+              <Button
+                {...dialog.api.getCloseTriggerProps()}
+                class="absolute! top-2 end-2"
+                data-slot="dialog-close"
+                size="icon-sm"
+                variant="ghost"
               >
                 <svg
                   aria-hidden="true"
@@ -284,7 +286,7 @@ const DialogContent = (props: DialogContentProps): JSX.Element => {
                   <path d="m6 6 12 12" />
                 </svg>
                 <span class="sr-only">Close</span>
-              </DialogClose>
+              </Button>
             </Show>
           </div>
         </DialogPositioner>

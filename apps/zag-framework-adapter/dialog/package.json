@@ -18,8 +18,12 @@
     "fix": "oxlint --fix --fix-suggestions --type-aware --type-check ."
   },
   "dependencies": {
+    "@ryangreenup/zag-framework-adapter-button": "workspace:*",
     "@ryangreenup/zag-framework-adapter-lib": "workspace:*",
-    "@zag-js/dialog": "catalog:"
+    "@ryangreenup/zag-framework-adapter-scroll-area": "workspace:*",
+    "@zag-js/dialog": "catalog:",
+    "cn": "catalog:",
+    "tailwind-variants": "catalog:"
   },
   "devDependencies": {
     "@ryangreenup/oxlint-config": "workspace:*",

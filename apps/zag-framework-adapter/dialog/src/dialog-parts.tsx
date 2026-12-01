@@ -5,24 +5,17 @@
  */
 import type { ComponentProps, JSX } from "@solidjs/web";
 
+import { Button } from "@ryangreenup/zag-framework-adapter-button";
+import { ScrollArea } from "@ryangreenup/zag-framework-adapter-scroll-area";
+import { cn } from "cn";
 import { Show, children, omit } from "solid-js";
 
-import {
-  bodyClass,
-  bodyScrollFadeClass,
-  buttonClass,
-  descriptionClass,
-  footerClass,
-  footerCloseClass,
-  headerClass,
-  titleClass,
-} from "./dialog-classes.js";
-import { DialogClose, useDialogContext } from "./dialog.jsx";
+import { useDialogContext } from "./dialog.jsx";
 
 /**
  * The dialog's accessible name.
  *
- * @param props - Heading props; `class` is added to the title's own.
+ * @param props - Heading props; `class` is merged with the title's own.
  * @returns The heading.
  */
 const DialogTitle = (props: ComponentProps<"h2">): JSX.Element => {
@@ -33,7 +26,7 @@ const DialogTitle = (props: ComponentProps<"h2">): JSX.Element => {
       data-slot="dialog-title"
       {...rest}
       {...dialog.api.getTitleProps()}
-      class={[titleClass, props.class]}
+      class={cn("text-base leading-none font-medium font-heading", props.class)}
     >
       {props.children}
     </h2>
@@ -43,7 +36,8 @@ const DialogTitle = (props: ComponentProps<"h2">): JSX.Element => {
 /**
  * The dialog's accessible description.
  *
- * @param props - Paragraph props; `class` is added to the description's own.
+ * @param props - Paragraph props; `class` is merged with the description's
+ *   own.
  * @returns The paragraph.
  */
 const DialogDescription = (props: ComponentProps<"p">): JSX.Element => {
@@ -54,7 +48,10 @@ const DialogDescription = (props: ComponentProps<"p">): JSX.Element => {
       data-slot="dialog-description"
       {...rest}
       {...dialog.api.getDescriptionProps()}
-      class={[descriptionClass, props.class]}
+      class={cn(
+        "text-muted-foreground *:[a]:hover:text-foreground text-sm *:[a]:underline *:[a]:underline-offset-3",
+        props.class,
+      )}
     >
       {props.children}
     </p>
@@ -77,7 +74,11 @@ const DialogHeader = (props: DialogHeaderProps): JSX.Element => {
   const rest = omit(props, "class", "title", "description", "children");
   const resolved = children(() => props.children);
   return (
-    <div data-slot="dialog-header" {...rest} class={[headerClass, props.class]}>
+    <div
+      data-slot="dialog-header"
+      {...rest}
+      class={cn("gap-2 flex flex-col", props.class)}
+    >
       <Show when={props.title}>
         <DialogTitle>{props.title}</DialogTitle>
       </Show>
@@ -98,30 +99,34 @@ const DialogHeader = (props: DialogHeaderProps): JSX.Element => {
 };
 
 interface DialogBodyProps extends ComponentProps<"div"> {
-  /** Fade the top and bottom edges while there is more to scroll. */
+  /** Fade the edges of the scroll area. Defaults to false. */
   scrollFade?: boolean | undefined;
 }
 
 /**
- * The dialog's main content. It scrolls when the box runs out of height.
+ * The dialog's main content, in a scroll area: it scrolls when the box runs
+ * out of height.
  *
- * @param props - Div props, and `scrollFade`.
+ * @param props - Div props for the content, and `scrollFade`.
  * @returns The body.
  */
 const DialogBody = (props: DialogBodyProps): JSX.Element => {
   const rest = omit(props, "scrollFade", "class", "children");
   return (
-    <div
-      data-slot="dialog-body"
-      {...rest}
-      class={[
-        bodyClass,
-        (props.scrollFade ?? false) && bodyScrollFadeClass,
-        props.class,
-      ]}
-    >
-      {props.children}
-    </div>
+    <ScrollArea class="min-h-0 flex-1" scrollFade={props.scrollFade ?? false}>
+      <div
+        data-slot="dialog-body"
+        {...rest}
+        class={cn(
+          "p-(--space)",
+          "in-[[data-slot=dialog-content]:has([data-slot=dialog-header])]:pt-0",
+          "in-[[data-slot=dialog-content]:has([data-slot=dialog-footer]:not(.border-t))]:pb-1",
+          props.class,
+        )}
+      >
+        {props.children}
+      </div>
+    </ScrollArea>
   );
 };
 
@@ -137,19 +142,26 @@ interface DialogFooterProps extends ComponentProps<"div"> {
  * @returns The footer.
  */
 const DialogFooter = (props: DialogFooterProps): JSX.Element => {
+  const dialog = useDialogContext();
   const rest = omit(props, "class", "showCloseButton", "children");
   return (
-    <div data-slot="dialog-footer" {...rest} class={[footerClass, props.class]}>
+    <div
+      data-slot="dialog-footer"
+      {...rest}
+      class={cn(
+        "bg-muted/50 -mx-4 -mb-4 rounded-b-xl border-t p-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+        props.class,
+      )}
+    >
       {props.children}
       <Show when={props.showCloseButton ?? false}>
-        <DialogClose
-          class={[buttonClass, footerCloseClass]}
-          data-button=""
-          data-size="md"
-          data-variant="outline"
+        <Button
+          {...dialog.api.getCloseTriggerProps()}
+          data-slot="dialog-close"
+          variant="outline"
         >
           Close
-        </DialogClose>
+        </Button>
       </Show>
     </div>
   );
