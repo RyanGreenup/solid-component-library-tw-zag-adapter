@@ -6,13 +6,11 @@
  */
 import type { ComponentProps, JSX } from "@solidjs/web";
 
-import { createZag } from "@ryangreenup/zag-framework-adapter-lib";
+import { createZag, mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { connect, machine } from "@zag-js/scroll-area";
 import { cn } from "cn";
 import { createContext, omit, useContext } from "solid-js";
 import { tv } from "tailwind-variants";
-
-type Style = ComponentProps<"div">["style"];
 
 interface ScrollAreaProps extends ComponentProps<"div"> {
   /** Fades the vertical edges that can still be scrolled towards. */
@@ -62,27 +60,6 @@ const scrollAreaVariants = tv({
   },
 });
 
-const toCssText = (style: Exclude<Style, string | undefined>): string =>
-  Object.entries(style)
-    .map(([name, value]) => `${name}:${String(value)}`)
-    .join(";");
-
-// The machine styles the root (its size variables) and so may the caller. A
-// later `style` in a spread replaces an earlier one whole, so join them here;
-// the caller's declarations win.
-const mergeStyle = (own: Style, theirs: Style): Style => {
-  if (own === undefined || theirs === undefined) {
-    return own ?? theirs;
-  }
-  if (typeof own === "string" || typeof theirs === "string") {
-    const [first, second] = [own, theirs].map((style) =>
-      typeof style === "string" ? style : toCssText(style),
-    );
-    return `${first};${second}`;
-  }
-  return { ...own, ...theirs };
-};
-
 /**
  * One scrollbar and its thumb. `ScrollArea` already includes both axes.
  *
@@ -97,9 +74,11 @@ const ScrollAreaScrollbar = (props: ScrollAreaScrollbarProps): JSX.Element => {
   const vertical = (): boolean => orientation() === "vertical";
   return (
     <div
-      data-slot="scroll-area-scrollbar"
-      {...rest}
-      {...scrollArea.getScrollbarProps({ orientation: orientation() })}
+      {...mergeProps<ComponentProps<"div">>(
+        { "data-slot": "scroll-area-scrollbar" },
+        rest,
+        scrollArea.getScrollbarProps({ orientation: orientation() }),
+      )}
       class={cn(
         "data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-s data-vertical:border-s-transparent group/scrollbar flex touch-none select-none bg-transparent",
         "opacity-0 transition-opacity delay-300",
@@ -138,25 +117,19 @@ const ScrollAreaScrollbar = (props: ScrollAreaScrollbarProps): JSX.Element => {
  */
 const ScrollArea = (props: ScrollAreaProps): JSX.Element => {
   const api = createScrollArea();
-  const rest = omit(
-    props,
-    "scrollFade",
-    "viewportRef",
-    "class",
-    "style",
-    "children",
-  );
+  const rest = omit(props, "scrollFade", "viewportRef", "class");
   return (
     <ScrollAreaContext value={api}>
       <div
-        data-slot="scroll-area"
-        {...rest}
-        {...api.getRootProps()}
+        {...mergeProps<ComponentProps<"div">>(
+          { "data-slot": "scroll-area" },
+          rest,
+          api.getRootProps(),
+        )}
         class={cn(
           "relative flex size-full min-h-0 flex-col overflow-hidden [--fade-size:1.5rem]",
           props.class,
         )}
-        style={mergeStyle(api.getRootProps().style, props.style)}
       >
         <div
           data-slot="scroll-area-viewport"

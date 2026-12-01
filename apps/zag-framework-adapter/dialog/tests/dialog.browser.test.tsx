@@ -1,5 +1,6 @@
 import type { JSX } from "@solidjs/web";
 
+import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -346,5 +347,79 @@ describe("dialog", () => {
     });
 
     expect(screen.getByRole("dialog")).toBeDefined();
+  });
+
+  it("runs the caller's handler on the trigger and still opens", async () => {
+    const onClick = vi.fn<() => void>();
+    render(() => (
+      <Dialog>
+        <DialogTrigger onClick={onClick}>Edit</DialogTrigger>
+        <ProfileContent />
+      </Dialog>
+    ));
+    screen.getByRole("button", { name: "Edit" }).click();
+    await screen.findByRole("dialog", { name: "Edit profile" });
+
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it("hands the box to the caller's ref", async () => {
+    const received: HTMLElement[] = [];
+    render(() => (
+      <Dialog defaultOpen>
+        <DialogContent
+          ref={(element) => {
+            received.push(element);
+          }}
+        >
+          <DialogHeader title="Rename" />
+        </DialogContent>
+      </Dialog>
+    ));
+    const content = await screen.findByRole("dialog", { name: "Rename" });
+
+    expect(received).toStrictEqual([content]);
+  });
+
+  it("renders the trigger and a close action through the render prop", async () => {
+    const onClick = vi.fn<() => void>();
+    render(() => (
+      <Dialog>
+        <DialogTrigger
+          onClick={onClick}
+          render={(trigger) => (
+            <Button {...trigger()} variant="outline">
+              Edit
+            </Button>
+          )}
+        />
+        <DialogContent showCloseButton={false}>
+          <DialogHeader title="Rename" />
+          <DialogClose render={(close) => <Button {...close()}>Done</Button>} />
+        </DialogContent>
+      </Dialog>
+    ));
+    const trigger = screen.getByRole("button", { name: "Edit" });
+
+    expect({
+      button: trigger.dataset["button"],
+      slot: trigger.dataset["slot"],
+      variant: trigger.dataset["variant"],
+    }).toStrictEqual({
+      button: "",
+      slot: "dialog-trigger",
+      variant: "outline",
+    });
+
+    trigger.click();
+    const content = await screen.findByRole("dialog", { name: "Rename" });
+
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(trigger.getAttribute("aria-controls")).toBe(content.id);
+
+    screen.getByRole("button", { name: "Done" }).click();
+    await vi.waitFor(() => {
+      expect(screen.queryByRole("dialog")).toBeNull();
+    });
   });
 });

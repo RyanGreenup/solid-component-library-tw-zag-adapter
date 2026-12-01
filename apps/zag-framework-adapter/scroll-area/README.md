@@ -20,7 +20,8 @@ it.
 - `scrollFade` fades the top and bottom edges that can still be scrolled
   towards. The fade is `--fade-size` deep (1.5rem).
 - `viewportRef` receives the element that scrolls. The root does not scroll.
-- `class` and `style` go on the root and are merged with its own.
+- `class` and `style` go on the root and are merged with its own. Where a
+  `style` declaration conflicts with the machine's, the machine's wins.
 - `useScrollArea()`, inside the area, returns the machine's API: `scrollTo`,
   `scrollToEdge`, `hasOverflowX`, `hasOverflowY`, `isAtTop` and the other edges.
 

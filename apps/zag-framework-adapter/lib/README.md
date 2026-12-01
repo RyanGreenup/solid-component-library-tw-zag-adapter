@@ -12,17 +12,52 @@ const api = createZag(toggle.machine, toggle.connect, () => ({
 return <button {...api.getRootProps()}>{props.children}</button>;
 ```
 
+## Putting props on an element
+
+A part has three sets of props for one element: its own defaults, what the
+caller passed, and what the machine wants. A spread cannot combine them: a later
+spread replaces an earlier one whole, so the machine's `onClick` would drop the
+caller's. `mergeProps` takes the sources in rising order of authority:
+
+```tsx
+<button
+  {...mergeProps<ComponentProps<"button">>(
+    { "data-slot": "dialog-trigger" },
+    rest,
+    api.getTriggerProps(),
+  )}
+>
+  {props.children}
+</button>
+```
+
+- An `on...` handler or a `ref` that several sources set runs for each, in
+  order.
+- `style` is merged declaration by declaration; the later source wins.
+- Any other prop takes its last defined value, so the machine keeps its `id` and
+  its ARIA state.
+- `children` is never copied. Render them as the element's content: carried in a
+  spread next to a machine's props, they would be built again every time the
+  machine publishes.
+
+`RenderProp` is the type of a part's `render` prop, which hands the merged props
+to another element in place of the part's own.
+
 ## Layout
 
 ```text
 src/
-  index.ts            START HERE. The whole public surface: createZag, createPresence.
+  index.ts            START HERE. The whole public surface: createZag, createPresence,
+                      mergeProps.
   vanilla.ts          createZag. It owns all of the adapter's mutable state.
   normalize-props.ts  Zag's React-style prop names to Solid's. Pure.
   presence.ts         createPresence: keeps content mounted while it animates out.
+  merge-props.ts      mergeProps: a part's, the caller's and the machine's props
+                      on one element. Pure.
 tests/
   adapter-contract.test.tsx  The eleven-clause contract, run against two adapters.
   normalize-props.test.ts    Unit tests for the prop translation.
+  merge-props.test.ts        Unit tests for the merge rule.
   presence.test.tsx          Mounting, hiding and unmounting around an exit.
   toggle.test.tsx            A real machine on a real element.
   toggle.fixture.tsx         The reference caller: a Toggle on createZag.
@@ -88,7 +123,8 @@ ever passes every clause, this package has no reason left to exist.
   `vanilla` by `vanilla.ts`, `types` by `normalize-props.ts`, `presence` by
   `presence.ts`. A new package fails the test until it is given a home, so an
   upstream move or rename touches one file;
-- the package's runtime exports are exactly `createZag` and `createPresence`;
+- the package's runtime exports are exactly `createZag`, `createPresence` and
+  `mergeProps`;
 - no file under `src` calls `untrack`;
 - every `@zag-js/*` entry in the workspace catalog is one exact version;
 - `VanillaMachine` still has `start`, `stop`, `updateProps`, `subscribe` and
