@@ -5,6 +5,8 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "preserve",
     "jsxImportSource": "@solidjs/web",
+    // Read workspace packages from source, as the tests do, not a stale dist.
+    "customConditions": ["development"],
     // The type of a `tv()` result is inferred from its variants; writing it
     // out by hand would repeat them. The package emits no declarations.
     "isolatedDeclarations": false
