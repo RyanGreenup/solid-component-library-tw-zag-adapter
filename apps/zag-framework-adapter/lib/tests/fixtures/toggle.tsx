@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 
 import { connect, machine } from "@zag-js/toggle";
 
-import { createZag } from "../src/index.js";
+import { createZag } from "../../src/index.js";
 
 interface ToggleProps {
   children?: JSX.Element;

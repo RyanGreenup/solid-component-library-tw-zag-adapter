@@ -6,7 +6,7 @@ import {
   expectDiagnostic,
   expectNoDiagnostics,
 } from "@solidjs/diagnostics";
-import { setTimeout as delay } from "node:timers/promises";
+import { fireEvent } from "@solidjs/testing-library";
 import { createEffect, createRoot, flush } from "solid-js";
 
 import type { createZag } from "../../src/index.js";
@@ -31,8 +31,29 @@ interface CounterProbe {
 
 interface Deferred<T> {
   promise: Promise<T>;
+  reject: (reason: Error) => void;
   resolve: (value: T) => void;
 }
+
+/** A call the test finishes by hand, with no value to give. */
+interface Pending {
+  promise: Promise<unknown>;
+  reject: (reason: Error) => void;
+  resolve: () => void;
+}
+
+/**
+ * Wait one timer tick. Written out rather than taken from Node, so the browser
+ * tests can use this file too.
+ *
+ * @returns A promise that resolves on the next tick.
+ */
+const nextTick = async (): Promise<void> => {
+  // oxlint-disable-next-line promise/avoid-new -- setTimeout has no promise form in the browser
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve, 0);
+  });
+};
 
 /**
  * Let a machine finish what it started, then apply Solid's batched updates. A
@@ -43,7 +64,7 @@ interface Deferred<T> {
  */
 const settle = async (): Promise<void> => {
   flush();
-  await delay(0);
+  await nextTick();
   flush();
 };
 
@@ -78,20 +99,54 @@ const settleFrames = async (): Promise<void> => {
 /**
  * Make a promise the test settles by hand.
  *
- * @returns The promise and its `resolve`.
+ * @returns The promise, its `resolve` and its `reject`.
  */
 const deferred = <T>(): Deferred<T> => {
-  const holder: { resolve?: (value: T) => void } = {};
-  // oxlint-disable-next-line promise/avoid-new -- the test resolves this by hand; Promise.withResolvers is not in the ES2022 lib
-  const promise = new Promise<T>((resolve) => {
+  const holder: Partial<Omit<Deferred<T>, "promise">> = {};
+  // oxlint-disable-next-line promise/avoid-new -- the test settles this by hand; Promise.withResolvers is not in the ES2022 lib
+  const promise = new Promise<T>((resolve, reject) => {
     holder.resolve = resolve;
+    holder.reject = reject;
   });
   return {
     promise,
+    reject: (reason) => {
+      holder.reject?.(reason);
+    },
     resolve: (value) => {
       holder.resolve?.(value);
     },
   };
+};
+
+/**
+ * Make a call the test finishes by hand, such as a save that returns nothing.
+ *
+ * @returns The promise, its `resolve` and its `reject`.
+ */
+const pending = (): Pending => {
+  const call = deferred<boolean>();
+  return {
+    promise: call.promise,
+    reject: call.reject,
+    resolve: () => {
+      call.resolve(true);
+    },
+  };
+};
+
+/**
+ * Focus an element and click it, settling after each, as a person pressing it
+ * would. A machine that tracks focus sees the focus before the click.
+ *
+ * @param element - What to press.
+ * @returns A promise that resolves once the press has settled.
+ */
+const press = async (element: HTMLElement): Promise<void> => {
+  element.focus();
+  await settle();
+  fireEvent.click(element);
+  await settle();
 };
 
 /**
@@ -179,8 +234,10 @@ const withoutDiagnostics = async (
 export {
   createCounterProbe,
   deferred,
+  pending,
+  press,
   settle,
   settleFrames,
   withoutDiagnostics,
 };
-export type { CounterProbe, CreateZag, KnownDiagnostic };
+export type { CounterProbe, CreateZag, Deferred, KnownDiagnostic, Pending };

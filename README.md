@@ -5,8 +5,8 @@ TypeScript CLI, library, SolidJS web apps, and a Rust-backed OpenTUI example.
 ## Packages
 
 - `apps/zag-framework-adapter/lib` is the Solid 2 adapter over Zag's
-  `VanillaMachine` (`createZag`), with the ten-clause contract that both it and
-  the official `@zag-js/solid` adapter are held to. Start at its README.
+  `VanillaMachine` (`createZag`), with the eleven-clause contract that both it
+  and the official `@zag-js/solid` adapter are held to. Start at its README.
 - `apps/zag-framework-adapter/dialog` is a modal dialog built on that adapter:
   `@zag-js/dialog` behind `createZag`, with `createPresence` for its exit
   animation. Its parts are styled with Tailwind classes over the tokens of

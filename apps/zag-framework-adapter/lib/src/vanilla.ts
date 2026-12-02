@@ -53,7 +53,11 @@ type Connect<S extends MachineSchema, Api extends object> = (
  *   in the machine's props before it does. Without it the machine compares
  *   against the previous value and can undo the user's edit (a controlled
  *   text field drops typed characters). While Solid is the caller a flush is
- *   already running, and another would be a no-op inside it.
+ *   already running, and another would be a no-op inside it. Without this
+ *   flush the contract clause "events sent in one task each see the parent
+ *   answer" and the two typing-burst tests in `tests/number-input.test.tsx`
+ *   fail. Those also show that the flush, mid-transition, leaves the parent's
+ *   own action, optimistic value and `<Loading>` boundary undisturbed.
  * - A publish counts as news unless `syncing`. The publish that answers a
  *   props change is not: the API has already re-derived from those props.
  */

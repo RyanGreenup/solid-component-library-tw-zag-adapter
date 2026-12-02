@@ -1,5 +1,9 @@
 import solidPlugin from "@solidjs/vite-plugin";
+import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
+
+const BROWSER_TESTS = "tests/**/*.browser.test.tsx";
+const SERVER_TESTS = "tests/**/*.server.test.tsx";
 
 export default defineConfig({
   plugins: [solidPlugin()],
@@ -19,7 +23,45 @@ export default defineConfig({
         lines: 80,
       },
     },
-    environment: "jsdom",
-    include: ["tests/**/*.test.{ts,tsx}"],
+    projects: [
+      {
+        extends: true,
+        test: {
+          environment: "jsdom",
+          exclude: [BROWSER_TESTS, SERVER_TESTS],
+          include: ["tests/**/*.test.{ts,tsx}"],
+          name: "jsdom",
+        },
+      },
+      {
+        // Real typing, the caret and pointer drags need a real browser.
+        extends: true,
+        test: {
+          browser: {
+            enabled: true,
+            headless: true,
+            instances: [{ browser: "chromium" }],
+            provider: playwright(),
+          },
+          include: [BROWSER_TESTS],
+          name: "browser",
+        },
+      },
+      {
+        // Server rendering: Node resolves Solid to its server build, and the
+        // plugin compiles modules loaded on the server to SSR output. Not
+        // extended, so the root's `browser` condition does not apply.
+        extends: false,
+        plugins: [solidPlugin()],
+        resolve: {
+          conditions: ["development", "node"],
+        },
+        test: {
+          environment: "node",
+          include: [SERVER_TESTS],
+          name: "server",
+        },
+      },
+    ],
   },
 });
