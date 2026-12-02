@@ -29,6 +29,8 @@ catalog:
   "@stylistic/eslint-plugin": ^5.10.0
   "@tsconfig/strictest": ^2.0.8
   "@tailwindcss/vite": ^4.3.3
+  "@tanstack/router-plugin": ^1.169.0
+  "@tanstack/solid-router": 2.0.0-rc.11
   "@types/bun": latest
   "@types/node": ^26.6.5
   "@typescript/native-preview": 7.0.0-dev.20260707.2

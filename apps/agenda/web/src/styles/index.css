@@ -1,0 +1,51 @@
+@import "tailwindcss";
+/* Token contract, variants, animations and base styles. */
+@import "@ryangreenup/design-system/base.css";
+/* The theme. shadcn is unscoped, so it applies without a data-theme attribute. */
+@import "@ryangreenup/design-system/themes/shadcn.css";
+/* The colours of this app, over the neutral theme: one accent, the violet
+   of Emacs, and neutrals with a little of its hue. The accent marks what is
+   selected and the one main action of a page, and nothing else. */
+:root {
+  --primary: oklch(0.46 0.16 298);
+  --primary-foreground: oklch(0.985 0.005 298);
+  --ring: oklch(0.62 0.13 298);
+  --accent: oklch(0.955 0.014 298);
+  --accent-foreground: oklch(0.27 0.07 298);
+  --muted: oklch(0.966 0.004 298);
+  --muted-foreground: oklch(0.52 0.012 298);
+  --secondary: oklch(0.966 0.004 298);
+  --border: oklch(0.916 0.006 298);
+  --input: oklch(0.9 0.006 298);
+  --sidebar: oklch(0.98 0.004 298);
+  --sidebar-accent: oklch(0.945 0.014 298);
+  --sidebar-accent-foreground: oklch(0.27 0.07 298);
+  --sidebar-border: oklch(0.916 0.006 298);
+  --sidebar-primary: oklch(0.46 0.16 298);
+
+  @media (prefers-color-scheme: dark) {
+    --background: oklch(0.165 0.008 298);
+    --card: oklch(0.2 0.01 298);
+    --popover: oklch(0.21 0.01 298);
+    --primary: oklch(0.74 0.13 298);
+    --primary-foreground: oklch(0.18 0.03 298);
+    --ring: oklch(0.6 0.12 298);
+    --accent: oklch(0.27 0.035 298);
+    --accent-foreground: oklch(0.95 0.02 298);
+    --muted: oklch(0.24 0.01 298);
+    --muted-foreground: oklch(0.7 0.012 298);
+    --secondary: oklch(0.25 0.01 298);
+    --border: oklch(1 0 0 / 9%);
+    --input: oklch(1 0 0 / 14%);
+    --sidebar: oklch(0.19 0.009 298);
+    --sidebar-accent: oklch(0.26 0.03 298);
+    --sidebar-accent-foreground: oklch(0.95 0.02 298);
+    --sidebar-border: oklch(1 0 0 / 9%);
+    --sidebar-primary: oklch(0.74 0.13 298);
+  }
+}
+
+/* The UI packages are linked through node_modules, which automatic source
+   detection skips, so register the folder that holds them. It covers every
+   package under apps/zag-framework-adapter, including ones added later. */
+@source "../../../../zag-framework-adapter";
