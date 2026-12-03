@@ -317,6 +317,9 @@ catalogs:
     dependency-cruiser:
       specifier: ^18.7.0
       version: 18.9.0
+    echarts:
+      specifier: ^6.1.0
+      version: 6.1.0
     eslint:
       specifier: ^10.12.0
       version: 10.16.0
@@ -474,6 +477,9 @@ catalogs:
     solid-js:
       specifier: 2.0.4
       version: 2.0.4
+    vite-plugin-solid:
+      specifier: npm:@solidjs/vite-plugin@3.0.1
+      version: 3.0.1
   tui:
     '@types/node':
       specifier: ^26.1.0
@@ -730,12 +736,18 @@ importers:
 
   apps/storybook/web-app-with-storybook-tailwind:
     dependencies:
-      solid-devtools:
-        specifier: 'catalog:'
-        version: 0.34.5(solid-js@1.9.20)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@ryangreenup/design-system':
+        specifier: workspace:*
+        version: link:../../../packages/design-system
+      '@ryangreenup/echarts':
+        specifier: workspace:*
+        version: link:../../../packages/echarts
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
       solid-js:
-        specifier: 'catalog:'
-        version: 1.9.20
+        specifier: catalog:solid2
+        version: 2.0.4
     devDependencies:
       '@chromatic-com/storybook':
         specifier: 'catalog:'
@@ -746,6 +758,9 @@ importers:
       '@ryangreenup/typescript-config':
         specifier: workspace:*
         version: link:../../../packages/typescript_config
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@storybook/addon-a11y':
         specifier: 'catalog:'
         version: 10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
@@ -793,7 +808,7 @@ importers:
         version: 10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       storybook-solidjs-vite:
         specifier: 'catalog:'
-        version: 10.7.4(solid-js@1.9.20)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite-plugin-solid@2.11.17(@testing-library/jest-dom@6.9.1)(solid-js@1.9.20)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 10.7.4(@solidjs/vite-plugin@3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -804,8 +819,8 @@ importers:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       vite-plugin-solid:
-        specifier: 'catalog:'
-        version: 2.11.17(@testing-library/jest-dom@6.9.1)(solid-js@1.9.20)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: catalog:solid2
+        version: '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))'
       vitest:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -1581,6 +1596,58 @@ importers:
       playwright:
         specifier: 'catalog:'
         version: 1.65.2
+
+  packages/echarts:
+    dependencies:
+      echarts:
+        specifier: 'catalog:'
+        version: 6.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@typescript/native-preview':
+        specifier: 'catalog:'
+        version: 7.0.0-dev.20260707.2
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/eslint_config:
     dependencies:
@@ -5961,6 +6028,9 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
+  echarts@6.1.0:
+    resolution: {integrity: sha512-q0yaFPggC9FUdsWH4blavRWFmxdrIodbkoKNAjJudAI6CA9gNPxHtV2RcZNEepZVlk4yvBYkOkbk6HIVpIyHZA==}
+
   electron-to-chromium@1.5.501:
     resolution: {integrity: sha512-UVcdnFm1UW3UZBBL/Nsi7mLqdxGqUbzW0rO0WsdEqwJr4vnFWrs93MBig2neS0TnQ5MUCwg3y91FhM/+oZE4hg==}
 
@@ -8274,6 +8344,9 @@ packages:
       unrun:
         optional: true
 
+  tslib@2.3.0:
+    resolution: {integrity: sha512-N82ooyxVNm6h1riLCoyS9e3fuJ3AMG2zIZs2Gd1ATcSFjSA23Q0fzjjZeh0jbJvWVDZ0cJT8yaNNaaXHzueNjg==}
+
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
@@ -8709,6 +8782,9 @@ packages:
 
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
+  zrender@6.1.0:
+    resolution: {integrity: sha512-oEGMDB6pOP2S6OwRR4PdVv610zrjnA3Bh+JnSG12fYJlBKjtNAoEb5fSUoCOOINlH96I2fU38/A2UpRKs67xYQ==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -12506,6 +12582,11 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
+  echarts@6.1.0:
+    dependencies:
+      tslib: 2.3.0
+      zrender: 6.1.0
+
   electron-to-chromium@1.5.501: {}
 
   emoji-regex@10.6.0: {}
@@ -15044,6 +15125,22 @@ snapshots:
       es-errors: 1.3.0
       internal-slot: 1.1.0
 
+  storybook-solidjs-vite@10.7.4(@solidjs/vite-plugin@3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
+    dependencies:
+      '@storybook/builder-vite': 10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@storybook/global': 5.0.0
+      '@typescript/typescript6': 6.0.2
+      '@volar/language-core': 2.4.32
+      '@volar/typescript': 2.4.32(typescript@6.0.3)
+      semver: 7.8.6
+      solid-js: 2.0.4
+      storybook: 10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      vite-plugin-solid: '@solidjs/vite-plugin@3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))'
+    optionalDependencies:
+      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      typescript: 6.0.3
+
   storybook-solidjs-vite@10.7.4(solid-js@1.9.20)(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite-plugin-solid@2.11.17(@testing-library/jest-dom@6.9.1)(solid-js@1.9.20)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       '@storybook/builder-vite': 10.6.10(storybook@10.6.10(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -15326,6 +15423,8 @@ snapshots:
       - '@vue/language-core'
       - oxc-resolver
       - vue-tsc
+
+  tslib@2.3.0: {}
 
   tslib@2.9.1: {}
 
@@ -15782,5 +15881,9 @@ snapshots:
       '@yuku-parser/binding-win32-x64': 0.8.7
 
   zod@4.6.7: {}
+
+  zrender@6.1.0:
+    dependencies:
+      tslib: 2.3.0
 
   zwitch@2.0.4: {}

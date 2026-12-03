@@ -108,6 +108,7 @@ catalog:
   vite-plugin-solid: ^2.11.14
   vitest: ^5.0.4
   dependency-cruiser: ^18.7.0
+  echarts: ^6.1.0
 catalogs:
   # OpenTUI's Solid compiler and runtime must use the same version.
   tui:
@@ -135,6 +136,9 @@ catalogs:
     "@solidjs/vite-plugin": 3.0.1
     "@solidjs/web": 2.0.4
     solid-js: 2.0.4
+    # storybook-solidjs-vite compiles stories through its vite-plugin-solid
+    # peer, whose npm release targets Solid 1. A Solid 2 app aliases it.
+    vite-plugin-solid: npm:@solidjs/vite-plugin@3.0.1
 
 allowBuilds:
   lefthook: true

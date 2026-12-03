@@ -2,7 +2,7 @@
   "name": "@ryangreenup/zag-framework-adapter-web-app-with-storybook-tailwind",
   "version": "0.0.1",
   "private": true,
-  "description": "Storybook web app",
+  "description": "Storybook web app on Solid 2, showcasing the workspace components",
   "license": "MIT",
   "author": "Ryan Greenup <ryanxgreenup@gmail.com>",
   "type": "module",
@@ -18,13 +18,16 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "solid-devtools": "catalog:",
-    "solid-js": "catalog:"
+    "@ryangreenup/design-system": "workspace:*",
+    "@ryangreenup/echarts": "workspace:*",
+    "@solidjs/web": "catalog:solid2",
+    "solid-js": "catalog:solid2"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "catalog:",
     "@ryangreenup/oxlint-config": "workspace:*",
     "@ryangreenup/typescript-config": "workspace:*",
+    "@solidjs/vite-plugin": "catalog:solid2",
     "@storybook/addon-a11y": "catalog:",
     "@storybook/addon-docs": "catalog:",
     "@storybook/addon-vitest": "catalog:",
@@ -44,7 +47,7 @@
     "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plugin-solid": "catalog:",
+    "vite-plugin-solid": "catalog:solid2",
     "vitest": "catalog:"
   },
   "engines": {
