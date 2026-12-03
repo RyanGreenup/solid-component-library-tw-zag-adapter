@@ -22,6 +22,15 @@ const config: UserConfig = defineConfig({
   server: {
     port: 3000,
   },
+  // Not Vite's default 4173. nov-14's showcase app also previews there, and
+  // it is a PWA: its service worker keeps serving the nov-14 app on that
+  // origin, whose server-function calls this app answers with 404. A fixed
+  // port of its own (strict, so it never drifts onto a shared one) keeps the
+  // origins apart.
+  preview: {
+    port: 4183,
+    strictPort: true,
+  },
   build: {
     target: "esnext",
   },

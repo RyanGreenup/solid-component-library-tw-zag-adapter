@@ -31,7 +31,10 @@ Run these commands from `apps/storybook/web-app-with-storybook-tailwind`:
 
 - `pnpm run dev`: start the Vite development server.
 - `pnpm run build`: build the app into `dist`.
-- `pnpm run serve`: preview the production build.
+- `pnpm run serve`: preview the production build at <http://localhost:4183>. It
+  avoids Vite's default port, 4173, on purpose: a PWA previewed there earlier
+  (nov-14's showcase) leaves a service worker that keeps serving that app on the
+  origin, and its server-function calls then fail with a 404.
 - `pnpm run storybook`: start the component explorer.
 - `pnpm run build-storybook`: build the explorer into `storybook-static`.
 - `pnpm run check-types`: check TypeScript with the shared Solid/Vite preset.
