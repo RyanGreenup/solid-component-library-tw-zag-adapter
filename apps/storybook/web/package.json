@@ -18,13 +18,21 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@lucide/solid": "catalog:solid2",
     "@ryangreenup/design-system": "workspace:*",
     "@ryangreenup/echarts": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-badge": "workspace:*",
     "@ryangreenup/zag-framework-adapter-button": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-checkbox": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-combobox": "workspace:*",
     "@ryangreenup/zag-framework-adapter-datatable": "workspace:*",
     "@ryangreenup/zag-framework-adapter-input": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-input-group": "workspace:*",
     "@ryangreenup/zag-framework-adapter-number-input": "workspace:*",
     "@ryangreenup/zag-framework-adapter-popover": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-segment-group": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-separator": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-textarea": "workspace:*",
     "@solidjs/web": "catalog:solid2",
     "solid-js": "catalog:solid2"
   },
