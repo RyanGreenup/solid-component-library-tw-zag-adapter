@@ -22,7 +22,14 @@
         "@ryangreenup/zag-framework-adapter-scroll-area",
         "@ryangreenup/zag-framework-adapter-sheet",
         "@ryangreenup/zag-framework-adapter-sidebar",
-        "@ryangreenup/zag-framework-adapter-tooltip"
+        "@ryangreenup/zag-framework-adapter-tooltip",
+        "@ryangreenup/zag-framework-adapter-badge",
+        "@ryangreenup/zag-framework-adapter-checkbox",
+        "@ryangreenup/zag-framework-adapter-combobox",
+        "@ryangreenup/zag-framework-adapter-input-group",
+        "@ryangreenup/zag-framework-adapter-segment-group",
+        "@ryangreenup/zag-framework-adapter-separator",
+        "@ryangreenup/zag-framework-adapter-textarea"
       ],
       "dependencies": ["solid-js", "@solidjs/web"],
       "dependencyTypes": ["peer"],

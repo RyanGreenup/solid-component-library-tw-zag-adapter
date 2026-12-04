@@ -251,6 +251,12 @@ catalogs:
     '@zag-js/accordion':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
+    '@zag-js/checkbox':
+      specifier: 2.0.0-next.4
+      version: 2.0.0-next.4
+    '@zag-js/combobox':
+      specifier: 2.0.0-next.4
+      version: 2.0.0-next.4
     '@zag-js/core':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
@@ -264,6 +270,9 @@ catalogs:
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
     '@zag-js/presence':
+      specifier: 2.0.0-next.4
+      version: 2.0.0-next.4
+    '@zag-js/radio-group':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
     '@zag-js/scroll-area':
@@ -832,6 +841,58 @@ importers:
 
   apps/zag-framework-adapter-rs: {}
 
+  apps/zag-framework-adapter/badge:
+    dependencies:
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   apps/zag-framework-adapter/button:
     dependencies:
       cn:
@@ -890,6 +951,67 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
+  apps/zag-framework-adapter/checkbox:
+    dependencies:
+      '@lucide/solid':
+        specifier: catalog:solid2
+        version: 1.78.0(solid-js@2.0.4)
+      '@ryangreenup/zag-framework-adapter-lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@zag-js/checkbox':
+        specifier: 'catalog:'
+        version: 2.0.0-next.4
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   apps/zag-framework-adapter/cli:
     dependencies:
       '@bomb.sh/tab':
@@ -926,6 +1048,82 @@ importers:
       tsdown:
         specifier: 'catalog:'
         version: 0.23.1(@typescript/native-preview@7.0.0-dev.20260707.2)(@volar/typescript@2.4.32(typescript@6.0.3))(oxc-resolver@11.21.2)(typescript@6.0.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  apps/zag-framework-adapter/combobox:
+    dependencies:
+      '@lucide/solid':
+        specifier: catalog:solid2
+        version: 1.78.0(solid-js@2.0.4)
+      '@ryangreenup/tanstack-solid':
+        specifier: workspace:*
+        version: link:../../../packages/tanstack-solid
+      '@ryangreenup/zag-framework-adapter-button':
+        specifier: workspace:*
+        version: link:../button
+      '@ryangreenup/zag-framework-adapter-input':
+        specifier: workspace:*
+        version: link:../input
+      '@ryangreenup/zag-framework-adapter-input-group':
+        specifier: workspace:*
+        version: link:../input-group
+      '@ryangreenup/zag-framework-adapter-lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@ryangreenup/zag-framework-adapter-separator':
+        specifier: workspace:*
+        version: link:../separator
+      '@zag-js/combobox':
+        specifier: 'catalog:'
+        version: 2.0.0-next.4
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -1078,6 +1276,67 @@ importers:
 
   apps/zag-framework-adapter/input:
     dependencies:
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  apps/zag-framework-adapter/input-group:
+    dependencies:
+      '@ryangreenup/zag-framework-adapter-button':
+        specifier: workspace:*
+        version: link:../button
+      '@ryangreenup/zag-framework-adapter-input':
+        specifier: workspace:*
+        version: link:../input
+      '@ryangreenup/zag-framework-adapter-textarea':
+        specifier: workspace:*
+        version: link:../textarea
       cn:
         specifier: 'catalog:'
         version: 0.5.2
@@ -1402,6 +1661,113 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
+  apps/zag-framework-adapter/segment-group:
+    dependencies:
+      '@ryangreenup/zag-framework-adapter-lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@zag-js/radio-group':
+        specifier: 'catalog:'
+        version: 2.0.0-next.4
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  apps/zag-framework-adapter/separator:
+    dependencies:
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   apps/zag-framework-adapter/sheet:
     dependencies:
       '@ryangreenup/zag-framework-adapter-button':
@@ -1483,6 +1849,55 @@ importers:
       tailwind-variants:
         specifier: 'catalog:'
         version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  apps/zag-framework-adapter/textarea:
+    dependencies:
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
     devDependencies:
       '@ryangreenup/oxlint-config':
         specifier: workspace:*
@@ -5343,6 +5758,15 @@ packages:
   '@zag-js/aria-hidden@2.0.0-next.4':
     resolution: {integrity: sha512-raFCRU3ovh+oTJJ1JLViCzXqwrXl4MBzaXDg2ZMfJHYPQq/xj9TPiEmX50Sa55DY5u5a22V0ZQCQoMIGRnpgAw==}
 
+  '@zag-js/checkbox@2.0.0-next.4':
+    resolution: {integrity: sha512-dMCtYTSW5M6rUsofXipZTsCCmvRDB/HRXhS4L2WvPS+NLCeLLhV6dKALHQGwZ1b7KHtYWLhdVE0nju8jcoO8IA==}
+
+  '@zag-js/collection@2.0.0-next.4':
+    resolution: {integrity: sha512-RuXNwK9m9sHBYXF++mtmYIlsjIJlCbz6gSLKkUXzATLVI7aXlzeRH5RmXFfjYW+fUfFmUWrLkh+Y3qA1mY5F+w==}
+
+  '@zag-js/combobox@2.0.0-next.4':
+    resolution: {integrity: sha512-CJ5cueeXJv1LAB64E+CumX0g/6ENBMmpSkasvAvrEcn5foycXVSA+DlAt886NLnsEvcK7KAM5XgpYBUTkygg7Q==}
+
   '@zag-js/core@2.0.0-next.4':
     resolution: {integrity: sha512-h8AHt6pFc8M6V9ErE+6bqy9yTylr20U+2r46qHmuvZF3hCyCdb1p8pGUvGIVmbAA0YwEtQGVU4xr65Tyl+Xikg==}
 
@@ -5364,6 +5788,9 @@ packages:
   '@zag-js/interact-outside@2.0.0-next.4':
     resolution: {integrity: sha512-NeP5iRMta58NIS97fcDxUxdTorJiJVaIX+osislsZiWzsibiKIABrnNbvmDavYiNYmRGzWqNrrloLoCM7lA4IQ==}
 
+  '@zag-js/live-region@2.0.0-next.4':
+    resolution: {integrity: sha512-zqcoi8xWILjVJFc+jsQc18Ye1PsYDDMGOTkyQIsz0Cm8Bn8DBVbfpz220nLmSjl2A4whIHBR/YbEZUDZ1ZK9Yw==}
+
   '@zag-js/number-input@2.0.0-next.4':
     resolution: {integrity: sha512-aS2HEJ0XhE5isAYIPDUy8WfoHriOcmgJnJ30HhyUfJ22s4L97dq4CPNkw/x9jZ2hLQTNUBItsdbir041rfkCHA==}
 
@@ -5375,6 +5802,9 @@ packages:
 
   '@zag-js/presence@2.0.0-next.4':
     resolution: {integrity: sha512-o7WZHhBVS0i+bP2EnNfrC6RdMrtszu0hq4EPdEq5O+ur3HthJ8MzOb5wT+H6fkmVIcevxSjR9iIbvps1EXxBoA==}
+
+  '@zag-js/radio-group@2.0.0-next.4':
+    resolution: {integrity: sha512-FbZM6TXZkda5iNoE4SapreRdKHnYHpSOon+iyBIehTQfiYgbrwcO1HMhYQSa3HDcg+Z2fOA3zWSL0GpNFvUDJg==}
 
   '@zag-js/remove-scroll@2.0.0-next.4':
     resolution: {integrity: sha512-5nCDNsCxzysUioWTNuNtdkPRDLfUwOGSyHyC4qe7/38kTFjWFuNF7/QBzYapL6D/Oad9fLD8GeEMPAQI+ZmisA==}
@@ -11350,6 +11780,32 @@ snapshots:
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
 
+  '@zag-js/checkbox@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/focus-visible': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
+  '@zag-js/collection@2.0.0-next.4':
+    dependencies:
+      '@zag-js/utils': 2.0.0-next.4
+
+  '@zag-js/combobox@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/collection': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dismissable': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/focus-visible': 2.0.0-next.4
+      '@zag-js/live-region': 2.0.0-next.4
+      '@zag-js/popper': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
   '@zag-js/core@2.0.0-next.4':
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
@@ -11390,6 +11846,8 @@ snapshots:
       '@zag-js/dom-query': 2.0.0-next.4
       '@zag-js/utils': 2.0.0-next.4
 
+  '@zag-js/live-region@2.0.0-next.4': {}
+
   '@zag-js/number-input@2.0.0-next.4':
     dependencies:
       '@internationalized/number': 3.6.9
@@ -11423,6 +11881,15 @@ snapshots:
       '@zag-js/core': 2.0.0-next.4
       '@zag-js/dom-query': 2.0.0-next.4
       '@zag-js/types': 2.0.0-next.4
+
+  '@zag-js/radio-group@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/focus-visible': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
 
   '@zag-js/remove-scroll@2.0.0-next.4':
     dependencies:
