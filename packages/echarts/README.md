@@ -6,11 +6,51 @@ SolidJS chart components on tree-shaken ECharts v6 (canvas), themed from the
 - `Chart`: generic chart selected with a `type` discriminator
 - `BarChart`, `LineChart`, `AreaChart`, `ComboChart`, `DonutChart`
 - `SparkAreaChart`, `SparkLineChart`, `SparkBarChart`
+- `FlameChart`: a flame graph of one tree, on a custom series. See
+  [Flame chart](#flame-chart)
 - `Echart`: the low-level host that owns instance lifecycle, resize
   (ResizeObserver), reactive `setOption` updates, and Solid-rendered tooltips
 
-The stories in `apps/storybook/web-app-with-storybook-tailwind`
-(`src/stories/echarts.stories.tsx`) show each chart.
+The stories in `apps/storybook/web` (`src/stories/echarts.stories.tsx`) show
+each chart.
+
+## Flame chart
+
+`FlameChart` draws one tree of a profile: a bar per call, as wide as its share
+of the view, with callees below their caller. It takes the width of its parent
+and sets its own height from the depth of the tree.
+
+```tsx
+import {
+  FlameChart,
+  FlameGraphDataContainer,
+  foldedToFrame,
+} from "@ryangreenup/echarts";
+
+const data = new FlameGraphDataContainer(
+  foldedToFrame({ baseline: "main;handle;query 5\nmain;gc 2", unit: "ns" }),
+);
+const root = data.getRoot();
+
+<FlameChart data={data} root={root} totalViewTicks={root.value} />;
+```
+
+The profile is a nested set in plain columns (`FlameFrame`): `label`, `level`,
+`value` and `self`, with the rows in depth-first order, plus `valueRight` and
+`selfRight` for the comparison side of a diff. `foldedToFrame` builds one from
+folded stacks, the text format of flame graph tools.
+
+The chart holds no state. Zoom (`rangeMin`, `rangeMax`, `focusedLevel`),
+collapsed groups (`collapsedMap`), the color scheme, the search matches
+(`matchedLabels`) and the label options are props, and it reports `onBarClick`,
+`onBarHover`, `onBarLeave` and `onBackgroundClick` with the pointer position.
+`@ryangreenup/zag-framework-adapter-flamechart` is the full flame graph built on
+it, with a table, a search, a menu and the sandwich view.
+
+The layout, colors and tree transforms follow Grafana's `grafana-flamegraph`
+package. Bars are colored by package, by value, or by the change between the two
+sides of a diff. The gap between bars and the muted bars take their color from
+the `--background` and `--muted` tokens.
 
 ## Requirements
 

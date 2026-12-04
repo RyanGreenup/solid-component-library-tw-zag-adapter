@@ -1,4 +1,4 @@
-import { BarChart, LineChart, PieChart } from "echarts/charts";
+import { BarChart, CustomChart, LineChart, PieChart } from "echarts/charts";
 import {
   GridComponent,
   LegendComponent,
@@ -12,6 +12,7 @@ const ECHARTS_MODULES = [
   BarChart,
   LineChart,
   PieChart,
+  CustomChart,
   TooltipComponent,
   GridComponent,
   LegendComponent,

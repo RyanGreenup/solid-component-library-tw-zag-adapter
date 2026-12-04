@@ -61,3 +61,37 @@ export { formatTooltipValue } from "./helpers/tooltip";
 // Re-exported echarts types so consumers never import echarts directly
 export type { EChartsOption, SetOptionOpts } from "echarts";
 export type { ECharts, EChartsType } from "echarts/core";
+// Flame chart
+export {
+  COLOR_SCHEME_GRADIENTS,
+  diffScale,
+  getBarColorByPackage,
+} from "./flame-chart/bar-colors";
+export { CollapsedMap } from "./flame-chart/collapsed-map";
+export { FlameGraphDataContainer } from "./flame-chart/data-container";
+export type { SandwichLevels } from "./flame-chart/data-container";
+export { FlameChart } from "./flame-chart/flame-chart";
+export type { FlameChartProps } from "./flame-chart/flame-chart";
+export { foldedToFrame } from "./flame-chart/folded-stacks";
+export type { FoldedStacksInput } from "./flame-chart/folded-stacks";
+export {
+  formatValue,
+  getProfilePercentage,
+  valueText,
+} from "./flame-chart/format-value";
+export { rgbCss } from "./flame-chart/rgb-color";
+export type { Rgb } from "./flame-chart/rgb-color";
+export type {
+  CollapsedConfig,
+  ColorScheme,
+  DisplayValue,
+  FlameBarEvent,
+  FlameDirection,
+  FlameFrame,
+  FlameUnit,
+  LevelItem,
+  SymbolLabel,
+  TextAlign,
+} from "./flame-chart/types";
+export { createFlameTheme } from "./flame-chart/flame-theme";
+export type { FlameTheme } from "./flame-chart/flame-theme";
