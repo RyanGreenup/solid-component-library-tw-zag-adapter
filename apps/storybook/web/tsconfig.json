@@ -3,6 +3,9 @@
   "compilerOptions": {
     // The app and its stories are Solid 2 JSX.
     "jsxImportSource": "@solidjs/web",
+    // The workspace components are checked from source, and the datatable's
+    // uses ES2023 array methods (`toSorted`).
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
     // Storybook `meta` objects use `satisfies`, which cannot be isolated declarations
     "isolatedDeclarations": false
   },

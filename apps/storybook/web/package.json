@@ -20,6 +20,11 @@
   "dependencies": {
     "@ryangreenup/design-system": "workspace:*",
     "@ryangreenup/echarts": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-button": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-datatable": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-input": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-number-input": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-popover": "workspace:*",
     "@solidjs/web": "catalog:solid2",
     "solid-js": "catalog:solid2"
   },

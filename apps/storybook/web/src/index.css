@@ -4,6 +4,16 @@
 @import "@ryangreenup/design-system/base.css";
 /* The theme. shadcn is unscoped, so it applies without a data-theme attribute. */
 @import "@ryangreenup/design-system/themes/shadcn.css";
+/* The other themes, each scoped to its data-theme value, for the stories that
+   switch theme. */
+@import "@ryangreenup/design-system/themes/chakra.css";
+@import "@ryangreenup/design-system/themes/john-holland.css";
+@import "@ryangreenup/design-system/themes/outlook.css";
+@import "@ryangreenup/design-system/themes/strapi.css";
+
+/* Workspace packages are linked through node_modules, which automatic source
+   detection skips: register the adapter components for their class names. */
+@source "../../../zag-framework-adapter";
 
 @theme {
   --font-sans: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
