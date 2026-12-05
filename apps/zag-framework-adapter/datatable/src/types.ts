@@ -1,3 +1,5 @@
+import type { SortingState } from "@ryangreenup/tanstack-solid/table";
+
 import type { ColumnDef, RowData } from "./features";
 import type { DatatableKeymap } from "./keyboard";
 import type { SearchProvider } from "./search";
@@ -26,11 +28,18 @@ interface DatatableProps<T extends RowData> {
    * set this, or bound the height of the root with `class`.
    */
   height?: string;
+  /**
+   * The sort the table starts with, as `[{ id, desc }]`. The user can still
+   * change it. Passing a new value sorts by it again.
+   */
+  initialSorting?: SortingState;
   /** Key descriptor to action map. Replaces the default keymap. */
   keymap?: DatatableKeymap;
   /** Called as the highlighted row moves; `row` is undefined when cleared. */
   onCurrentRowChange?: (row: T | undefined, index: number) => void;
   onRowClick?: (row: T) => void;
+  /** Called when the user changes the sort from a column header. */
+  onSortingChange?: (sorting: SortingState) => void;
   /** Called when a row is committed with Enter, Space or a click. */
   onRowSelect?: (row: T, index: number) => void;
   /** Rows rendered beyond each edge of the viewport. Defaults to 5. */

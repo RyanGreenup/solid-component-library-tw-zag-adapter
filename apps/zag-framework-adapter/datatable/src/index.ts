@@ -21,3 +21,4 @@ export {
 } from "./search-fuzzysort";
 export type { DatatableProps } from "./types";
 export type { ColumnDef } from "./features";
+export type { SortingState } from "@ryangreenup/tanstack-solid/table";

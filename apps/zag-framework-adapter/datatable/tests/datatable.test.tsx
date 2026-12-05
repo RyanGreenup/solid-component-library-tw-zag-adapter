@@ -4,7 +4,12 @@ import { cleanup, fireEvent, render } from "@solidjs/testing-library";
 import { createSignal, flush } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { ColumnDef, DatatableProps, SearchProvider } from "../src";
+import type {
+  ColumnDef,
+  DatatableProps,
+  SearchProvider,
+  SortingState,
+} from "../src";
 
 import { Datatable } from "../src";
 
@@ -256,5 +261,25 @@ describe("datatable", () => {
     expect(
       document.querySelector('[data-slot="datatable-filter-trigger"]'),
     ).toBeNull();
+  });
+
+  it("starts with the given sort and reports a change", async () => {
+    const onSortingChange = vi.fn<(sorting: SortingState) => void>();
+    render(() => (
+      <Table
+        initialSorting={[{ desc: true, id: "id" }]}
+        onSortingChange={onSortingChange}
+      />
+    ));
+
+    await vi.waitFor(() => {
+      expect(one('[data-slot="datatable-cell"]').textContent).toBe("599");
+    });
+
+    expect(one("th:nth-child(1)").ariaSort).toBe("descending");
+
+    fireEvent.click(one('th:nth-child(2) [data-slot="datatable-sort"]'));
+
+    expect(onSortingChange).toHaveBeenCalledWith([{ desc: false, id: "name" }]);
   });
 });

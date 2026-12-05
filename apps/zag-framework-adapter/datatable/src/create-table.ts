@@ -8,7 +8,7 @@ import {
   createTable,
   functionalUpdate,
 } from "@ryangreenup/tanstack-solid/table";
-import { createMemo, createSignal } from "solid-js";
+import { createMemo, createSignal, untrack } from "solid-js";
 
 import type { ColumnDef, Row, RowData, Table } from "./features";
 import type { SearchProvider } from "./search";
@@ -63,7 +63,10 @@ function withChecklistFilter<T extends RowData>(
 function createDatatableTable<T extends RowData>(
   props: DatatableProps<T>,
 ): DatatableTable<T> {
-  const [sorting, setSorting] = createSignal<SortingState>([]);
+  // Follows `initialSorting`: a new value replaces what the user chose
+  const [sorting, setSorting] = createSignal<SortingState>(
+    () => props.initialSorting ?? [],
+  );
   const [filters, setFilters] = createSignal<ColumnFiltersState>([]);
   const [globalFilter, setGlobalFilter] = createSignal("");
   const isSearchEnabled = (): boolean => props.enableGlobalFilter !== false;
@@ -98,7 +101,9 @@ function createDatatableTable<T extends RowData>(
       );
     },
     onSortingChange: (updater) => {
-      setSorting((previous) => functionalUpdate(updater, previous));
+      const next = functionalUpdate(updater, untrack(sorting));
+      setSorting(next);
+      props.onSortingChange?.(next);
     },
     state: {
       get columnFilters() {
