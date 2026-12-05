@@ -25,3 +25,6 @@ __pycache__
 .turbo
 .vscode
 .worktools
+apps/tui/.lib.napi-stage-urV3Rw/index.d.ts
+apps/tui/.lib.napi-stage-urV3Rw/index.js
+apps/tui/.lib.napi-stage-urV3Rw/rs-lib.linux-x64-gnu.node
