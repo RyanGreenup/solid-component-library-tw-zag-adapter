@@ -11,13 +11,18 @@ import {
   Chart,
   DonutChart,
   EchartThemeProvider,
+  FlameChart,
+  FlameGraphDataContainer,
   LineChart,
   SparkAreaChart,
   SparkBarChart,
   SparkLineChart,
   useTokenTheme,
 } from "@ryangreenup/echarts";
+import { Show } from "solid-js";
 import { expect, waitFor } from "storybook/test";
+
+import { CPU_PROFILE } from "./flamechart/data";
 
 const MONTHLY = [
   { margin: 18, month: "Jan", returns: 12, sales: 120 },
@@ -182,6 +187,39 @@ export const CustomPalette: Story = {
       <BrandThemed />
     </Frame>
   ),
+};
+
+const FLAME_DATA = new FlameGraphDataContainer(CPU_PROFILE);
+
+/**
+ * The bare flame chart: one tree on a canvas, as tall as the tree is deep.
+ * `Components/Flamechart` composes it with a table, a search and a menu.
+ *
+ * @returns The chart, or nothing for an empty profile.
+ */
+const Flame = (): JSX.Element => (
+  <div class="w-full bg-background p-4 text-foreground">
+    <Show when={FLAME_DATA.getRoot()}>
+      {(root) => (
+        <FlameChart
+          data={FLAME_DATA}
+          root={root()}
+          totalViewTicks={root().value}
+        />
+      )}
+    </Show>
+  </div>
+);
+
+/** A CPU profile as a flame graph, colored by package. */
+export const FlameGraph: Story = {
+  render: () => <Flame />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    await waitFor(async () => {
+      const canvas = canvasElement.querySelector("canvas");
+      await expect(canvas?.width ?? 0).toBeGreaterThan(0);
+    });
+  },
 };
 
 export default meta;
