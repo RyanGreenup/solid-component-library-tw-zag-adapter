@@ -32,6 +32,11 @@ Open <http://localhost:6006> for the component showcase.
   the adapter's own: `popover` and `number-input` (`@zag-js/popover` and
   `@zag-js/number-input` behind `createZag`), `input` and `button`. It reaches
   TanStack Table and TanStack Virtual through `packages/tanstack-solid`.
+- `apps/zag-framework-adapter/flamechart` is a flame graph: the `FlameChart`
+  canvas of `packages/echarts` composed with the adapter's `datatable`,
+  `input-group`, `segment-group`, `select`, `checkbox`, `menu`, `dialog`,
+  `textarea`, `badge`, `separator` and `button`. It has a top table, a search, a
+  sandwich view and diff profiles. Start at its README.
 - `apps/zag-framework-adapter/cli` exposes the `zag-framework-adapter-cli`
   command and depends on `@ryangreenup/zag-framework-adapter-lib` via
   `workspace:*`.

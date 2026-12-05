@@ -26,6 +26,8 @@
     "@ryangreenup/zag-framework-adapter-checkbox": "workspace:*",
     "@ryangreenup/zag-framework-adapter-combobox": "workspace:*",
     "@ryangreenup/zag-framework-adapter-datatable": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-dialog": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-flamechart": "workspace:*",
     "@ryangreenup/zag-framework-adapter-input": "workspace:*",
     "@ryangreenup/zag-framework-adapter-input-group": "workspace:*",
     "@ryangreenup/zag-framework-adapter-menu": "workspace:*",

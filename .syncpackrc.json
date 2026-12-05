@@ -31,7 +31,8 @@
         "@ryangreenup/zag-framework-adapter-segment-group",
         "@ryangreenup/zag-framework-adapter-select",
         "@ryangreenup/zag-framework-adapter-separator",
-        "@ryangreenup/zag-framework-adapter-textarea"
+        "@ryangreenup/zag-framework-adapter-textarea",
+        "@ryangreenup/zag-framework-adapter-flamechart"
       ],
       "dependencies": ["solid-js", "@solidjs/web"],
       "dependencyTypes": ["peer"],
