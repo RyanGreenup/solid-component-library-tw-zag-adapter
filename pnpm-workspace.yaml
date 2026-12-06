@@ -94,6 +94,8 @@ catalog:
   playwright: ^1.64.0
   jsdom: ^30.1.2
   lefthook: 2.1.14
+  # Its web components are what packages/likec4-solid renders.
+  likec4: ^1.60.0
   react: ^19.3.0
   react-dom: ^19.3.0
   storybook: ^10.6.2

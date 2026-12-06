@@ -1,0 +1,14 @@
+specification {
+  element app {
+    style {
+      shape browser
+      color green
+    }
+  }
+  element package
+  element external {
+    style {
+      color muted
+    }
+  }
+}

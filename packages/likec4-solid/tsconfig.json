@@ -1,0 +1,12 @@
+{
+  "extends": "@ryangreenup/typescript-config/node-app.json",
+  "compilerOptions": {
+    // The components run in the browser, and the package is Solid 2 JSX.
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    // The unit tests run in Node but use no Node APIs.
+    "types": []
+  },
+  "include": ["src", "tests"]
+}

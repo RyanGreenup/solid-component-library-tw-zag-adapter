@@ -7,6 +7,11 @@ charts of `@ryangreenup/echarts`.
 
 The app takes Solid and its Vite compiler from the `solid2` catalog.
 
+The `Diagrams/LikeC4` stories render `@ryangreenup/likec4-solid` against the
+LikeC4 model in `diagrams/workspace`. The LikeC4 Vite plugin in
+`.storybook/vite.config.ts` compiles that model, so the stories work in
+Storybook only, not in the app.
+
 ## Development
 
 Install workspace dependencies from the repository root with `pnpm install`,

@@ -1,0 +1,44 @@
+model {
+  storybook = app 'Storybook' {
+    description 'Shows every workspace component in a story'
+    technology 'Storybook, Vite'
+  }
+
+  designSystem = package 'Design system' {
+    description 'Theme tokens as CSS custom properties'
+    technology 'Tailwind CSS'
+  }
+
+  zagAdapter = package 'Zag adapter components' {
+    description 'Button, input, number input, popover and datatable on Zag machines'
+    technology 'Solid 2, Zag.js'
+  }
+
+  tanstackSolid = package 'TanStack bindings' {
+    description 'Binds TanStack Table and TanStack Virtual to Solid reactivity'
+    technology 'Solid 2'
+  }
+
+  echarts = package 'Charts' {
+    description 'Chart components themed from the design-system tokens'
+    technology 'Solid 2, ECharts'
+  }
+
+  likec4Solid = package 'LikeC4 views' {
+    description 'Renders LikeC4 views through a custom element'
+    technology 'Solid 2'
+  }
+
+  likec4 = external 'LikeC4' {
+    description 'Compiles the model and provides the view web component'
+    technology 'Vite plugin, React'
+  }
+
+  storybook -> designSystem 'loads the theme tokens from'
+  storybook -> zagAdapter 'shows'
+  storybook -> echarts 'shows'
+  storybook -> likec4Solid 'shows'
+  zagAdapter -> tanstackSolid 'builds the datatable with'
+  echarts -> designSystem 'reads colors from'
+  likec4Solid -> likec4 'registers and configures the element of'
+}

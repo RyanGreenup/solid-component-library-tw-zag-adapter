@@ -60,7 +60,9 @@ const config: StorybookConfig = {
       ...viteConfig,
       plugins: [
         ...plugins.filter((plugin) => !isSolidCompiler(plugin)),
-        solid(),
+        // The LikeC4 plugin's modules are React components. Left in, Solid's
+        // hot reload would wrap them as Solid components.
+        solid({ exclude: [/likec4:plugin\//u] }),
       ],
     };
   },

@@ -1,7 +1,15 @@
 import type { UserConfig } from "vite";
 
 import tailwindcss from "@tailwindcss/vite";
+import { LikeC4VitePlugin as likeC4VitePlugin } from "likec4/vite-plugin";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
+
+// The LikeC4 project the stories of `@ryangreenup/likec4-solid` render. Its
+// `name` in likec4.config.json sets the `likec4:webcomponents/workspace` id.
+const likeC4Workspace = fileURLToPath(
+  new URL("../diagrams/workspace", import.meta.url),
+);
 
 // Storybook's own Vite config. The app config is not loaded here, so
 // solid() options (server functions) do not apply to stories. Do not add
@@ -27,7 +35,10 @@ const ZAG_MACHINES = [
 
 const config: UserConfig = defineConfig({
   optimizeDeps: { include: ZAG_MACHINES },
-  plugins: [tailwindcss()],
+  plugins: [
+    tailwindcss(),
+    likeC4VitePlugin({ workspace: likeC4Workspace, throwIfInvalid: true }),
+  ],
 });
 
 // Vite requires a default export for its config file

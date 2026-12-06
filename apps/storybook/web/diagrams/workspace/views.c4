@@ -1,0 +1,21 @@
+views {
+  view index {
+    title 'Component library'
+    description 'The workspace packages and the Storybook app that shows them'
+    include *
+  }
+
+  view diagrams {
+    title 'LikeC4 views'
+    description 'The packages behind a rendered diagram'
+    include storybook, likec4Solid, likec4
+  }
+
+  dynamic view render {
+    title 'Rendering a view'
+    description 'What happens when a story renders a LikeC4 view'
+    storybook -> likec4Solid 'renders the bound view component'
+    likec4Solid -> likec4 'registers the custom element once'
+    likec4Solid -> likec4 'sets view-id and the other attributes'
+  }
+}

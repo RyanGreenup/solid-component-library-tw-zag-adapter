@@ -134,11 +134,13 @@ module.exports = {
         "fail at runtime or build time regardless. Exception: napi-rs " +
         "loaders probe every platform binary (`./name.<platform>.node`, " +
         "`./name.wasi.cjs`, `<pkg>-<platform>`) inside try/catch, so all " +
-        "but the host's are expected to be missing.",
+        "but the host's are expected to be missing. The `likec4:` modules " +
+        "are virtual: the LikeC4 Vite plugin generates them at build time.",
       from: {},
       to: {
         couldNotResolve: true,
         pathNot: [
+          "^likec4:",
           "[.](?:node|wasi(?:-browser)?[.]c?js)$",
           "-(?:android|darwin|freebsd|linux|openharmony|win32|wasm32)-[a-z0-9-]+(?:/package[.]json)?$",
         ],
