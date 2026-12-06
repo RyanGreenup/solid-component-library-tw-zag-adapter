@@ -124,26 +124,55 @@ const Dialog = (props: DialogProps): JSX.Element => {
   );
 };
 
+// The props the machine sets on a button part that a caller's value cannot
+// join. `mergeProps` runs both handlers and merges both styles, but any other
+// prop takes the machine's value, so a caller's would be dropped without a
+// word. The part's type refuses them instead. Set them on `Dialog`: `ids` for
+// the ids, `dir` for the direction. `tests/owned-props.test.tsx` holds each
+// list to what the machine returns, so a Zag upgrade cannot drift from it.
+const TRIGGER_OWNED_PROPS = [
+  "aria-controls",
+  "aria-expanded",
+  "aria-haspopup",
+  "dir",
+  "id",
+  "type",
+] as const;
+const CLOSE_OWNED_PROPS = ["dir", "type"] as const;
+
 /** What a `render` function receives: a button's props, less its children. */
 type DialogButtonPartProps = Omit<ComponentProps<"button">, "children">;
 
-interface DialogTriggerProps extends ComponentProps<"button"> {
-  /**
-   * Render another element in place of the part's own `<button>`, such as a
-   * `Button`. Spread the props it is given onto that element, which supplies
-   * its own children.
-   */
-  render?: RenderProp<DialogButtonPartProps> | undefined;
-}
+/**
+ * A button part's props: a button's, with the machine's own refused. `never`
+ * and not only `Omit`, which lets a hyphenated JSX attribute such as
+ * `aria-expanded` through unchecked.
+ */
+type ButtonPartProps<Owned extends string> = Omit<
+  ComponentProps<"button">,
+  Owned
+> &
+  Partial<Record<Owned, never>> & {
+    /**
+     * Render another element in place of the part's own `<button>`, such as a
+     * `Button`. Spread the props it is given onto that element, which supplies
+     * its own children.
+     */
+    render?: RenderProp<DialogButtonPartProps> | undefined;
+  };
 
-type DialogCloseProps = DialogTriggerProps;
+type DialogTriggerProps = ButtonPartProps<(typeof TRIGGER_OWNED_PROPS)[number]>;
+
+type DialogCloseProps = ButtonPartProps<(typeof CLOSE_OWNED_PROPS)[number]>;
 
 /**
  * The button that opens the dialog. Unstyled: pass `class`, or `render` a
  * `Button`.
  *
  * @param props - Button props, and `render`. Your handlers run before the
- *   machine's; the machine keeps `id` and the ARIA state.
+ *   machine's, and `event.preventDefault()` in your `onClick` stops it
+ *   opening. The machine owns `id`, `type`, `dir` and the ARIA state: set
+ *   `ids` and `dir` on `Dialog`.
  * @returns The button.
  */
 const DialogTrigger = (props: DialogTriggerProps): JSX.Element => {
@@ -170,7 +199,8 @@ const DialogTrigger = (props: DialogTriggerProps): JSX.Element => {
  * `Button`.
  *
  * @param props - Button props, and `render`. Your handlers run before the
- *   machine's.
+ *   machine's, and `event.preventDefault()` in your `onClick` keeps the
+ *   dialog open. The machine owns `type` and `dir`.
  * @returns The button.
  */
 const DialogClose = (props: DialogCloseProps): JSX.Element => {
@@ -336,6 +366,7 @@ const DialogContent = (props: DialogContentProps): JSX.Element => {
 };
 
 export {
+  CLOSE_OWNED_PROPS,
   Dialog,
   DialogClose,
   DialogContent,
@@ -343,6 +374,7 @@ export {
   DialogPositioner,
   DialogRootProvider,
   DialogTrigger,
+  TRIGGER_OWNED_PROPS,
   useDialog,
   useDialogContext,
 };

@@ -68,6 +68,30 @@ On every part, your event handlers and `ref` run before the machine's, and your
 `style` is merged with the machine's, whose declarations win. The machine keeps
 `id`, the ARIA state and `data-state`.
 
+Your `onClick` on a `DialogTrigger` or a `DialogClose` can stop the machine:
+call `event.preventDefault()` and the dialog stays as it is.
+
+```tsx
+<DialogClose
+  onClick={(event) => {
+    if (!form.reportValidity()) {
+      event.preventDefault();
+    }
+  }}
+>
+  Save changes
+</DialogClose>
+```
+
+To close only after something async, such as a save, control `open` on `Dialog`
+instead.
+
+The two button parts refuse, in their types, the props the machine would
+replace: `id`, `type`, `dir` and the ARIA state on the trigger, `type` and `dir`
+on a close button. Set them on the root:
+`<Dialog ids={{ trigger: "open-profile" }}>` names the parts, and `dir` sets the
+direction.
+
 When something outside the parts needs the dialog's API, call `useDialog()` and
 hand the result to `<DialogRootProvider value={dialog}>` in place of `Dialog`.
 Inside the parts, `useDialogContext()` returns the same thing: `api`, the
@@ -113,6 +137,8 @@ tests/
                              nesting, nonmodal, hook-backed roots.
   dialog-lifecycle.test.tsx  Controlled round trips and unmounting, in jsdom,
                              under the Solid diagnostics guard.
+  owned-props.test.tsx       The props the button parts refuse are the ones the
+                             machine sets.
   structure.test.ts          No source file imports a Zag runtime.
   support/harness.ts         settleFrames and the Solid diagnostics guard.
 ```
