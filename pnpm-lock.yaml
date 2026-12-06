@@ -257,6 +257,9 @@ catalogs:
     '@zag-js/core':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
+    '@zag-js/solid':
+      specifier: 2.0.0-next.4
+      version: 2.0.0-next.4
     '@zag-js/toggle':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
@@ -423,6 +426,9 @@ catalogs:
       specifier: ^5.0.4
       version: 5.1.2
   solid2:
+    '@solidjs/diagnostics':
+      specifier: 2.0.4
+      version: 2.0.4
     '@solidjs/testing-library':
       specifier: 1.0.0-rc.2
       version: 1.0.0-rc.2
@@ -1040,6 +1046,9 @@ importers:
       '@ryangreenup/typescript-config':
         specifier: workspace:*
         version: link:../../../packages/typescript_config
+      '@solidjs/diagnostics':
+        specifier: catalog:solid2
+        version: 2.0.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vitest@5.1.2)
       '@solidjs/testing-library':
         specifier: catalog:solid2
         version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
@@ -1055,6 +1064,9 @@ importers:
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
+      '@zag-js/solid':
+        specifier: 'catalog:'
+        version: 2.0.0-next.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       '@zag-js/toggle':
         specifier: 'catalog:'
         version: 2.0.0-next.4
@@ -3857,6 +3869,16 @@ packages:
   '@solidjs/compiler@2.0.3':
     resolution: {integrity: sha512-05CTYXgogEf1Ww7AXFRKbIhmev5RrEyEumBjqyubTD0015l26f6DySW8/pbkEcWIaSRzTtbE4usuMIOOugig/Q==}
 
+  '@solidjs/diagnostics@2.0.4':
+    resolution: {integrity: sha512-nAUCcnIEaWuPwpL0vnA9IUhPRfLWUmkAD4Hh2B7vietzuP87aIxFTud+AFNS5HFJruC1cQMIAjxSwYR5s1AXZQ==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.4
+      solid-js: ^2.0.4
+      vitest: '>=2.0.0'
+    peerDependenciesMeta:
+      vitest:
+        optional: true
+
   '@solidjs/signals@2.0.4':
     resolution: {integrity: sha512-U/Z0DOsoJO18Wsw/5piSrJhtj85nMOOD/ldn8ZP+CCA5RVcu4GDheNTOECOZwxCS+l7BVIzIakToJC91Q6lMXQ==}
     engines: {node: '>=22.12.0'}
@@ -4788,6 +4810,12 @@ packages:
 
   '@zag-js/dom-query@2.0.0-next.4':
     resolution: {integrity: sha512-PS/RcCu+X2rdjsh7+BoHZRurZhJCsrpOPeKFw5knooP3yoQW4YegYINebe6r+lcTXdMh7GegjbgjTgZz60GPXg==}
+
+  '@zag-js/solid@2.0.0-next.4':
+    resolution: {integrity: sha512-ht8wyIX1gFnWIQQNn6+FGQ5xVsSD4dYmdMH0NIn48Eao7kIHMe9OLehOKeJiFJUB7oNYDb76/+Q2qb0kuuw0cw==}
+    peerDependencies:
+      '@solidjs/web': '>=2.0.0-rc.19'
+      solid-js: '>=2.0.0-rc.19'
 
   '@zag-js/toggle@2.0.0-next.4':
     resolution: {integrity: sha512-IkHnj2qA5cJqAyVhu2rbRRLJKJI0YsO9Gg7JpB5igK2p5IXVq8aDPrq00dYQ1vFDT3nQzkfVG/AptOXDXxqrmw==}
@@ -10079,6 +10107,14 @@ snapshots:
       '@solidjs/compiler-wasm32-wasi': 2.0.3
       '@solidjs/compiler-win32-x64-msvc': 2.0.3
 
+  '@solidjs/diagnostics@2.0.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)(vitest@5.1.2)':
+    dependencies:
+      '@solidjs/signals': 2.0.4
+      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      solid-js: 2.0.4
+    optionalDependencies:
+      vitest: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   '@solidjs/signals@2.0.4': {}
 
   '@solidjs/testing-library@1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
@@ -10938,6 +10974,14 @@ snapshots:
   '@zag-js/dom-query@2.0.0-next.4':
     dependencies:
       '@zag-js/types': 2.0.0-next.4
+
+  '@zag-js/solid@2.0.0-next.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+    dependencies:
+      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+      solid-js: 2.0.4
 
   '@zag-js/toggle@2.0.0-next.4':
     dependencies:

@@ -13,5 +13,5 @@
  */
 export { createZag } from "./vanilla.js";
 export type { Connect, ZagProps } from "./vanilla.js";
-export { normalizeProps, toSolidProps } from "./normalize-props.js";
+export { cssObject, normalizeProps, toSolidProps } from "./normalize-props.js";
 export type { PropTypes } from "./normalize-props.js";

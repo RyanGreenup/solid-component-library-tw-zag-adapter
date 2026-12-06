@@ -34,11 +34,13 @@
   "devDependencies": {
     "@ryangreenup/oxlint-config": "workspace:*",
     "@ryangreenup/typescript-config": "workspace:*",
+    "@solidjs/diagnostics": "catalog:solid2",
     "@solidjs/testing-library": "catalog:solid2",
     "@solidjs/vite-plugin": "catalog:solid2",
     "@solidjs/web": "catalog:solid2",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
+    "@zag-js/solid": "catalog:",
     "@zag-js/toggle": "catalog:",
     "bumpp": "catalog:",
     "jsdom": "catalog:",
