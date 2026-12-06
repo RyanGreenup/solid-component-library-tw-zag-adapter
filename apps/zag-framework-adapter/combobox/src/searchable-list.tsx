@@ -201,6 +201,8 @@ const SearchableList = <T extends CollectionItem>(
       highlightedValue={toZagHighlight(props.highlightedValue)}
       inline
       inputBehavior="autohighlight"
+      // Left alone, the machine starts the search on an initial selection.
+      inputValue={query()}
       multiple={props.multiple}
       name={props.name}
       onHighlightChange={props.onHighlightChange}

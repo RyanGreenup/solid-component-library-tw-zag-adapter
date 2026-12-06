@@ -71,7 +71,8 @@ needs them.
   `isItemDisabled`, a row renderer as `children`, the selection props, and
   `highlightedValue` with `onHighlightChange` to own the cursor.
   `selectionFollowsCursor` selects the option under the cursor. Rows are
-  `itemHeight` pixels high (32) in a list `listHeight` pixels high (288).
+  `itemHeight` pixels high (32) in a list `listHeight` pixels high (288). The
+  search starts empty, also when a `value` is already selected.
 
 ## Differences from nov-14
 

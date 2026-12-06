@@ -274,6 +274,29 @@ describe("searchable list", () => {
     });
   });
 
+  it("starts with an empty search when an option is already selected", async () => {
+    const screen = render(() => (
+      <SearchableList
+        items={PEOPLE}
+        label="People"
+        placeholder="Search"
+        value={["Person 3"]}
+      />
+    ));
+    await vi.waitFor(() => {
+      expect(
+        screen
+          .getByRole("option", { name: "Person 3" })
+          .getAttribute("aria-selected"),
+      ).toBe("true");
+    });
+
+    expect(
+      screen.getByRole<HTMLInputElement>("combobox", { name: "People" }).value,
+    ).toBe("");
+    expect(screen.getByRole("option", { name: "Person 1" })).toBeDefined();
+  });
+
   it("selects with the keyboard past the rendered rows", async () => {
     const onSelect = vi.fn<(item: string | undefined) => void>();
     const screen = render(() => (
