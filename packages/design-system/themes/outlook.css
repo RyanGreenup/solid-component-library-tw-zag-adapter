@@ -1,0 +1,527 @@
+/* Outlook theme: Fluent 2 palette mapped onto the shadcn variables. */
+:root[data-theme="outlook"] {
+  /* Segoe UI where it exists (Windows), then the closest humanist fallbacks. */
+  --theme-font:
+    "Segoe UI Variable Text", "Segoe UI", "Selawik", "Noto Sans", "Open Sans",
+    system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  /* Fluent radius ramp: 2 / 4 / 4 / 8 / 12 / 16 / pill. */
+  --rad-sm: calc(var(--radius) * 0.5);
+  --rad-md: var(--radius);
+  --rad-lg: var(--radius);
+  --rad-xl: calc(var(--radius) * 2);
+  --rad-2xl: calc(var(--radius) * 3);
+  --rad-3xl: calc(var(--radius) * 4);
+  --rad-4xl: calc(var(--radius) * 6);
+
+  --background: #ffffff;
+  --foreground: #242424;
+  --card: #ffffff;
+  --card-foreground: #242424;
+  --popover: #ffffff;
+  --popover-foreground: #242424;
+  --primary: #0f6cbd;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f5f5;
+  --secondary-foreground: #242424;
+  --muted: #f0f0f0;
+  --muted-foreground: #616161;
+  --accent: #f5f5f5;
+  --accent-foreground: #242424;
+  --destructive: #c50f1f;
+  --border: #e0e0e0;
+  --input: #d1d1d1;
+  --ring: #000000;
+  --chart-1: #b4d6fa;
+  --chart-2: #479ef5;
+  --chart-3: #0f6cbd;
+  --chart-4: #0f548c;
+  --chart-5: #0c3b5e;
+  --radius: 0.25rem;
+  --sidebar: #f5f5f5;
+  --sidebar-foreground: #242424;
+  --sidebar-primary: #0f6cbd;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #cfe4fa;
+  --sidebar-accent-foreground: #242424;
+  --sidebar-border: #e0e0e0;
+  --sidebar-ring: #000000;
+
+  /* Outlook-specific surfaces that have no shadcn token. */
+  --ol-shell: #f5f5f5;
+  --ol-rail: #ebebeb;
+  --ol-header: #0f6cbd;
+  --ol-header-hover: rgb(255 255 255 / 0.16);
+  --ol-search: rgb(255 255 255 / 0.84);
+  --ol-search-focus: #ffffff;
+  --ol-search-placeholder: #424242;
+  --ol-accent-text: #0f6cbd;
+  --ol-brand-hover: #115ea3;
+  --ol-brand-pressed: #0f548c;
+  --ol-hover: #e6e6e6;
+  --ol-row-hover: #f5f5f5;
+  --ol-selected: #cfe4fa;
+  --ol-flagged: #fffbd6;
+  --ol-divider: #f0f0f0;
+  --ol-stroke: #d1d1d1;
+  --ol-stroke-strong: #616161;
+  --ol-disabled: #bdbdbd;
+  --ol-avatar-bg: #b4d6fa;
+  --ol-avatar-fg: #0e4775;
+  --ol-badge-bg: #ebf3fc;
+  --ol-badge-fg: #115ea3;
+  --ol-badge-border: #b4d6fa;
+  --ol-shadow-2: 0 0 2px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.14);
+  --ol-shadow-4: 0 0 2px rgb(0 0 0 / 0.12), 0 2px 4px rgb(0 0 0 / 0.14);
+  --ol-shadow-16: 0 0 2px rgb(0 0 0 / 0.12), 0 8px 16px rgb(0 0 0 / 0.14);
+  --ol-shadow-64: 0 0 8px rgb(0 0 0 / 0.2), 0 32px 64px rgb(0 0 0 / 0.24);
+
+  @media (prefers-color-scheme: dark) {
+    --background: #292929;
+    --foreground: #ffffff;
+    --card: #292929;
+    --card-foreground: #ffffff;
+    --popover: #292929;
+    --popover-foreground: #ffffff;
+    --primary: #115ea3;
+    --primary-foreground: #ffffff;
+    --secondary: #333333;
+    --secondary-foreground: #ffffff;
+    --muted: #3d3d3d;
+    --muted-foreground: #adadad;
+    --accent: #3d3d3d;
+    --accent-foreground: #ffffff;
+    --destructive: #dc626d;
+    --border: #424242;
+    --input: #666666;
+    --ring: #ffffff;
+    --chart-1: #0c3b5e;
+    --chart-2: #0f548c;
+    --chart-3: #0f6cbd;
+    --chart-4: #479ef5;
+    --chart-5: #b4d6fa;
+    --sidebar: #1f1f1f;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #115ea3;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #0e4775;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #424242;
+    --sidebar-ring: #ffffff;
+
+    --ol-shell: #1f1f1f;
+    --ol-rail: #141414;
+    --ol-header: #0c3b5e;
+    --ol-header-hover: rgb(255 255 255 / 0.12);
+    --ol-search: rgb(0 0 0 / 0.32);
+    --ol-search-focus: #141414;
+    --ol-search-placeholder: #d6d6d6;
+    --ol-accent-text: #479ef5;
+    --ol-brand-hover: #0f6cbd;
+    --ol-brand-pressed: #0c3b5e;
+    --ol-hover: #333333;
+    --ol-row-hover: #333333;
+    --ol-selected: #0e4775;
+    --ol-flagged: #423d14;
+    --ol-divider: #333333;
+    --ol-stroke: #666666;
+    --ol-stroke-strong: #adadad;
+    --ol-disabled: #5c5c5c;
+    --ol-avatar-bg: #0e4775;
+    --ol-avatar-fg: #b4d6fa;
+    --ol-badge-bg: #082338;
+    --ol-badge-fg: #479ef5;
+    --ol-badge-border: #0e4775;
+    --ol-shadow-2: 0 0 2px rgb(0 0 0 / 0.24), 0 1px 2px rgb(0 0 0 / 0.28);
+    --ol-shadow-4: 0 0 2px rgb(0 0 0 / 0.24), 0 2px 4px rgb(0 0 0 / 0.28);
+    --ol-shadow-16: 0 0 2px rgb(0 0 0 / 0.24), 0 8px 16px rgb(0 0 0 / 0.28);
+    --ol-shadow-64: 0 0 8px rgb(0 0 0 / 0.4), 0 32px 64px rgb(0 0 0 / 0.48);
+  }
+
+  /*
+   * Component properties. Components read these with a fallback to a token,
+   * so a theme recolours a state here without a selector.
+   */
+  --app-shell-bg: var(--ol-shell);
+  --app-header-bg: var(--ol-header);
+  --app-header-fg: #ffffff;
+  --app-rail-bg: var(--ol-rail);
+  --nav-item-hover-bg: var(--ol-hover);
+  --nav-item-active-bg: var(--ol-selected);
+  --nav-item-active-weight: 600;
+  --nav-item-active-icon: var(--ol-accent-text);
+  --listbox-item-hover-bg: var(--ol-row-hover);
+  --listbox-item-selected-bg: var(--ol-selected);
+  --mail-list-bg: var(--background);
+  --mail-reading-bg: transparent;
+}
+
+/*
+ * The skin: rules that restyle components beyond what the tokens and the
+ * component properties above can reach. They sit in the `theme-skin` layer,
+ * which `base.css` declares after Tailwind's layers, so they outrank the
+ * utilities on a component and still lose to any unlayered app CSS.
+ *
+ * Selectors use the hooks of the styling contract only (see the README):
+ * `data-slot`, `data-button` with `data-variant` and `data-size`, and state
+ * attributes. No class names, no element chains, no `:nth-child`, and no
+ * `aria-label` text.
+ */
+@layer theme-skin {
+  :root[data-theme="outlook"] {
+    /* ------------------------------------------------------------------ */
+    /* Primitives                                                          */
+    /* ------------------------------------------------------------------ */
+
+    /* Buttons: Fluent "subtle" by default, semibold for primary and outline. */
+    [data-button] {
+      font-weight: 400;
+    }
+    [data-button]:active {
+      translate: none;
+    }
+    [data-button]:disabled {
+      opacity: 1;
+      color: var(--ol-disabled);
+    }
+    [data-button][data-variant="default"] {
+      padding-inline: 0.75rem;
+      font-weight: 600;
+    }
+    [data-button][data-variant="default"]:hover {
+      background: var(--ol-brand-hover);
+    }
+    [data-button][data-variant="default"]:active {
+      background: var(--ol-brand-pressed);
+    }
+    [data-button][data-variant="outline"] {
+      padding-inline: 0.75rem;
+      border-color: var(--ol-stroke);
+      font-weight: 600;
+    }
+    [data-button][data-variant="outline"]:hover {
+      background: var(--accent);
+    }
+
+    /* Fluent focus indicator: a solid 2px stroke instead of a soft glow. */
+    :is(
+      [data-button],
+      [data-slot="tabs-trigger"],
+      [data-slot="menu-trigger"],
+      [data-slot="nav-item"],
+      [data-slot="collapsible-trigger"]
+    ):focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 1px;
+      box-shadow: none;
+    }
+
+    /* Text fields: hairline box with a heavier bottom stroke, brand on focus. */
+    [data-slot="input"],
+    [data-slot="input-group"],
+    [data-slot="textarea"] {
+      border-color: var(--ol-stroke);
+      border-bottom-color: var(--ol-stroke-strong);
+      background: var(--background);
+    }
+    [data-slot="input"]:focus-visible,
+    [data-slot="input-group"]:focus-within,
+    [data-slot="textarea"]:focus-visible {
+      border-color: var(--ol-stroke);
+      border-bottom-color: var(--ol-accent-text);
+      box-shadow: inset 0 -1px 0 var(--ol-accent-text);
+    }
+
+    /* Avatars: tinted initials, no outline ring. */
+    [data-slot="avatar"]::after {
+      border-color: transparent;
+    }
+    [data-slot="avatar-fallback"] {
+      background: var(--ol-avatar-bg);
+      color: var(--ol-avatar-fg);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    [data-slot="avatar"][data-size="lg"] [data-slot="avatar-fallback"] {
+      font-size: 0.875rem;
+    }
+
+    /* Badges: brand tint. */
+    [data-slot="badge"] {
+      border-color: var(--ol-badge-border);
+      background: var(--ol-badge-bg);
+      color: var(--ol-badge-fg);
+    }
+
+    /* Tabs: neutral labels with a short, rounded brand indicator. */
+    [data-slot="tabs-trigger"] {
+      padding-inline: 0.625rem;
+      color: var(--muted-foreground);
+      font-weight: 400;
+    }
+    [data-slot="tabs-trigger"]:hover,
+    [data-slot="tabs-trigger"][data-selected] {
+      color: var(--foreground);
+    }
+    [data-slot="tabs-trigger"][data-selected] {
+      font-weight: 600;
+    }
+    [data-slot="tab-indicator"] {
+      width: calc(var(--width) - 1.25rem);
+      margin-inline: 0.625rem;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--ol-accent-text);
+    }
+
+    /* Tooltips: light surface with elevation, no arrow. */
+    [data-slot="tooltip-content"] {
+      padding: 0.3125rem 0.625rem;
+      background: var(--popover);
+      box-shadow: var(--ol-shadow-16);
+      color: var(--popover-foreground);
+    }
+    [data-slot="tooltip-arrow"] {
+      display: none;
+    }
+
+    /* Menus. */
+    [data-slot="menu-content"] {
+      border: 1px solid var(--border);
+      box-shadow: var(--ol-shadow-16);
+    }
+    [data-slot="menu-item"],
+    [data-slot="menu-radio-item"] {
+      min-height: 2rem;
+    }
+
+    /* Dialogs: dimmed scrim, deep shadow, plain action row. */
+    [data-slot="dialog-overlay"] {
+      background: rgb(0 0 0 / 0.4);
+      backdrop-filter: none;
+    }
+    [data-slot="dialog-content"] {
+      padding: 1.5rem;
+      box-shadow: var(--ol-shadow-64);
+    }
+    [data-slot="dialog-title"] {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.75rem;
+    }
+    [data-slot="dialog-footer"] {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* App chrome: header, rail and toolbar                                */
+    /* ------------------------------------------------------------------ */
+
+    /* Suite header: brand bar, white controls, pale search box. */
+    [data-slot="app-header"] {
+      border: 0;
+    }
+    [data-slot="app-title"] {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    [data-slot="app-header"] [data-button] {
+      color: var(--app-header-fg);
+    }
+    [data-slot="app-header"] [data-button]:hover {
+      background: var(--ol-header-hover);
+      color: var(--app-header-fg);
+    }
+    [data-slot="app-header"] :is(button, input):focus-visible {
+      outline: 2px solid var(--app-header-fg);
+      outline-offset: 1px;
+      box-shadow: none;
+    }
+    [data-slot="app-header"] [data-slot="input-group"] {
+      border-color: transparent;
+      background: var(--ol-search);
+      box-shadow: none;
+      color: var(--foreground);
+    }
+    [data-slot="app-header"] [data-slot="input-group"]:focus-within {
+      border-color: transparent;
+      background: var(--ol-search-focus);
+    }
+    [data-slot="app-header"] [data-slot="input-group-control"]::placeholder {
+      color: var(--ol-search-placeholder);
+    }
+    [data-slot="app-header"] [data-slot="input-group-addon"] {
+      color: var(--ol-accent-text);
+    }
+    [data-slot="app-header"] [data-slot="avatar-fallback"] {
+      background: #ffffff;
+      color: var(--ol-brand-pressed);
+    }
+
+    /* App rail: darker strip, brand-coloured active app with an edge marker. */
+    [data-slot="app-rail"] {
+      gap: 0.25rem;
+      border: 0;
+    }
+    [data-slot="app-rail"] [data-button] {
+      position: relative;
+      width: 2.5rem;
+      height: 2.5rem;
+      color: var(--muted-foreground);
+    }
+    [data-slot="app-rail"] [data-button] svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    [data-slot="app-rail"] [data-button]:hover {
+      background: var(--background);
+      color: var(--ol-accent-text);
+    }
+    [data-slot="app-rail"] [data-button][aria-current="page"] {
+      background: transparent;
+      color: var(--ol-accent-text);
+    }
+    [data-slot="app-rail"] [data-button][aria-current="page"] svg {
+      fill: currentColor;
+      fill-opacity: 0.18;
+    }
+    [data-slot="app-rail"] [data-button][aria-current="page"]::before {
+      position: absolute;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      left: -0.25rem;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--ol-accent-text);
+      content: "";
+    }
+
+    /* Ribbon: floating white bar, brand-coloured glyphs, neutral labels. */
+    [data-slot="toolbar"] {
+      height: 2.75rem;
+      margin: 0.5rem 0.5rem 0.25rem;
+      padding-inline: 0.5rem;
+      border: 0;
+      border-radius: var(--radius);
+      box-shadow: var(--ol-shadow-4);
+    }
+    [data-slot="toolbar"]
+      [data-button]:not([data-variant="default"]):not(:disabled) {
+      color: var(--foreground);
+    }
+    [data-slot="toolbar"]
+      [data-button]:not([data-variant="default"]):not(:disabled)
+      svg {
+      color: var(--ol-accent-text);
+    }
+    [data-slot="toolbar"]
+      [data-button][data-tone="destructive"]:not(:disabled)
+      svg {
+      color: var(--destructive);
+    }
+    [data-slot="toolbar"]
+      [data-button]:not(:disabled)
+      svg[data-icon="inline-end"] {
+      color: var(--muted-foreground);
+    }
+    [data-slot="toolbar"] [data-slot="separator"] {
+      background: var(--ol-stroke);
+    }
+
+    /* Navigation: semibold section titles, brand-coloured counts. */
+    [data-slot="nav"] [data-slot="collapsible-trigger"] {
+      font-weight: 600;
+    }
+    [data-slot="nav"] [data-slot="collapsible-trigger"]:hover {
+      background: var(--ol-hover);
+    }
+    [data-slot="nav-item-count"] {
+      color: var(--ol-accent-text);
+      font-weight: 600;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Mail composites                                                     */
+    /* ------------------------------------------------------------------ */
+
+    /* Panes float on the shell behind wide, clear handles. The message list
+       is a raised card. */
+    [data-slot="app-shell"] > [data-slot="resizable"] {
+      padding: 0.25rem 0.5rem 0.5rem 0;
+    }
+    [data-slot="app-shell"] [data-slot="resizable-resize-trigger"] {
+      width: 0.5rem;
+      background: transparent;
+    }
+    [data-slot="app-shell"]
+      [data-slot="resizable-resize-trigger"]:is(
+        :hover,
+        :focus-visible,
+        [data-dragging]
+      ) {
+      background: linear-gradient(var(--ol-accent-text), var(--ol-accent-text))
+        center / 2px 100% no-repeat;
+    }
+    [data-slot="app-shell"]
+      [data-slot="resizable-panel"]:has(> [data-slot="mail-list"]) {
+      border-radius: var(--radius);
+      box-shadow: var(--ol-shadow-2);
+    }
+
+    /* Message list. */
+    [data-slot="mail-list-title"] {
+      font-size: 1rem;
+    }
+    /* Date group headings: plain semibold labels rather than tinted bands. */
+    [data-slot="mail-list"] [data-slot="listbox-item-group-label"] {
+      padding-top: 0.75rem;
+      padding-bottom: 0.25rem;
+      border-color: transparent;
+      background: transparent;
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    [data-slot="mail-list"] [data-slot="listbox-item"] {
+      border-color: var(--ol-divider);
+      cursor: pointer;
+    }
+    [data-slot="mail-list"]
+      [data-slot="listbox-content"]:focus-visible
+      [data-slot="listbox-item"][data-highlighted] {
+      outline: 2px solid var(--ring);
+      outline-offset: -2px;
+    }
+    /* Flagged rows get Outlook's pale yellow wash. */
+    [data-slot="mail-list"] [data-slot="listbox-item"][data-flagged] {
+      background: var(--ol-flagged);
+    }
+    [data-slot="mail-list"] [data-slot="listbox-item"][data-selected] {
+      background: var(--ol-selected);
+    }
+    /* Unread rows: brand bar and brand-coloured subject. */
+    [data-slot="mail-row-unread"] {
+      width: 3px;
+      background: var(--ol-accent-text);
+    }
+    [data-slot="listbox-item"][data-unread]
+      :is([data-slot="mail-row-subject"], [data-slot="mail-row-time"]) {
+      color: var(--ol-accent-text);
+    }
+    [data-slot="mail-row-actions"] [data-button]:hover {
+      background: color-mix(in srgb, var(--foreground) 10%, transparent);
+    }
+
+    /* Reading pane. */
+    [data-slot="mail-subject"] {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+    [data-slot="mail-message"] {
+      border: 0;
+      border-radius: var(--radius);
+      box-shadow: var(--ol-shadow-2);
+    }
+  }
+}

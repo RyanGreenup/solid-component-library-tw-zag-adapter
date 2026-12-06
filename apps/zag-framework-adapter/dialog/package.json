@@ -29,10 +29,12 @@
     "@solidjs/vite-plugin": "catalog:solid2",
     "@solidjs/web": "catalog:solid2",
     "@types/node": "catalog:",
+    "@vitest/browser-playwright": "catalog:",
     "jsdom": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
+    "playwright": "catalog:",
     "solid-js": "catalog:solid2",
     "typescript": "catalog:",
     "vitest": "catalog:"

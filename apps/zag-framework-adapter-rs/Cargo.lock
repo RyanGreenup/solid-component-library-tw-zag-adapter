@@ -126,9 +126,9 @@ dependencies = [
  "anyhow",
  "clap",
  "clap_complete",
- "zag_framework_adapter",
  "serde_json",
  "workspace_checks",
+ "zag_framework_adapter",
 ]
 
 [[package]]
@@ -151,15 +151,6 @@ checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
  "windows-sys",
-]
-
-[[package]]
-name = "zag_framework_adapter"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "workspace_checks",
 ]
 
 [[package]]
@@ -470,6 +461,15 @@ dependencies = [
  "tempfile",
  "toml",
  "walkdir",
+]
+
+[[package]]
+name = "zag_framework_adapter"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "workspace_checks",
 ]
 
 [[package]]

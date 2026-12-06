@@ -9,7 +9,9 @@ TypeScript CLI, library, SolidJS web apps, and a Rust-backed OpenTUI example.
   the official `@zag-js/solid` adapter are held to. Start at its README.
 - `apps/zag-framework-adapter/dialog` is a modal dialog built on that adapter:
   `@zag-js/dialog` behind `createZag`, with `createPresence` for its exit
-  animation. It exports its source and has no build step. Start at its README.
+  animation. Its parts are styled with Tailwind classes over the tokens of
+  `packages/design-system`. It exports its source and has no build step. Start
+  at its README.
 - `apps/zag-framework-adapter/cli` exposes the `zag-framework-adapter-cli`
   command and depends on `@ryangreenup/zag-framework-adapter-lib` via
   `workspace:*`.
@@ -20,6 +22,8 @@ TypeScript CLI, library, SolidJS web apps, and a Rust-backed OpenTUI example.
   `check-types`, `test`, `format` and `fix` tasks include it. `lint` and `test`
   need `just`, `cargo-nextest` and `cargo-deny`, which `mise.toml` lists; see
   its README.
+- `packages/design-system` is the Tailwind CSS v4 design system: `base.css`, the
+  token contract, and the themes that fill it. It is CSS only. See its README.
 - `packages/oxlint-config` provides shared oxlint and oxfmt config consumed by
   both packages. Its `generate-artifacts` task writes the recommended-rule JSON
   under `src/generated/`, which is gitignored; `build`, `lint`, `test` and

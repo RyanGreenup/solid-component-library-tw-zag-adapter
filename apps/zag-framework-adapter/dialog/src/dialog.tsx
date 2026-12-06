@@ -1,10 +1,16 @@
 /**
- * A modal dialog. A modal is sequencing: trap focus, hide the rest of the
+ * A dialog, as parts. A dialog is sequencing: trap focus, hide the rest of the
  * page, lock scroll, dismiss in layer order and put focus back.
  * `@zag-js/dialog` already does that, so this file is the machine behind
- * `createZag` and the markup around it. It holds no state of its own.
+ * `createZag`, a context that hands it to the parts, and the markup. It holds
+ * no state of its own.
+ *
+ * The parts that only arrange content (header, body, footer) are in
+ * `dialog-parts.tsx`. The look is in `dialog-classes.ts`.
  */
-import type { JSX } from "@solidjs/web";
+import type { Presence } from "@ryangreenup/zag-framework-adapter-lib";
+import type { ComponentProps, JSX } from "@solidjs/web";
+import type { Api, Props } from "@zag-js/dialog";
 
 import {
   createPresence,
@@ -12,75 +18,296 @@ import {
 } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { connect, machine } from "@zag-js/dialog";
-import { Show } from "solid-js";
+import { Show, createContext, omit, useContext } from "solid-js";
 
-interface DialogProps {
-  children?: JSX.Element;
-  /**
-   * Added to the dialog box. A CSS animation on `[data-state=closed]` plays
-   * before the box leaves the DOM.
-   */
-  class?: string | undefined;
-  /** Initial open state when uncontrolled. */
-  defaultOpen?: boolean | undefined;
-  description?: JSX.Element;
-  onOpenChange?: ((open: boolean) => void) | undefined;
-  /** Controlled open state. Leave undefined to let the dialog own it. */
-  open?: boolean | undefined;
-  title: JSX.Element;
-  /** Label of the button that opens the dialog. */
-  trigger: JSX.Element;
+import type { DialogSize } from "./dialog-classes.js";
+
+import {
+  buttonClass,
+  contentBottomStickClass,
+  contentClass,
+  contentSizeClass,
+  cornerCloseClass,
+  overlayClass,
+  positionerBottomStickClass,
+  positionerClass,
+} from "./dialog-classes.js";
+
+// Each part renders `props.children` itself and keeps it out of the spread. A
+// spread re-reads every prop when any of them changes, and the machine's props
+// change whenever it publishes: children in the spread would be built again
+// each time, losing focus and any state inside them.
+
+/** The machine's props, and when the content is in the DOM. */
+interface UseDialogProps extends Partial<Omit<Props, "id">> {
+  id?: string | undefined;
+  /** Do not mount the content until it first opens. Defaults to true. */
+  lazyMount?: boolean | undefined;
+  /** Unmount the content once it has closed. Defaults to true. */
+  unmountOnExit?: boolean | undefined;
+}
+
+/** A running dialog: what `useDialog` returns and the parts read. */
+interface UseDialogReturn {
+  api: Api;
+  presence: Presence;
 }
 
 /**
- * A modal dialog: focus is trapped inside, Escape and outside clicks close it.
+ * Run a dialog machine. Use it with `DialogRootProvider` when something
+ * outside the parts needs the dialog's API; otherwise use `Dialog`.
  *
- * It ships no styles. Every part carries `data-scope="dialog"` and a
- * `data-part` (`trigger`, `backdrop`, `positioner`, `content`, `title`,
- * `description`, `close-trigger`) to style against.
- *
- * @param props - The dialog's props.
- * @returns The trigger button, and the dialog itself in a portal while open.
+ * @param props - The machine's props. Reads are tracked, so pass a component's
+ *   props object to keep the dialog in step with them.
+ * @returns The dialog, to pass to `DialogRootProvider`.
  */
-const Dialog = (props: DialogProps): JSX.Element => {
+const useDialog = (props: UseDialogProps = {}): UseDialogReturn => {
+  const machineProps = omit(props, "lazyMount", "unmountOnExit");
   const api = createZag(machine, connect, () => ({
-    defaultOpen: props.defaultOpen,
-    onOpenChange: (details) => props.onOpenChange?.(details.open),
-    open: props.open,
+    ...machineProps,
+    // A nonmodal dialog leaves the page behind it usable, scrolling included.
+    preventScroll: props.preventScroll ?? props.modal ?? true,
   }));
   // Keeps the box mounted while it animates out. The backdrop does not wait:
   // it is hidden as soon as the dialog closes.
   const presence = createPresence(() => ({
-    lazyMount: true,
+    lazyMount: props.lazyMount ?? true,
     present: api.open,
-    unmountOnExit: true,
+    unmountOnExit: props.unmountOnExit ?? true,
   }));
+  return { api, presence };
+};
 
+const DialogRootContext = createContext<UseDialogReturn>();
+
+/**
+ * The dialog the calling part belongs to.
+ *
+ * @returns The nearest dialog. Throws outside a `Dialog` or
+ *   `DialogRootProvider`.
+ */
+const useDialogContext = (): UseDialogReturn => useContext(DialogRootContext);
+
+interface DialogRootProviderProps {
+  children?: JSX.Element;
+  /** What `useDialog` returned. */
+  value: UseDialogReturn;
+}
+
+/**
+ * Hand a dialog from `useDialog` to the parts inside.
+ *
+ * @param props - The dialog and the parts.
+ * @returns The parts.
+ */
+const DialogRootProvider = (props: DialogRootProviderProps): JSX.Element => (
+  // oxlint-disable-next-line solid/reactivity -- a dialog is handed over once; its own parts are what change
+  <DialogRootContext value={props.value}>{props.children}</DialogRootContext>
+);
+
+interface DialogProps extends UseDialogProps {
+  children?: JSX.Element;
+}
+
+/**
+ * The root of a dialog. It renders nothing itself: put a `DialogTrigger` and a
+ * `DialogContent` inside. Modal by default; `open` controls it, `defaultOpen`
+ * sets where it starts.
+ *
+ * @param props - The machine's props and the parts.
+ * @returns The parts.
+ */
+const Dialog = (props: DialogProps): JSX.Element => {
+  const dialog = useDialog(omit(props, "children"));
   return (
-    <>
-      <button {...api.getTriggerProps()}>{props.trigger}</button>
-      <Show when={presence.mounted()}>
-        <Portal>
-          <div {...api.getBackdropProps()} />
-          <div {...api.getPositionerProps()}>
-            <div
-              {...api.getContentProps()}
-              {...presence.props()}
-              class={props.class}
-            >
-              <h2 {...api.getTitleProps()}>{props.title}</h2>
-              <Show when={props.description}>
-                <p {...api.getDescriptionProps()}>{props.description}</p>
-              </Show>
-              <div>{props.children}</div>
-              <button {...api.getCloseTriggerProps()}>Close</button>
-            </div>
-          </div>
-        </Portal>
-      </Show>
-    </>
+    <DialogRootProvider value={dialog}>{props.children}</DialogRootProvider>
   );
 };
 
-export { Dialog };
-export type { DialogProps };
+/**
+ * The button that opens the dialog. Unstyled: pass `class`.
+ *
+ * @param props - Button props. The machine's own (`id`, `onClick`, the ARIA
+ *   state) win over them.
+ * @returns The button.
+ */
+const DialogTrigger = (props: ComponentProps<"button">): JSX.Element => {
+  const dialog = useDialogContext();
+  const rest = omit(props, "children");
+  return (
+    <button
+      data-slot="dialog-trigger"
+      {...rest}
+      {...dialog.api.getTriggerProps()}
+    >
+      {props.children}
+    </button>
+  );
+};
+
+/**
+ * A button that closes the dialog. Unstyled: pass `class`.
+ *
+ * @param props - Button props. The machine's own win over them.
+ * @returns The button.
+ */
+const DialogClose = (props: ComponentProps<"button">): JSX.Element => {
+  const dialog = useDialogContext();
+  const rest = omit(props, "children");
+  return (
+    <button
+      data-slot="dialog-close"
+      {...rest}
+      {...dialog.api.getCloseTriggerProps()}
+    >
+      {props.children}
+    </button>
+  );
+};
+
+/**
+ * The scrim behind a modal dialog. Renders nothing for a nonmodal one.
+ * `DialogContent` already includes it.
+ *
+ * @param props - Div props; `class` is added to the scrim's own.
+ * @returns The scrim.
+ */
+const DialogOverlay = (props: ComponentProps<"div">): JSX.Element => {
+  const dialog = useDialogContext();
+  const rest = omit(props, "class", "children");
+  return (
+    <Show when={dialog.api.modal}>
+      <div
+        data-slot="dialog-overlay"
+        {...rest}
+        {...dialog.api.getBackdropProps()}
+        class={[overlayClass, props.class]}
+      >
+        {props.children}
+      </div>
+    </Show>
+  );
+};
+
+/**
+ * The viewport-fixed wrapper that centres the box. `DialogContent` already
+ * includes it.
+ *
+ * @param props - Div props; `class` is added to the wrapper's own.
+ * @returns The wrapper.
+ */
+const DialogPositioner = (props: ComponentProps<"div">): JSX.Element => {
+  const dialog = useDialogContext();
+  const rest = omit(props, "class", "children");
+  return (
+    <div
+      data-slot="dialog-positioner"
+      {...rest}
+      {...dialog.api.getPositionerProps()}
+      class={[positionerClass, props.class]}
+    >
+      {props.children}
+    </div>
+  );
+};
+
+interface DialogContentProps extends ComponentProps<"div"> {
+  /** Stick the dialog to the bottom of small screens. Defaults to true. */
+  bottomStickOnMobile?: boolean | undefined;
+  /** Classes for the viewport-fixed positioner. */
+  positionerClassName?: string | undefined;
+  /** Show the top-corner close button. Defaults to true. */
+  showCloseButton?: boolean | undefined;
+  /** The widest the box gets. Defaults to `md`. */
+  size?: DialogSize | undefined;
+}
+
+/**
+ * The dialog box, with its portal, scrim, positioner and corner close button.
+ * It is in the DOM only while the dialog is open or animating out.
+ *
+ * @param props - Div props for the box, and the options above.
+ * @returns The box, in a portal.
+ */
+const DialogContent = (props: DialogContentProps): JSX.Element => {
+  const dialog = useDialogContext();
+  const rest = omit(
+    props,
+    "showCloseButton",
+    "bottomStickOnMobile",
+    "positionerClassName",
+    "size",
+    "class",
+    "children",
+  );
+  const sticks = (): boolean => props.bottomStickOnMobile ?? true;
+  return (
+    <Show when={dialog.presence.mounted()}>
+      <Portal>
+        <DialogOverlay />
+        <DialogPositioner
+          class={[
+            sticks() && positionerBottomStickClass,
+            props.positionerClassName,
+          ]}
+        >
+          <div
+            data-slot="dialog-content"
+            {...rest}
+            {...dialog.api.getContentProps()}
+            {...dialog.presence.props()}
+            class={[
+              contentClass,
+              contentSizeClass[props.size ?? "md"],
+              sticks() && contentBottomStickClass,
+              props.class,
+            ]}
+          >
+            {props.children}
+            <Show when={props.showCloseButton ?? true}>
+              <DialogClose
+                class={[buttonClass, cornerCloseClass]}
+                data-button=""
+                data-size="icon-sm"
+                data-variant="ghost"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </svg>
+                <span class="sr-only">Close</span>
+              </DialogClose>
+            </Show>
+          </div>
+        </DialogPositioner>
+      </Portal>
+    </Show>
+  );
+};
+
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogOverlay,
+  DialogPositioner,
+  DialogRootProvider,
+  DialogTrigger,
+  useDialog,
+  useDialogContext,
+};
+export type {
+  DialogContentProps,
+  DialogProps,
+  DialogRootProviderProps,
+  UseDialogProps,
+  UseDialogReturn,
+};

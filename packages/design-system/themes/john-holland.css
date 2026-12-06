@@ -1,0 +1,481 @@
+/*
+ * John Holland theme: the @moworks/john-holland-design tokens mapped onto the
+ * shadcn variables. Values come from that package's tokens.palette.ts,
+ * tokens.colors.ts (light and dark semantic roles), tokens.navigation.ts and
+ * tokens.spacing.ts. Palette step names are noted beside each value.
+ */
+:root[data-theme="john-holland"] {
+  /* Sharp Sans Display No1 is the brand face. Its files are not shipped here,
+     so it applies only where installed; Geist is the geometric fallback. */
+  --theme-font:
+    "Sharp Sans Display No1 Unlicensed Trial", "Sharp Sans Display No1",
+    "Geist", system-ui, sans-serif;
+  /* The brand's "regular" is SemiBold (600) and its bold is 700, so the
+     Tailwind weight steps are shifted up to match. */
+  --font-weight-normal: 600;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+  /* Buttons, fields and other controls are square; cards and surfaces use
+     the 16px corner radius; chips are pills. */
+  --rad-sm: 0px;
+  --rad-md: 0px;
+  --rad-lg: 0px;
+  --rad-xl: var(--radius);
+  --rad-2xl: var(--radius);
+  --rad-3xl: var(--radius);
+  --rad-4xl: 9999px;
+
+  --background: #ffffff; /* neutral 50 */
+  --foreground: #141414; /* neutral 1000 */
+  --card: #ffffff;
+  --card-foreground: #141414;
+  --popover: #ffffff;
+  --popover-foreground: #141414;
+  --primary: #eb1e32; /* primary 600 */
+  --primary-foreground: #ffffff;
+  --secondary: #f3f3f3; /* neutral 100 */
+  --secondary-foreground: #141414;
+  --muted: #f3f3f3;
+  --muted-foreground: #656565; /* neutral 600 */
+  --accent: #ffe0e3; /* primary 100 */
+  --accent-foreground: #4a050c; /* primary 950 */
+  --destructive: #e02d30; /* error 600 */
+  --border: #dcdcdc; /* neutral 200 */
+  --input: #dcdcdc;
+  --ring: #141414;
+  --chart-1: #ffc6cc;
+  --chart-2: #ff6675;
+  --chart-3: #eb1e32;
+  --chart-4: #a3111f;
+  --chart-5: #4a050c;
+  --radius: 1rem;
+  --sidebar: #f3f3f3;
+  --sidebar-foreground: #141414;
+  --sidebar-primary: #eb1e32;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: #c51022;
+  --sidebar-border: #dcdcdc;
+  --sidebar-ring: #141414;
+
+  /* Roles that have no shadcn token. */
+  --jh-shell: #f3f3f3; /* background.subtle */
+  --jh-nav: #eb1e32; /* navigation.surface */
+  --jh-nav-hover: #c51022; /* primary 700 */
+  --jh-nav-muted: rgb(255 255 255 / 0.5); /* navigation.muted */
+  --jh-stripe: #eb1e32; /* navigation.stripe */
+  --jh-accent: #eb1e32; /* brand.accent, large text only */
+  --jh-accent-small: #c51022; /* brand.accentSmall */
+  --jh-accent-subtle: #ff9ea7; /* brand.accentSubtle */
+  --jh-ink: #4a050c; /* button.text */
+  --jh-ghost-hover: #ffe0e3;
+  --jh-solid-hover-bg: #4a050c;
+  --jh-solid-hover-fg: #ffffff;
+  --jh-outline-bg: #ffffff;
+  --jh-outline-fg: #4a050c;
+  --jh-outline-border: #ff9ea7;
+  --jh-outline-hover-bg: #ffe0e3;
+  --jh-outline-hover-border: #4a050c;
+  --jh-disabled-bg: #dcdcdc;
+  --jh-disabled-fg: #656565;
+  --jh-field-hover: #141414; /* inputField.hover.outline */
+  --jh-selected: #fff1f2; /* primary 50 */
+  --jh-chip-outline: #989898; /* card.chipOutline */
+  --jh-avatar-bg: #ffe0e3;
+  --jh-avatar-fg: #4a050c;
+  --jh-tooltip-bg: #141414;
+  --jh-tooltip-fg: #ffffff;
+  --jh-scrim: rgb(0 0 0 / 0.3); /* navigation.scrim */
+
+  @media (prefers-color-scheme: dark) {
+    --background: #292929; /* neutral 950 */
+    --foreground: #ffffff;
+    --card: #292929;
+    --card-foreground: #ffffff;
+    --popover: #292929;
+    --popover-foreground: #ffffff;
+    --primary: #ffffff; /* dark primary button is white with red text */
+    --primary-foreground: #a3111f; /* primary 800 */
+    --secondary: #3d3d3d; /* neutral 900 */
+    --secondary-foreground: #ffffff;
+    --muted: #3d3d3d;
+    --muted-foreground: #bdbdbd; /* neutral 300 */
+    --accent: #464646; /* neutral 800 */
+    --accent-foreground: #ffffff;
+    --destructive: #fa6f71; /* error 400 */
+    --border: #464646;
+    --input: #464646;
+    --ring: #ffffff;
+    --chart-1: #871520;
+    --chart-2: #c51022;
+    --chart-3: #eb1e32;
+    --chart-4: #ff6675;
+    --chart-5: #ffc6cc;
+    --sidebar: #3d3d3d;
+    --sidebar-foreground: #ffffff;
+    --sidebar-primary: #ffffff;
+    --sidebar-primary-foreground: #a3111f;
+    --sidebar-accent: #292929;
+    --sidebar-accent-foreground: #ffc6cc;
+    --sidebar-border: #464646;
+    --sidebar-ring: #ffffff;
+
+    --jh-shell: #3d3d3d;
+    --jh-accent: #ffc6cc; /* primary 200 */
+    --jh-accent-small: #ffc6cc;
+    --jh-accent-subtle: #ffc6cc;
+    --jh-ink: #fff1f2; /* primary 50 */
+    --jh-ghost-hover: #464646;
+    --jh-solid-hover-bg: #ffe0e3;
+    --jh-solid-hover-fg: #4a050c;
+    --jh-outline-bg: #c51022;
+    --jh-outline-fg: #ffffff;
+    --jh-outline-border: #ffc6cc;
+    --jh-outline-hover-bg: #871520;
+    --jh-outline-hover-border: #ffffff;
+    --jh-disabled-bg: #3d3d3d;
+    --jh-disabled-fg: #989898;
+    --jh-field-hover: #ffffff;
+    --jh-selected: #4a050c;
+    --jh-avatar-bg: #871520;
+    --jh-avatar-fg: #ffffff;
+    --jh-tooltip-bg: #ffffff;
+    --jh-tooltip-fg: #141414;
+    --jh-scrim: rgb(0 0 0 / 0.5);
+  }
+
+  /*
+   * Component properties. Components read these with a fallback to a token,
+   * so a theme recolours a state here without a selector.
+   */
+  --app-shell-bg: var(--jh-shell);
+  --app-header-bg: var(--jh-nav);
+  --app-header-fg: #ffffff;
+  --app-rail-bg: var(--background);
+  --nav-item-hover-bg: var(--background);
+  --nav-item-active-bg: var(--background);
+  --nav-item-active-fg: var(--jh-accent-small);
+  --nav-item-active-weight: 700;
+  --nav-item-active-icon: currentColor;
+  --listbox-item-hover-bg: var(--muted);
+  --listbox-item-selected-bg: var(--jh-selected);
+  --resizable-trigger-active-bg: var(--jh-stripe);
+  --mail-list-bg: var(--background);
+  --mail-reading-bg: transparent;
+}
+
+/*
+ * The skin: rules that restyle components beyond what the tokens and the
+ * component properties above can reach. They sit in the `theme-skin` layer,
+ * which `base.css` declares after Tailwind's layers, so they outrank the
+ * utilities on a component and still lose to any unlayered app CSS.
+ *
+ * Selectors use the hooks of the styling contract only (see the README):
+ * `data-slot`, `data-button` with `data-variant` and `data-size`, and state
+ * attributes. No class names, no element chains, no `:nth-child`, and no
+ * `aria-label` text.
+ */
+@layer theme-skin {
+  :root[data-theme="john-holland"] {
+    body {
+      font-weight: 600;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Primitives                                                        */
+    /* ---------------------------------------------------------------- */
+
+    /* Buttons: square, bold labels. Ghost plays the "text" button. */
+    [data-button] {
+      font-weight: 700;
+    }
+    [data-button]:active {
+      translate: none;
+    }
+    [data-button]:not([data-variant="default"]):not([data-variant="outline"]) {
+      color: var(--jh-ink);
+    }
+    [data-button]:not([data-variant="default"]):not(
+        [data-variant="outline"]
+      ):hover {
+      background: var(--jh-ghost-hover);
+      color: var(--jh-ink);
+    }
+    [data-button][data-variant="default"] {
+      padding-inline: 1rem;
+    }
+    [data-button][data-variant="default"]:hover {
+      background: var(--jh-solid-hover-bg);
+      color: var(--jh-solid-hover-fg);
+    }
+    /* The outline variant plays the "secondary" button. */
+    [data-button][data-variant="outline"] {
+      padding-inline: 1rem;
+      border-color: var(--jh-outline-border);
+      background: var(--jh-outline-bg);
+      color: var(--jh-outline-fg);
+    }
+    [data-button][data-variant="outline"]:hover {
+      border-color: var(--jh-outline-hover-border);
+      background: var(--jh-outline-hover-bg);
+      color: var(--jh-outline-fg);
+    }
+    [data-button]:disabled {
+      opacity: 1;
+      color: var(--jh-disabled-fg);
+    }
+    [data-button]:is(
+        [data-variant="default"],
+        [data-variant="outline"]
+      ):disabled {
+      border-color: transparent;
+      background: var(--jh-disabled-bg);
+    }
+
+    :is(
+      [data-button],
+      [data-slot="tabs-trigger"],
+      [data-slot="menu-trigger"],
+      [data-slot="nav-item"],
+      [data-slot="collapsible-trigger"]
+    ):focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+    [data-button]:not([data-variant="outline"]):focus-visible {
+      border-color: transparent;
+    }
+
+    /* Fields: bottom border only, darkening on hover and focus. */
+    [data-slot="input"],
+    [data-slot="input-group"],
+    [data-slot="textarea"] {
+      padding-inline: 0.25rem;
+      border-color: transparent;
+      border-bottom-color: var(--input);
+      background: transparent;
+    }
+    [data-slot="input"]:hover,
+    [data-slot="input-group"]:hover,
+    [data-slot="textarea"]:hover {
+      border-bottom-color: var(--jh-field-hover);
+    }
+    [data-slot="input"]:focus-visible,
+    [data-slot="input-group"]:focus-within,
+    [data-slot="textarea"]:focus-visible {
+      border-color: transparent;
+      border-bottom-color: var(--jh-field-hover);
+      box-shadow: inset 0 -1px 0 var(--jh-field-hover);
+    }
+    /* Field labels are bold and in the text colour. */
+    [data-slot="dialog-content"] [data-slot="label"] {
+      color: var(--foreground);
+      font-weight: 700;
+    }
+
+    [data-slot="avatar"]::after {
+      border-color: transparent;
+    }
+    [data-slot="avatar-fallback"] {
+      background: var(--jh-avatar-bg);
+      color: var(--jh-avatar-fg);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Badges: pill outlined in the subtle accent, small red label. */
+    [data-slot="badge"] {
+      padding-inline: 0.625rem;
+      border-color: var(--jh-accent-subtle);
+      background: transparent;
+      color: var(--jh-accent-small);
+      font-weight: 700;
+    }
+
+    /* Tabs: bold labels with the red stripe under the selected one. */
+    [data-slot="tabs-trigger"] {
+      padding-inline: 0.75rem;
+      color: var(--muted-foreground);
+      font-weight: 700;
+    }
+    [data-slot="tabs-trigger"]:hover,
+    [data-slot="tabs-trigger"][data-selected] {
+      color: var(--foreground);
+    }
+    [data-slot="tab-indicator"] {
+      height: 3px;
+      background: var(--jh-stripe);
+    }
+
+    [data-slot="tooltip-content"] {
+      background: var(--jh-tooltip-bg);
+      color: var(--jh-tooltip-fg);
+    }
+    [data-slot="tooltip-arrow"] {
+      display: none;
+    }
+
+    /* Menus and the dialog are "surfaces": 16px corners, flat, hairline edge. */
+    [data-slot="menu-content"] {
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: none;
+    }
+    [data-slot="menu-item"],
+    [data-slot="menu-radio-item"] {
+      min-height: 2rem;
+    }
+    [data-slot="dialog-overlay"] {
+      background: var(--jh-scrim);
+      backdrop-filter: none;
+    }
+    [data-slot="dialog-content"] {
+      padding: 1.5rem;
+      box-shadow: none;
+    }
+    [data-slot="dialog-title"] {
+      color: var(--jh-accent);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    [data-slot="dialog-footer"] {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* App chrome: header, rail and toolbar                              */
+    /* ---------------------------------------------------------------- */
+
+    /* Header: the red navigation surface, in both colour modes. */
+    [data-slot="app-header"] {
+      border: 0;
+    }
+    [data-slot="app-title"] {
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    [data-slot="app-header"]
+      [data-button]:not([data-variant="default"]):not(
+        [data-variant="outline"]
+      ) {
+      color: var(--app-header-fg);
+    }
+    [data-slot="app-header"]
+      [data-button]:not([data-variant="default"]):not(
+        [data-variant="outline"]
+      ):hover {
+      background: var(--jh-nav-hover);
+      color: var(--app-header-fg);
+    }
+    [data-slot="app-header"] :is(button, input):focus-visible {
+      outline: 2px solid var(--app-header-fg); /* navigation.focus */
+      outline-offset: 2px;
+    }
+    [data-slot="app-header"] [data-slot="input-group"] {
+      border-bottom-color: var(--jh-nav-muted);
+      color: var(--app-header-fg);
+    }
+    [data-slot="app-header"] [data-slot="input-group-control"]::placeholder {
+      color: var(--jh-nav-muted);
+    }
+    [data-slot="app-header"]
+      [data-slot="input-group"]:is(:hover, :focus-within) {
+      border-bottom-color: var(--app-header-fg);
+      box-shadow: none;
+    }
+    [data-slot="app-header"] [data-slot="input-group-addon"] {
+      color: var(--app-header-fg);
+    }
+    [data-slot="app-header"] [data-slot="avatar-fallback"] {
+      background: #ffffff;
+      color: #4a050c;
+    }
+
+    /* App rail: white strip; the active app carries the red stripe. */
+    [data-slot="app-rail"] [data-button] {
+      position: relative;
+    }
+    [data-slot="app-rail"] [data-button][aria-current="page"] {
+      background: transparent;
+      color: var(--jh-accent);
+    }
+    [data-slot="app-rail"] [data-button][aria-current="page"]::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -0.5rem;
+      width: 3px;
+      background: var(--jh-stripe);
+      content: "";
+    }
+
+    /* Navigation. The current item carries a stripe on the leading edge. */
+    [data-slot="nav"] [data-slot="collapsible-trigger"] {
+      font-weight: 700;
+    }
+    [data-slot="nav"] [data-slot="collapsible-trigger"]:hover {
+      background: var(--background);
+    }
+    [data-slot="nav-item"][aria-current="page"] {
+      box-shadow: inset 3px 0 0 var(--jh-stripe);
+    }
+    /* Counts as outlined chips. */
+    [data-slot="nav-item-count"] {
+      padding: 0 0.5rem;
+      border: 1px solid var(--jh-chip-outline);
+      border-radius: 9999px;
+      color: var(--foreground);
+      font-weight: 700;
+      line-height: 1.125rem;
+    }
+    [data-slot="nav-item"][aria-current="page"] [data-slot="nav-item-count"] {
+      border-color: var(--jh-accent-subtle);
+      color: var(--jh-accent-small);
+    }
+
+    /* ---------------------------------------------------------------- */
+    /* Mail composites                                                   */
+    /* ---------------------------------------------------------------- */
+
+    [data-slot="mail-list"] [data-slot="listbox-item-group-label"] {
+      background: transparent;
+      color: var(--foreground);
+      font-weight: 700;
+    }
+    [data-slot="mail-list"] [data-slot="listbox-item"] {
+      cursor: pointer;
+    }
+    [data-slot="mail-list"]
+      [data-slot="listbox-content"]:focus-visible
+      [data-slot="listbox-item"][data-highlighted] {
+      outline: 2px solid var(--ring);
+      outline-offset: -2px;
+    }
+    /* Regular text is already SemiBold here, so unread is also signalled by
+       the stripe and red. */
+    [data-slot="mail-row-unread"] {
+      background: var(--jh-stripe);
+    }
+    [data-slot="listbox-item"][data-unread]
+      :is([data-slot="mail-row-subject"], [data-slot="mail-row-time"]) {
+      color: var(--jh-accent-small);
+    }
+
+    /* Reading pane. Subject as a red heading; message as a flat card. */
+    [data-slot="mail-subject"] {
+      color: var(--jh-accent);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    [data-slot="mail-message"] {
+      border: 0;
+    }
+  }
+}
