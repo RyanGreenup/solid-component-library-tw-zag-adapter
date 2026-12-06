@@ -12,6 +12,9 @@ TypeScript CLI, library, SolidJS web apps, and a Rust-backed OpenTUI example.
   animation. Its parts are styled with Tailwind classes over the tokens of
   `packages/design-system`. It exports its source and has no build step. Start
   at its README.
+- `apps/zag-framework-adapter/button` is the design system's button, and
+  `apps/zag-framework-adapter/scroll-area` is `@zag-js/scroll-area` behind
+  `createZag`. The dialog is built from both. See their READMEs.
 - `apps/zag-framework-adapter/cli` exposes the `zag-framework-adapter-cli`
   command and depends on `@ryangreenup/zag-framework-adapter-lib` via
   `workspace:*`.

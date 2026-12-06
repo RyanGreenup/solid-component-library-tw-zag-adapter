@@ -1,0 +1,4 @@
+@import "tailwindcss";
+
+/* Compiles the classes the button uses, so tests can measure real layout. */
+@source "../src";

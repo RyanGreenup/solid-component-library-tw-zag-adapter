@@ -11,7 +11,9 @@
       "label": "The Zag adapter packages target Solid 2, while the TUI component kit is pinned to Solid 1; their Solid peer ranges cannot agree.",
       "packages": [
         "@ryangreenup/zag-framework-adapter-lib",
-        "@ryangreenup/zag-framework-adapter-dialog"
+        "@ryangreenup/zag-framework-adapter-dialog",
+        "@ryangreenup/zag-framework-adapter-button",
+        "@ryangreenup/zag-framework-adapter-scroll-area"
       ],
       "dependencies": ["solid-js", "@solidjs/web"],
       "dependencyTypes": ["peer"],

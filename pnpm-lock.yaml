@@ -263,6 +263,9 @@ catalogs:
     '@zag-js/presence':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
+    '@zag-js/scroll-area':
+      specifier: 2.0.0-next.4
+      version: 2.0.0-next.4
     '@zag-js/solid':
       specifier: 2.0.0-next.4
       version: 2.0.0-next.4
@@ -290,6 +293,9 @@ catalogs:
     citty:
       specifier: ^0.2.2
       version: 0.2.2
+    cn:
+      specifier: ^0.5.2
+      version: 0.5.2
     dependency-cruiser:
       specifier: ^18.7.0
       version: 18.9.0
@@ -407,6 +413,9 @@ catalogs:
     syncpack:
       specifier: ^15.3.3
       version: 15.4.0
+    tailwind-variants:
+      specifier: ^4.0.2
+      version: 4.1.0
     tailwindcss:
       specifier: ^4.3.3
       version: 4.3.5
@@ -991,6 +1000,64 @@ importers:
 
   apps/zag-framework-adapter-rs: {}
 
+  apps/zag-framework-adapter/button:
+    dependencies:
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@tailwindcss/vite':
+        specifier: 'catalog:'
+        version: 4.3.5(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.3.5
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   apps/zag-framework-adapter/cli:
     dependencies:
       '@bomb.sh/tab':
@@ -1036,12 +1103,24 @@ importers:
 
   apps/zag-framework-adapter/dialog:
     dependencies:
+      '@ryangreenup/zag-framework-adapter-button':
+        specifier: workspace:*
+        version: link:../button
       '@ryangreenup/zag-framework-adapter-lib':
         specifier: workspace:*
         version: link:../lib
+      '@ryangreenup/zag-framework-adapter-scroll-area':
+        specifier: workspace:*
+        version: link:../scroll-area
       '@zag-js/dialog':
         specifier: 'catalog:'
         version: 2.0.0-next.4
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
     devDependencies:
       '@ryangreenup/oxlint-config':
         specifier: workspace:*
@@ -1158,6 +1237,64 @@ importers:
       tsdown:
         specifier: 'catalog:'
         version: 0.23.1(@typescript/native-preview@7.0.0-dev.20260707.2)(@volar/typescript@2.4.32(typescript@6.0.3))(oxc-resolver@11.21.2)(typescript@6.0.3)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
+  apps/zag-framework-adapter/scroll-area:
+    dependencies:
+      '@ryangreenup/zag-framework-adapter-lib':
+        specifier: workspace:*
+        version: link:../lib
+      '@zag-js/scroll-area':
+        specifier: 'catalog:'
+        version: 2.0.0-next.4
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
+      tailwind-variants:
+        specifier: 'catalog:'
+        version: 4.1.0
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../../../packages/oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../../../packages/typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
@@ -4911,6 +5048,9 @@ packages:
   '@zag-js/remove-scroll@2.0.0-next.4':
     resolution: {integrity: sha512-5nCDNsCxzysUioWTNuNtdkPRDLfUwOGSyHyC4qe7/38kTFjWFuNF7/QBzYapL6D/Oad9fLD8GeEMPAQI+ZmisA==}
 
+  '@zag-js/scroll-area@2.0.0-next.4':
+    resolution: {integrity: sha512-q0yLsNuXys1UmaKWTgjdMTeOd3neQ/Q94xj+0Japs7Z671t2ZZz3xNUGOblzuz81usPyYTUztAMpuYlrErJPCA==}
+
   '@zag-js/solid@2.0.0-next.4':
     resolution: {integrity: sha512-ht8wyIX1gFnWIQQNn6+FGQ5xVsSD4dYmdMH0NIn48Eao7kIHMe9OLehOKeJiFJUB7oNYDb76/+Q2qb0kuuw0cw==}
     peerDependencies:
@@ -5222,6 +5362,11 @@ packages:
     resolution: {integrity: sha512-CXkMQxU6s9GklO/1f714dkKBMu1lopS1WFF0B8o4AxPykR1hpozxSiUZ5ZUeBjfPgCWqbcNOtZVFhB8Lkfp1+Q==}
     peerDependencies:
       typanion: '*'
+
+  cn@0.5.2:
+    resolution: {integrity: sha512-wm10E6iuJ37rALOw3D+3cfaXXZSLNMh2uxpQn3dNICqfJM59yXqgbA9/9Iiz155j5kYNLdK6WreNdW3NQtx3OQ==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
@@ -7574,6 +7719,10 @@ packages:
     resolution: {integrity: sha512-mEQMA4zyLe0Lkc/SgYx1XhtEaNt5Oi0ywGJZ9/5j4aGNJn7jlQWmMGhMEtpGNLezHaT5Rgz8UnYNit8G7NkXzw==}
     engines: {node: '>=14.17.0'}
     hasBin: true
+
+  tailwind-variants@4.1.0:
+    resolution: {integrity: sha512-oAYpaB3eFFpitkhcaVD+q9Q+evW2L2AHC6uNuIMHqa8WZGVi17OanN4j5d1l99fGDYBWq9LYg0ew/458XVXWlQ==}
+    engines: {node: '>=16.9.x', pnpm: '>=7.x'}
 
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
@@ -11116,6 +11265,14 @@ snapshots:
     dependencies:
       '@zag-js/dom-query': 2.0.0-next.4
 
+  '@zag-js/scroll-area@2.0.0-next.4':
+    dependencies:
+      '@zag-js/anatomy': 2.0.0-next.4
+      '@zag-js/core': 2.0.0-next.4
+      '@zag-js/dom-query': 2.0.0-next.4
+      '@zag-js/types': 2.0.0-next.4
+      '@zag-js/utils': 2.0.0-next.4
+
   '@zag-js/solid@2.0.0-next.4(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
     dependencies:
       '@solidjs/web': 2.0.4(solid-js@2.0.4)
@@ -11474,6 +11631,8 @@ snapshots:
   clipanion@4.0.0-rc.4(typanion@3.14.0):
     dependencies:
       typanion: 3.14.0
+
+  cn@0.5.2: {}
 
   color-convert@2.0.1:
     dependencies:
@@ -14343,6 +14502,8 @@ snapshots:
       syncpack-linux-x64-musl: 15.4.0
       syncpack-windows-arm64: 15.4.0
       syncpack-windows-x64: 15.4.0
+
+  tailwind-variants@4.1.0: {}
 
   tailwindcss@4.3.5: {}
 

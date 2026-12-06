@@ -4,7 +4,9 @@ A dialog for Solid 2, as parts. It is `@zag-js/dialog` run through `createZag`,
 with `createPresence` keeping the box mounted while it animates out. Both come
 from `@ryangreenup/zag-framework-adapter-lib`. The parts hold no state of their
 own. They are styled with Tailwind classes over the tokens of
-`@ryangreenup/design-system`.
+`@ryangreenup/design-system`, and built from two sibling packages: the close
+buttons are `@ryangreenup/zag-framework-adapter-button` and the body scrolls in
+`@ryangreenup/zag-framework-adapter-scroll-area`.
 
 ```tsx
 import {
@@ -58,23 +60,26 @@ machine's API, and `presence`.
 ## Styles
 
 The package ships no stylesheet. The app imports Tailwind and the design system,
-and adds this package's source to Tailwind's scan:
+and adds the source of this package and of the two it is built from to
+Tailwind's scan:
 
 ```css
 @import "tailwindcss";
 @import "@ryangreenup/design-system/base.css";
 @import "@ryangreenup/design-system/themes/shadcn.css";
 @source "../node_modules/@ryangreenup/zag-framework-adapter-dialog/src";
+@source "../node_modules/@ryangreenup/zag-framework-adapter-button/src";
+@source "../node_modules/@ryangreenup/zag-framework-adapter-scroll-area/src";
 ```
 
 Every part has a `data-slot` (`dialog-trigger`, `dialog-overlay`,
 `dialog-positioner`, `dialog-content`, `dialog-header`, `dialog-title`,
 `dialog-description`, `dialog-body`, `dialog-footer`, `dialog-close`), which the
 themes use to restyle it, next to Zag's own `data-scope="dialog"` and
-`data-part`. The two buttons the dialog renders itself also carry `data-button`,
-`data-variant` and `data-size`. `class` on a styled part is added after the
-part's own classes; it is not merged, so to replace a utility use a theme rule
-or the `!` modifier.
+`data-part`. `class` on a styled part is merged with the part's own classes by
+`cn`, so a utility you pass replaces the one it conflicts with.
+`dialogContentVariants` and `dialogOverlayVariants` are exported for content
+built by hand.
 
 The box and the scrim animate on `data-state`. The box stays in the DOM until
 its exit animation ends. With no animation it leaves one frame after closing.
@@ -86,7 +91,7 @@ src/
   index.ts            The whole public surface.
   dialog.tsx          useDialog, the context, and the parts on the machine.
   dialog-parts.tsx    Header, title, description, body, footer.
-  dialog-classes.ts   The Tailwind classes.
+  dialog-variants.ts  The look of the scrim and the box.
 tests/
   dialog.browser.test.tsx    The parts, in Chromium: focus, outside presses,
                              nesting, nonmodal, hook-backed roots.
@@ -110,8 +115,6 @@ package is published.
 
 - No test loads the stylesheet, so nothing checks how the dialog looks. Scroll
   lock is not tested either.
-- There is no `Button` package yet. The corner and footer close buttons carry a
-  copy of the design system's button classes, in `dialog-classes.ts`.
 - `tests/support/harness.ts` copies three helpers from the adapter library's
   tests. When a third component package needs them, give the library a
   `./testing` export and delete the copy.
