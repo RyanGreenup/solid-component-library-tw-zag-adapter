@@ -16,6 +16,7 @@
 @source "../../../zag-framework-adapter";
 /* The LikeC4 model components are styled with the same token classes. */
 @source "../../../../packages/likec4-solid-model";
+@source "../../../../packages/architecture/src";
 
 @theme {
   --font-sans: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;

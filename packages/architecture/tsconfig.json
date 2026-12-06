@@ -1,0 +1,12 @@
+{
+  "extends": "@ryangreenup/typescript-config/node-app.json",
+  "compilerOptions": {
+    // The views render in the browser, and the package and its tests are Solid 2 JSX.
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    // Zod schema types are inferred, and the examples use `satisfies`.
+    "isolatedDeclarations": false
+  },
+  "include": ["src", "tests", "examples"]
+}

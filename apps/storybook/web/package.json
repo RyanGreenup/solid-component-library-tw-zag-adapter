@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@lucide/solid": "catalog:solid2",
+    "@ryangreenup/architecture": "workspace:*",
     "@ryangreenup/design-system": "workspace:*",
     "@ryangreenup/diagram": "workspace:*",
     "@ryangreenup/echarts": "workspace:*",

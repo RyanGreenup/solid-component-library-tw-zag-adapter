@@ -52,6 +52,9 @@ Open <http://localhost:6006> for the component showcase.
 - `packages/diagram` draws a graph laid out by ELK as SVG, with pan and zoom,
   for Solid 2. Its core (layout, flattening, edge routing) has no Solid imports.
   See its README.
+- `packages/architecture` describes a system once, as a Zod-validated document,
+  and draws views of it as architecture documents on `packages/diagram`. See its
+  README.
 - `packages/oxlint-config` provides shared oxlint and oxfmt config consumed by
   both packages. Its `generate-artifacts` task writes the recommended-rule JSON
   under `src/generated/`, which is gitignored; `build`, `lint`, `test` and

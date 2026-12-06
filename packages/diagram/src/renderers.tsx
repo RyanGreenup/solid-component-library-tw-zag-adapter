@@ -3,6 +3,8 @@ import type { ElkExtendedEdge, ElkNode } from "elkjs/lib/elk-api";
 
 import { For, Show } from "solid-js";
 
+import type { Pt } from "./core/geometry";
+
 import {
   CHART_TOKENS,
   COLORS,
@@ -52,6 +54,11 @@ interface EdgeRenderProps {
   edge: ElkExtendedEdge;
   /** The value for `marker-end` that draws the diagram's arrowhead. */
   markerEnd: string;
+  /**
+   * Where the edge's own coordinates (its sections and labels) start, in
+   * graph coordinates.
+   */
+  origin: Pt;
   /** SVG path data along the laid-out edge. */
   path: string;
 }

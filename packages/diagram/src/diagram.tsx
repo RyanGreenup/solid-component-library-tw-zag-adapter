@@ -154,6 +154,7 @@ function Diagram(props: Readonly<DiagramProps>): JSX.Element {
             <Edge
               edge={placed().edge}
               path={edgePath(placed())}
+              origin={{ x: placed().ox, y: placed().oy }}
               markerEnd={`url(#${markerId})`}
             />
           )}

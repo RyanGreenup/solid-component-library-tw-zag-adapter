@@ -112,6 +112,7 @@ catalog:
   dependency-cruiser: ^18.7.0
   echarts: ^6.1.0
   elkjs: ^0.12.0
+  zod: ^4.6.7
   fuse.js: ^7.5.0
 catalogs:
   # OpenTUI's Solid compiler and runtime must use the same version.

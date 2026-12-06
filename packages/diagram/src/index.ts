@@ -28,6 +28,7 @@ export type { Side } from "../vendor/ortho-router";
 // Re-exported ELK types so consumers never import elkjs directly
 export type {
   ElkExtendedEdge,
+  ElkLabel,
   ElkNode,
   LayoutOptions,
 } from "elkjs/lib/elk-api";
