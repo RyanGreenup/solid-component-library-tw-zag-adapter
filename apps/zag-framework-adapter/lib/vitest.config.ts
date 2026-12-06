@@ -1,6 +1,11 @@
+import solidPlugin from "@solidjs/vite-plugin";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  plugins: [solidPlugin()],
+  resolve: {
+    conditions: ["development", "browser"],
+  },
   test: {
     coverage: {
       provider: "v8",
@@ -14,5 +19,7 @@ export default defineConfig({
         lines: 80,
       },
     },
+    environment: "jsdom",
+    include: ["tests/**/*.test.{ts,tsx}"],
   },
 });

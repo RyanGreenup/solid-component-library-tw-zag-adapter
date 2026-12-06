@@ -17,27 +17,41 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "test": "vitest run tests/index.test.ts",
+    "test": "vitest run",
     "check-types": "tsgo --skipLibCheck --noEmit",
     "format": "oxfmt -c node_modules/@ryangreenup/oxlint-config/oxfmt.json --write .",
     "lint": "oxlint --type-aware --type-check . && oxfmt -c node_modules/@ryangreenup/oxlint-config/oxfmt.json --check .",
     "fix": "oxlint --fix --fix-suggestions --type-aware --type-check .",
-    "test:coverage": "vitest run tests/index.test.ts --coverage",
+    "test:coverage": "vitest run --coverage",
     "release": "bumpp",
     "prepublishOnly": "pnpm run build"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@zag-js/core": "catalog:",
+    "@zag-js/types": "catalog:",
+    "@zag-js/vanilla": "catalog:"
+  },
   "devDependencies": {
     "@ryangreenup/oxlint-config": "workspace:*",
     "@ryangreenup/typescript-config": "workspace:*",
+    "@solidjs/testing-library": "catalog:solid2",
+    "@solidjs/vite-plugin": "catalog:solid2",
+    "@solidjs/web": "catalog:solid2",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
+    "@zag-js/toggle": "catalog:",
     "bumpp": "catalog:",
+    "jsdom": "catalog:",
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
+    "solid-js": "catalog:solid2",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "@solidjs/web": ">=2.0.0",
+    "solid-js": ">=2.0.0"
   }
 }

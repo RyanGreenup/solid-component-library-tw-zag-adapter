@@ -8,6 +8,13 @@
       "pinVersion": "workspace:*"
     },
     {
+      "label": "The Zag adapter library targets Solid 2, while the TUI component kit is pinned to Solid 1; their Solid peer ranges cannot agree.",
+      "packages": ["@ryangreenup/zag-framework-adapter-lib"],
+      "dependencies": ["solid-js", "@solidjs/web"],
+      "dependencyTypes": ["peer"],
+      "isIgnored": true
+    },
+    {
       "label": "A peer range is a contract with the package consumer and should be left as wide as described; peers only need to agree with each other.",
       "dependencyTypes": ["peer"],
       "preferVersion": "highestSemver"
