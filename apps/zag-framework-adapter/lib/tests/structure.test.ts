@@ -49,19 +49,33 @@ const catalog = await readFile(
 const zagVersions = captures(catalog, /"@zag-js\/[\w-]+": (?<value>\S+)/gu);
 
 describe("one seam", () => {
-  it("only vanilla.ts imports the Zag runtime", () => {
+  it("every @zag-js package has one declared home in src", () => {
     expect.hasAssertions();
 
-    const runtimes = new Set(["@zag-js/solid", "@zag-js/vanilla"]);
-    const importers = [...sources]
-      .filter(([, text]) =>
-        captures(text, /(?:from|import) ["'](?<value>[^"']+)["']/gu).some(
-          (name) => runtimes.has(name),
-        ),
-      )
-      .map(([file]) => file);
+    // A Zag package is imported by exactly one file, so an upstream move or
+    // rename touches that file and nothing else. A new package fails here
+    // until it is given a home.
+    const homes = [...sources].flatMap(([file, text]) =>
+      captures(text, /(?:from|import) ["'](?<value>[^"']+)["']/gu)
+        .filter((name) => name.startsWith("@zag-js/"))
+        .map((name) => `${name.split("/").slice(0, 2).join("/")} in ${file}`),
+    );
 
-    expect(importers).toStrictEqual(["vanilla.ts"]);
+    expect(new Set(homes)).toStrictEqual(
+      new Set([
+        "@zag-js/core in vanilla.ts",
+        "@zag-js/types in normalize-props.ts",
+        "@zag-js/vanilla in vanilla.ts",
+      ]),
+    );
+  });
+
+  it("the package exports createZag and nothing else at runtime", async () => {
+    expect.hasAssertions();
+
+    const entry: object = await import("../src/index.js");
+
+    expect(Object.keys(entry)).toStrictEqual(["createZag"]);
   });
 });
 
