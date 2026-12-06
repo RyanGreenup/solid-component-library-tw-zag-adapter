@@ -12,6 +12,7 @@
       "packages": [
         "@ryangreenup/echarts",
         "@ryangreenup/likec4-solid",
+        "@ryangreenup/likec4-solid-model",
         "@ryangreenup/tanstack-solid",
         "@ryangreenup/zag-framework-adapter-datatable",
         "@ryangreenup/zag-framework-adapter-input",

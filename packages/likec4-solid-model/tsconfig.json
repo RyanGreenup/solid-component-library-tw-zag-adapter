@@ -1,0 +1,12 @@
+{
+  "extends": "@ryangreenup/typescript-config/node-app.json",
+  "compilerOptions": {
+    // The components run in the browser; Array#toSorted is ES2023.
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    // Read workspace packages from source, not a stale dist.
+    "customConditions": ["development"]
+  },
+  "include": ["src", "tests"]
+}
