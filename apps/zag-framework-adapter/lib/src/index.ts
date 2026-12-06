@@ -10,7 +10,12 @@
  * Reading order:
  * 1. this file, for what a component may use;
  * 2. `createZag` at the bottom of `vanilla.ts`, for the flow;
- * 3. `tests/adapter-contract.test.tsx`, the ten clauses the adapter must pass.
+ * 3. `tests/adapter-contract.test.tsx`, the clauses the adapter must pass.
+ *
+ * `createPresence` is the one helper built on `createZag` that every overlay
+ * needs: it keeps content mounted while it animates out.
  */
+export { createPresence } from "./presence.js";
+export type { Presence, PresenceOptions, PresenceProps } from "./presence.js";
 export { createZag } from "./vanilla.js";
 export type { Connect, ZagProps } from "./vanilla.js";

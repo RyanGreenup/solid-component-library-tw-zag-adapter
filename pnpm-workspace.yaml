@@ -41,6 +41,8 @@ catalog:
   "@vitest/eslint-plugin": ^1.6.27
   # Zag is a prerelease: keep every @zag-js package on one exact version.
   "@zag-js/core": 2.0.0-next.4
+  "@zag-js/dialog": 2.0.0-next.4
+  "@zag-js/presence": 2.0.0-next.4
   "@zag-js/solid": 2.0.0-next.4
   "@zag-js/toggle": 2.0.0-next.4
   "@zag-js/types": 2.0.0-next.4

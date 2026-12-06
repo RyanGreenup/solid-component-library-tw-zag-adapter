@@ -48,6 +48,34 @@ const settle = async (): Promise<void> => {
 };
 
 /**
+ * Wait for the next animation frame.
+ *
+ * @returns A promise that resolves when the frame runs.
+ */
+const nextFrame = async (): Promise<void> => {
+  // oxlint-disable-next-line promise/avoid-new -- requestAnimationFrame has no promise form
+  await new Promise<void>((resolve) => {
+    requestAnimationFrame(() => {
+      resolve();
+    });
+  });
+};
+
+/**
+ * `settle()`, then two animation frames, then `settle()` again. Some machines
+ * finish on a frame, not a microtask: presence waits one to see whether an
+ * exit animation started.
+ *
+ * @returns A promise that resolves once the frames have run.
+ */
+const settleFrames = async (): Promise<void> => {
+  await settle();
+  await nextFrame();
+  await nextFrame();
+  await settle();
+};
+
+/**
  * Make a promise the test settles by hand.
  *
  * @returns The promise and its `resolve`.
@@ -148,5 +176,11 @@ const withoutDiagnostics = async (
   return artifact;
 };
 
-export { createCounterProbe, deferred, settle, withoutDiagnostics };
+export {
+  createCounterProbe,
+  deferred,
+  settle,
+  settleFrames,
+  withoutDiagnostics,
+};
 export type { CounterProbe, CreateZag, KnownDiagnostic };

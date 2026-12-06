@@ -64,18 +64,19 @@ describe("one seam", () => {
     expect(new Set(homes)).toStrictEqual(
       new Set([
         "@zag-js/core in vanilla.ts",
+        "@zag-js/presence in presence.ts",
         "@zag-js/types in normalize-props.ts",
         "@zag-js/vanilla in vanilla.ts",
       ]),
     );
   });
 
-  it("the package exports createZag and nothing else at runtime", async () => {
+  it("the package exports createZag, createPresence and nothing else at runtime", async () => {
     expect.hasAssertions();
 
     const entry: object = await import("../src/index.js");
 
-    expect(Object.keys(entry)).toStrictEqual(["createZag"]);
+    expect(Object.keys(entry)).toStrictEqual(["createPresence", "createZag"]);
   });
 });
 

@@ -4,7 +4,7 @@
  * and a JSX spread meet.
  */
 import { fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 
 import { settle, withoutDiagnostics } from "./support/harness.js";
@@ -52,7 +52,9 @@ describe("toggle on createZag", () => {
       expect(button.getAttribute("aria-pressed")).toBe("false");
 
       setPressed(true);
-      await settle();
+      // One flush and no waiting: a real machine's `connect` reaches the live
+      // props too, all the way to the element.
+      flush();
 
       expect(button.getAttribute("aria-pressed")).toBe("true");
 
