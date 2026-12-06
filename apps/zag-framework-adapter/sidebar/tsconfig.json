@@ -1,0 +1,13 @@
+{
+  "extends": "@ryangreenup/typescript-config/node-app.json",
+  "compilerOptions": {
+    // The component runs in the browser, and its tests render Solid 2 JSX.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    // The type of a `tv()` result is inferred from its variants; writing it
+    // out by hand would repeat them. The package emits no declarations.
+    "isolatedDeclarations": false
+  },
+  "include": ["src", "tests"]
+}

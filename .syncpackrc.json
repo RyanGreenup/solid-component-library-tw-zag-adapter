@@ -15,6 +15,7 @@
         "@ryangreenup/zag-framework-adapter-button",
         "@ryangreenup/zag-framework-adapter-scroll-area",
         "@ryangreenup/zag-framework-adapter-sheet",
+        "@ryangreenup/zag-framework-adapter-sidebar",
         "@ryangreenup/zag-framework-adapter-tooltip"
       ],
       "dependencies": ["solid-js", "@solidjs/web"],
