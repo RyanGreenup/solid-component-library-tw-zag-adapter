@@ -20,6 +20,7 @@
   "dependencies": {
     "@lucide/solid": "catalog:solid2",
     "@ryangreenup/design-system": "workspace:*",
+    "@ryangreenup/diagram": "workspace:*",
     "@ryangreenup/echarts": "workspace:*",
     "@ryangreenup/likec4-solid": "workspace:*",
     "@ryangreenup/likec4-solid-model": "workspace:*",

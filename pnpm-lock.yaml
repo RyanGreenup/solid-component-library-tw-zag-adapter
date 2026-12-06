@@ -326,6 +326,9 @@ catalogs:
     echarts:
       specifier: ^6.1.0
       version: 6.1.0
+    elkjs:
+      specifier: ^0.12.0
+      version: 0.12.2
     eslint:
       specifier: ^10.12.0
       version: 10.16.0
@@ -577,6 +580,9 @@ importers:
       '@ryangreenup/design-system':
         specifier: workspace:*
         version: link:../../../packages/design-system
+      '@ryangreenup/diagram':
+        specifier: workspace:*
+        version: link:../../../packages/diagram
       '@ryangreenup/echarts':
         specifier: workspace:*
         version: link:../../../packages/echarts
@@ -2333,6 +2339,58 @@ importers:
       playwright:
         specifier: 'catalog:'
         version: 1.65.2
+
+  packages/diagram:
+    dependencies:
+      elkjs:
+        specifier: 'catalog:'
+        version: 0.12.2
+    devDependencies:
+      '@ryangreenup/oxlint-config':
+        specifier: workspace:*
+        version: link:../oxlint-config
+      '@ryangreenup/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript_config
+      '@solidjs/testing-library':
+        specifier: catalog:solid2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/vite-plugin':
+        specifier: catalog:solid2
+        version: 3.0.1(@babel/core@7.29.17(supports-color@7.2.0))(@solidjs/web@2.0.4(solid-js@2.0.4))(@testing-library/jest-dom@6.9.1)(solid-js@2.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: catalog:solid2
+        version: 2.0.4(solid-js@2.0.4)
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.11
+      '@typescript/native-preview':
+        specifier: 'catalog:'
+        version: 7.0.0-dev.20260707.2
+      '@vitest/browser-playwright':
+        specifier: 'catalog:'
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      oxfmt:
+        specifier: 'catalog:'
+        version: 0.72.0
+      oxlint:
+        specifier: 'catalog:'
+        version: 1.96.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 'catalog:'
+        version: 7.0.2009
+      playwright:
+        specifier: 'catalog:'
+        version: 1.65.2
+      solid-js:
+        specifier: catalog:solid2
+        version: 2.0.4
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@30.1.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/echarts:
     dependencies:
@@ -6830,6 +6888,9 @@ packages:
 
   electron-to-chromium@1.5.501:
     resolution: {integrity: sha512-UVcdnFm1UW3UZBBL/Nsi7mLqdxGqUbzW0rO0WsdEqwJr4vnFWrs93MBig2neS0TnQ5MUCwg3y91FhM/+oZE4hg==}
+
+  elkjs@0.12.2:
+    resolution: {integrity: sha512-YC42gyUwsOeKWB/EVTr1abEnNhDEoz+qeLshCBufNW0qrJPcxk+/s1lih4Sbke4BOgjficJGvJ2D9jL/QTC/ew==}
 
   emoji-regex@10.6.0:
     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
@@ -13230,6 +13291,8 @@ snapshots:
       zrender: 6.1.0
 
   electron-to-chromium@1.5.501: {}
+
+  elkjs@0.12.2: {}
 
   emoji-regex@10.6.0: {}
 
