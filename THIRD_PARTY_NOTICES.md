@@ -6,6 +6,7 @@
 | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
 | `apps/tui/ui` code and themes adapted from [OpenCode](https://github.com/anomalyco/opencode)                            | Copyright (c) 2025 opencode  |
 | `packages/design-system/themes/shadcn.css` neutral tokens from [shadcn/ui](https://github.com/shadcn-ui/ui)             | Copyright (c) 2023 shadcn    |
+| `apps/zag-framework-adapter/table` parts and classes from [shadcn/ui](https://github.com/shadcn-ui/ui)                  | Copyright (c) 2023 shadcn    |
 | `apps/storybook/web/src/stories` starter examples and assets from [Storybook](https://github.com/storybookjs/storybook) | Copyright (c) 2024 Storybook |
 
 The [MIT license text](LICENSE) applies to the material above with its

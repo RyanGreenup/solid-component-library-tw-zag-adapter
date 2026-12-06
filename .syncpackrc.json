@@ -23,6 +23,7 @@
         "@ryangreenup/zag-framework-adapter-scroll-area",
         "@ryangreenup/zag-framework-adapter-sheet",
         "@ryangreenup/zag-framework-adapter-sidebar",
+        "@ryangreenup/zag-framework-adapter-table",
         "@ryangreenup/zag-framework-adapter-tooltip",
         "@ryangreenup/zag-framework-adapter-badge",
         "@ryangreenup/zag-framework-adapter-checkbox",

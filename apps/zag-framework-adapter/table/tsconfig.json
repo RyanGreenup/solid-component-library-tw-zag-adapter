@@ -1,0 +1,12 @@
+{
+  "extends": "@ryangreenup/typescript-config/node-app.json",
+  "compilerOptions": {
+    // The component runs in the browser, and its tests render Solid 2 JSX.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    // Read workspace packages from source, as the tests do, not a stale dist.
+    "customConditions": ["development"]
+  },
+  "include": ["src", "tests"]
+}
