@@ -583,6 +583,9 @@ importers:
       '@ryangreenup/likec4-solid':
         specifier: workspace:*
         version: link:../../../packages/likec4-solid
+      '@ryangreenup/likec4-solid-model':
+        specifier: workspace:*
+        version: link:../../../packages/likec4-solid-model
       '@ryangreenup/zag-framework-adapter-badge':
         specifier: workspace:*
         version: link:../../zag-framework-adapter/badge
@@ -628,6 +631,9 @@ importers:
       '@ryangreenup/zag-framework-adapter-separator':
         specifier: workspace:*
         version: link:../../zag-framework-adapter/separator
+      '@ryangreenup/zag-framework-adapter-table':
+        specifier: workspace:*
+        version: link:../../zag-framework-adapter/table
       '@ryangreenup/zag-framework-adapter-textarea':
         specifier: workspace:*
         version: link:../../zag-framework-adapter/textarea

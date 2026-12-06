@@ -14,6 +14,8 @@
 /* Workspace packages are linked through node_modules, which automatic source
    detection skips: register the adapter components for their class names. */
 @source "../../../zag-framework-adapter";
+/* The LikeC4 model components are styled with the same token classes. */
+@source "../../../../packages/likec4-solid-model";
 
 @theme {
   --font-sans: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
