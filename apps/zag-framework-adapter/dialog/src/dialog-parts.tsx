@@ -6,11 +6,12 @@
 import type { ComponentProps, JSX } from "@solidjs/web";
 
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
+import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { ScrollArea } from "@ryangreenup/zag-framework-adapter-scroll-area";
 import { cn } from "cn";
 import { Show, children, omit } from "solid-js";
 
-import { useDialogContext } from "./dialog.jsx";
+import { DialogClose, useDialogContext } from "./dialog.jsx";
 
 /**
  * The dialog's accessible name.
@@ -20,12 +21,14 @@ import { useDialogContext } from "./dialog.jsx";
  */
 const DialogTitle = (props: ComponentProps<"h2">): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "class", "children");
+  const rest = omit(props, "class");
   return (
     <h2
-      data-slot="dialog-title"
-      {...rest}
-      {...dialog.api.getTitleProps()}
+      {...mergeProps<ComponentProps<"h2">>(
+        { "data-slot": "dialog-title" },
+        rest,
+        dialog.api.getTitleProps(),
+      )}
       class={cn("text-base leading-none font-medium font-heading", props.class)}
     >
       {props.children}
@@ -42,12 +45,14 @@ const DialogTitle = (props: ComponentProps<"h2">): JSX.Element => {
  */
 const DialogDescription = (props: ComponentProps<"p">): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "class", "children");
+  const rest = omit(props, "class");
   return (
     <p
-      data-slot="dialog-description"
-      {...rest}
-      {...dialog.api.getDescriptionProps()}
+      {...mergeProps<ComponentProps<"p">>(
+        { "data-slot": "dialog-description" },
+        rest,
+        dialog.api.getDescriptionProps(),
+      )}
       class={cn(
         "text-muted-foreground *:[a]:hover:text-foreground text-sm *:[a]:underline *:[a]:underline-offset-3",
         props.class,
@@ -142,7 +147,6 @@ interface DialogFooterProps extends ComponentProps<"div"> {
  * @returns The footer.
  */
 const DialogFooter = (props: DialogFooterProps): JSX.Element => {
-  const dialog = useDialogContext();
   const rest = omit(props, "class", "showCloseButton", "children");
   return (
     <div
@@ -155,13 +159,13 @@ const DialogFooter = (props: DialogFooterProps): JSX.Element => {
     >
       {props.children}
       <Show when={props.showCloseButton ?? false}>
-        <Button
-          {...dialog.api.getCloseTriggerProps()}
-          data-slot="dialog-close"
-          variant="outline"
-        >
-          Close
-        </Button>
+        <DialogClose
+          render={(close) => (
+            <Button {...close()} variant="outline">
+              Close
+            </Button>
+          )}
+        />
       </Show>
     </div>
   );

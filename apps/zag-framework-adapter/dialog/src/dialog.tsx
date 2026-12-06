@@ -9,7 +9,10 @@
  * `dialog-parts.tsx`. The look of the scrim and the box is in
  * `dialog-variants.ts`.
  */
-import type { Presence } from "@ryangreenup/zag-framework-adapter-lib";
+import type {
+  Presence,
+  RenderProp,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/dialog";
 
@@ -17,6 +20,7 @@ import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import {
   createPresence,
   createZag,
+  mergeProps,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { connect, machine } from "@zag-js/dialog";
@@ -30,10 +34,9 @@ import {
   dialogOverlayVariants,
 } from "./dialog-variants.js";
 
-// Each part renders `props.children` itself and keeps it out of the spread. A
-// spread re-reads every prop when any of them changes, and the machine's props
-// change whenever it publishes: children in the spread would be built again
-// each time, losing focus and any state inside them.
+// Each part puts its props on its element with `mergeProps`: the part's
+// defaults, then the caller's props, then the machine's. See that function for
+// the rule, and for why children are rendered apart from the spread.
 
 /** The machine's props, and when the content is in the DOM. */
 interface UseDialogProps extends Partial<Omit<Props, "id">> {
@@ -121,44 +124,71 @@ const Dialog = (props: DialogProps): JSX.Element => {
   );
 };
 
+/** What a `render` function receives: a button's props, less its children. */
+type DialogButtonPartProps = Omit<ComponentProps<"button">, "children">;
+
+interface DialogTriggerProps extends ComponentProps<"button"> {
+  /**
+   * Render another element in place of the part's own `<button>`, such as a
+   * `Button`. Spread the props it is given onto that element, which supplies
+   * its own children.
+   */
+  render?: RenderProp<DialogButtonPartProps> | undefined;
+}
+
+type DialogCloseProps = DialogTriggerProps;
+
 /**
- * The button that opens the dialog. Unstyled: pass `class`.
+ * The button that opens the dialog. Unstyled: pass `class`, or `render` a
+ * `Button`.
  *
- * @param props - Button props. The machine's own (`id`, `onClick`, the ARIA
- *   state) win over them.
+ * @param props - Button props, and `render`. Your handlers run before the
+ *   machine's; the machine keeps `id` and the ARIA state.
  * @returns The button.
  */
-const DialogTrigger = (props: ComponentProps<"button">): JSX.Element => {
+const DialogTrigger = (props: DialogTriggerProps): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "children");
+  const rest = omit(props, "render");
+  const merged = (): DialogButtonPartProps =>
+    mergeProps<ComponentProps<"button">>(
+      { "data-slot": "dialog-trigger" },
+      rest,
+      dialog.api.getTriggerProps(),
+    );
   return (
-    <button
-      data-slot="dialog-trigger"
-      {...rest}
-      {...dialog.api.getTriggerProps()}
+    <Show
+      fallback={<button {...merged()}>{props.children}</button>}
+      when={props.render}
     >
-      {props.children}
-    </button>
+      {props.render?.(merged)}
+    </Show>
   );
 };
 
 /**
- * A button that closes the dialog. Unstyled: pass `class`.
+ * A button that closes the dialog. Unstyled: pass `class`, or `render` a
+ * `Button`.
  *
- * @param props - Button props. The machine's own win over them.
+ * @param props - Button props, and `render`. Your handlers run before the
+ *   machine's.
  * @returns The button.
  */
-const DialogClose = (props: ComponentProps<"button">): JSX.Element => {
+const DialogClose = (props: DialogCloseProps): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "children");
+  const rest = omit(props, "render");
+  const merged = (): DialogButtonPartProps =>
+    mergeProps<ComponentProps<"button">>(
+      { "data-slot": "dialog-close" },
+      rest,
+      dialog.api.getCloseTriggerProps(),
+    );
   return (
-    <button
-      data-slot="dialog-close"
-      {...rest}
-      {...dialog.api.getCloseTriggerProps()}
+    <Show
+      fallback={<button {...merged()}>{props.children}</button>}
+      when={props.render}
     >
-      {props.children}
-    </button>
+      {props.render?.(merged)}
+    </Show>
   );
 };
 
@@ -171,13 +201,15 @@ const DialogClose = (props: ComponentProps<"button">): JSX.Element => {
  */
 const DialogOverlay = (props: ComponentProps<"div">): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "class", "children");
+  const rest = omit(props, "class");
   return (
     <Show when={dialog.api.modal}>
       <div
-        data-slot="dialog-overlay"
-        {...rest}
-        {...dialog.api.getBackdropProps()}
+        {...mergeProps<ComponentProps<"div">>(
+          { "data-slot": "dialog-overlay" },
+          rest,
+          dialog.api.getBackdropProps(),
+        )}
         class={cn(dialogOverlayVariants(), props.class)}
       >
         {props.children}
@@ -195,12 +227,14 @@ const DialogOverlay = (props: ComponentProps<"div">): JSX.Element => {
  */
 const DialogPositioner = (props: ComponentProps<"div">): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "class", "children");
+  const rest = omit(props, "class");
   return (
     <div
-      data-slot="dialog-positioner"
-      {...rest}
-      {...dialog.api.getPositionerProps()}
+      {...mergeProps<ComponentProps<"div">>(
+        { "data-slot": "dialog-positioner" },
+        rest,
+        dialog.api.getPositionerProps(),
+      )}
       class={cn(
         "z-50 grid grid-rows-[1fr_auto_1fr] justify-items-center p-4 fixed inset-0 h-svh w-screen",
         props.class,
@@ -238,7 +272,6 @@ const DialogContent = (props: DialogContentProps): JSX.Element => {
     "positionerClassName",
     "size",
     "class",
-    "children",
   );
   const sticks = (): boolean => props.bottomStickOnMobile ?? true;
   return (
@@ -252,10 +285,14 @@ const DialogContent = (props: DialogContentProps): JSX.Element => {
           )}
         >
           <div
-            data-slot="dialog-content"
-            {...rest}
-            {...dialog.api.getContentProps()}
-            {...dialog.presence.props()}
+            {...mergeProps<ComponentProps<"div">>(
+              { "data-slot": "dialog-content" },
+              rest,
+              dialog.api.getContentProps(),
+              // Last: they keep the box visible during its exit animation,
+              // which the machine's own `hidden` would cut short.
+              dialog.presence.props(),
+            )}
             class={cn(
               dialogContentVariants({
                 bottomStickOnMobile: sticks(),
@@ -266,27 +303,30 @@ const DialogContent = (props: DialogContentProps): JSX.Element => {
           >
             {props.children}
             <Show when={props.showCloseButton ?? true}>
-              <Button
-                {...dialog.api.getCloseTriggerProps()}
-                class="absolute! top-2 end-2"
-                data-slot="dialog-close"
-                size="icon-sm"
-                variant="ghost"
-              >
-                <svg
-                  aria-hidden="true"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
-                <span class="sr-only">Close</span>
-              </Button>
+              <DialogClose
+                render={(close) => (
+                  <Button
+                    {...close()}
+                    class="absolute! top-2 end-2"
+                    size="icon-sm"
+                    variant="ghost"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                    <span class="sr-only">Close</span>
+                  </Button>
+                )}
+              />
             </Show>
           </div>
         </DialogPositioner>
@@ -307,9 +347,11 @@ export {
   useDialogContext,
 };
 export type {
+  DialogCloseProps,
   DialogContentProps,
   DialogProps,
   DialogRootProviderProps,
+  DialogTriggerProps,
   UseDialogProps,
   UseDialogReturn,
 };

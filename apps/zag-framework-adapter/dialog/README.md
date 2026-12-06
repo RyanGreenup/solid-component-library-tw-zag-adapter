@@ -49,8 +49,24 @@ those off. Sizes are `sm`, `md` (the default), `lg`, `xl`, `2xl` to `6xl` and
 
 `DialogHeader` takes `title` and `description`, or turns a plain text child into
 the title. `DialogFooter showCloseButton` adds a close action. `DialogTrigger`
-and `DialogClose` are unstyled buttons: pass `class`. On those two the machine's
-own props (`id`, `onClick`, the ARIA state) win over yours.
+and `DialogClose` are unstyled buttons: pass `class`, or `render` another
+element in their place:
+
+```tsx
+<DialogTrigger
+  render={(props) => (
+    <Button {...props()} variant="outline">
+      Edit profile
+    </Button>
+  )}
+/>
+```
+
+Spread the props onto the element you render; it supplies its own children.
+
+On every part, your event handlers and `ref` run before the machine's, and your
+`style` is merged with the machine's, whose declarations win. The machine keeps
+`id`, the ARIA state and `data-state`.
 
 When something outside the parts needs the dialog's API, call `useDialog()` and
 hand the result to `<DialogRootProvider value={dialog}>` in place of `Dialog`.

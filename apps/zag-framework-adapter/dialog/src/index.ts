@@ -11,9 +11,11 @@ export {
   useDialogContext,
 } from "./dialog.jsx";
 export type {
+  DialogCloseProps,
   DialogContentProps,
   DialogProps,
   DialogRootProviderProps,
+  DialogTriggerProps,
   UseDialogProps,
   UseDialogReturn,
 } from "./dialog.jsx";
