@@ -13,7 +13,8 @@
         "@ryangreenup/zag-framework-adapter-lib",
         "@ryangreenup/zag-framework-adapter-dialog",
         "@ryangreenup/zag-framework-adapter-button",
-        "@ryangreenup/zag-framework-adapter-scroll-area"
+        "@ryangreenup/zag-framework-adapter-scroll-area",
+        "@ryangreenup/zag-framework-adapter-tooltip"
       ],
       "dependencies": ["solid-js", "@solidjs/web"],
       "dependencyTypes": ["peer"],
