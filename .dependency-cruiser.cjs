@@ -382,7 +382,7 @@ module.exports = {
         // Build output of the cruised package only. Unanchored, these also
         // match inside node_modules and silently drop every edge to a
         // package whose entry point lives in its own dist/.
-        "^(?:dist|build|out|coverage)/",
+        "^(?:dist|build|out|coverage|storybook-static)/",
         "(^|/)[.](?:turbo|cache|next|nuxt|svelte-kit|output)/",
         "[.]min[.](?:js|cjs|mjs)$",
       ],
