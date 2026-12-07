@@ -4,7 +4,7 @@ import { render } from "@solidjs/testing-library";
 import { createSignal, Show } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 
-import { createPresence } from "../src/index.js";
+import { createPresence, mergePartProps } from "../src/index.js";
 import { settleFrames, withoutDiagnostics } from "./support/harness.js";
 
 vi.setConfig({ testTimeout: 5000 });
@@ -111,6 +111,49 @@ describe("createPresence", () => {
       await settleFrames();
 
       expect(contentIn(container)?.hidden).toBe(false);
+
+      unmount();
+    });
+  });
+
+  it("hands a ref merged with its own to the element once, however often it opens", async () => {
+    expect.hasAssertions();
+
+    // Solid's spread calls a ref again when its identity changes, so a new
+    // presence ref on every publish would run the caller's ref each time.
+    await withoutDiagnostics("presence: one merged ref", async () => {
+      const callerRef = vi.fn<(element: HTMLElement) => void>();
+      const [open, setOpen] = createSignal(false);
+      const Merged = (): JSX.Element => {
+        const presence = createPresence(() => ({ present: open() }));
+        return (
+          <Show when={presence.mounted()}>
+            <div
+              data-testid="content"
+              {...mergePartProps<{ ref: (element: HTMLElement) => void }>(
+                { ref: callerRef },
+                presence.props(),
+              )}
+            />
+          </Show>
+        );
+      };
+      const { container, unmount } = render(() => <Merged />);
+      await settleFrames();
+
+      // Each round waits for the last: the machine must settle in between.
+      const openAndClose = async (): Promise<void> => {
+        setOpen(true);
+        await settleFrames();
+        setOpen(false);
+        await settleFrames();
+      };
+      await openAndClose();
+      await openAndClose();
+      await openAndClose();
+
+      expect(contentIn(container)).not.toBeNull();
+      expect(callerRef).toHaveBeenCalledOnce();
 
       unmount();
     });

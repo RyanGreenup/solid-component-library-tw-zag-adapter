@@ -19,7 +19,7 @@
  * machine's on one element. A spread alone lets the last one replace the rest.
  */
 export { mergePartProps } from "./merge-props.js";
-export type { RenderProp } from "./merge-props.js";
+export type { RenderOrChildren, RenderProp } from "./merge-props.js";
 export { createPresence } from "./presence.js";
 export type { Presence, PresenceOptions, PresenceProps } from "./presence.js";
 export { createZag } from "./vanilla.js";

@@ -90,18 +90,26 @@ const createPresence = (options: Accessor<PresenceOptions>): Presence => {
       : options().lazyMount !== true;
   });
 
+  // One ref for the life of the presence. Solid's spread calls a ref again
+  // whenever its identity changes, so a new ref on every read would hand the
+  // machine its node on every publish, and run a caller's ref merged with it
+  // (`mergePartProps`) each time too. The ref calls the `setNode` that
+  // `props` last read: it is read there, in the spread's tracking scope,
+  // because a read inside the ref callback would be an untracked store read.
+  // A plain object, not a signal, so the read writes nothing reactive.
+  const latest: { setNode?: (element: HTMLElement) => void } = {};
+  const ref = (element: HTMLElement): void => {
+    latest.setNode?.(element);
+  };
+
   return {
     mounted,
     props: () => {
-      // Read here, in the spread's tracking scope: a read inside the ref
-      // callback would be an untracked store read.
-      const { setNode } = api;
+      latest.setNode = api.setNode;
       return {
         "data-state": present() ? "open" : "closed",
         hidden: !api.present,
-        ref: (element) => {
-          setNode(element);
-        },
+        ref,
       };
     },
   };

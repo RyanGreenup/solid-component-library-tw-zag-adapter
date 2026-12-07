@@ -32,8 +32,12 @@ caller's. `mergePartProps` takes the sources in rising order of authority:
 ```
 
 - An `on...` handler or a `ref` that several sources set runs for each, in
-  order.
-- `style` is merged declaration by declaration; the later source wins.
+  order, even if an earlier one throws. A handler may be a function or Solid's
+  bound `[handler, data]` pair. The same inputs give back the same composed
+  function, so a spread does not rebind a handler or re-run a ref on every
+  machine publish.
+- `style` is merged declaration by declaration; the later source wins. A `null`
+  style counts as none.
 - Any other prop takes its last defined value, so the machine keeps its `id` and
   its ARIA state.
 - `children` is never copied. Render them as the element's content: carried in a
@@ -41,7 +45,9 @@ caller's. `mergePartProps` takes the sources in rising order of authority:
   machine publishes.
 
 `RenderProp` is the type of a part's `render` prop, which hands the merged props
-to another element in place of the part's own.
+to another element in place of the part's own. `RenderOrChildren` makes a part
+take `render` or `children`, never both: the merged props carry no children, so
+children given beside `render` would be dropped without a word.
 
 ## Layout
 
