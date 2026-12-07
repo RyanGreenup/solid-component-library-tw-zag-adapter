@@ -1,19 +1,24 @@
 import type { UserConfig } from "vite";
 
 /// <reference types="vitest/config" />
+import solid from "@solidjs/vite-plugin";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { playwright } from "@vitest/browser-playwright";
 import { fileURLToPath } from "node:url";
-import devtools from "solid-devtools/vite";
 import { defineConfig } from "vite";
-import solidPlugin from "vite-plugin-solid";
 
 const storybookDir = fileURLToPath(new URL(".storybook", import.meta.url));
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 const config: UserConfig = defineConfig({
-  plugins: [devtools(), solidPlugin(), tailwindcss()],
+  plugins: [
+    solid({
+      serverFunctions: true,
+    }),
+
+    tailwindcss(),
+  ],
   server: {
     port: 3000,
   },
@@ -23,8 +28,10 @@ const config: UserConfig = defineConfig({
   test: {
     projects: [
       {
-        extends: true,
-        // Runs the tests for the stories defined in the Storybook config
+        // Runs the tests for the stories defined in the Storybook config. It
+        // loads the Storybook Vite config, not this one: the solid() above
+        // must not run here, or JSX is compiled twice.
+        extends: "./.storybook/vite.config.ts",
         plugins: [storybookTest({ configDir: storybookDir })],
         test: {
           name: "storybook",

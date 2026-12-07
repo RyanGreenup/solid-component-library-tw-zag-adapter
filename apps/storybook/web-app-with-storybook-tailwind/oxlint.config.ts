@@ -7,7 +7,7 @@ export default defineConfig({
     {
       // Storybook's CSF format needs a default `meta` export followed by named
       // story exports, and `fn()` spies return values into void callbacks
-      files: ["**/*.stories.ts"],
+      files: ["**/*.stories.{ts,tsx}"],
       rules: {
         "import/exports-last": "off",
         "import/no-default-export": "off",

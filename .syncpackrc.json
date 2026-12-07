@@ -8,8 +8,9 @@
       "pinVersion": "workspace:*"
     },
     {
-      "label": "The Zag adapter packages target Solid 2, while the TUI component kit is pinned to Solid 1; their Solid peer ranges cannot agree.",
+      "label": "The Zag adapter packages and the ECharts charts target Solid 2, while the TUI component kit is pinned to Solid 1; their Solid peer ranges cannot agree.",
       "packages": [
+        "@ryangreenup/echarts",
         "@ryangreenup/zag-framework-adapter-lib",
         "@ryangreenup/zag-framework-adapter-dialog",
         "@ryangreenup/zag-framework-adapter-button",

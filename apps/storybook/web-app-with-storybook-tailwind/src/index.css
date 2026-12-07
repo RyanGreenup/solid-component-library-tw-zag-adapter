@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* Token contract, variants and base styles. The charts read their colours
+   from these tokens. */
+@import "@ryangreenup/design-system/base.css";
+/* The theme. shadcn is unscoped, so it applies without a data-theme attribute. */
+@import "@ryangreenup/design-system/themes/shadcn.css";
 
 @theme {
   --font-sans: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
