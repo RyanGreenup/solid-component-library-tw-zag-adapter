@@ -5,8 +5,8 @@
  * through Ark UI.
  */
 import type {
-  RenderOrChildren,
-  RenderProp,
+  ButtonPartElementProps,
+  ButtonPartProps,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 
@@ -18,7 +18,10 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@ryangreenup/zag-framework-adapter-input-group";
-import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
+import {
+  ButtonPart,
+  mergePartProps,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { Show, omit } from "solid-js";
 
@@ -75,7 +78,7 @@ const ComboboxControl = (props: ComponentProps<"div">): JSX.Element => {
 };
 
 /** What a `render` function receives: a button's props, less its children. */
-type ComboboxButtonPartProps = Omit<ComponentProps<"button">, "children">;
+type ComboboxButtonPartProps = ButtonPartElementProps;
 
 /**
  * Button props, and `render`: another element, such as a `Button`, to draw in
@@ -83,56 +86,7 @@ type ComboboxButtonPartProps = Omit<ComponentProps<"button">, "children">;
  * element, which supplies its own children: a part takes `render` or
  * children, never both.
  */
-type ComboboxButtonProps = Omit<ComponentProps<"button">, "children"> &
-  RenderOrChildren<ComboboxButtonPartProps>;
-
-/**
- * A button wired to the machine, or the element `render` draws in its place.
- *
- * @param props - Button props, `render`, the part's slot, its classes and its
- *   machine props.
- * @returns The button.
- */
-const ButtonPart = (
-  // Looser than `ComboboxButtonProps`: a part may pass its own content, such
-  // as the trigger's chevron, beside a caller's `render`, which then wins.
-  props: ComboboxButtonPartProps & {
-    children?: JSX.Element;
-    machineProps: () => ComboboxButtonPartProps;
-    render?: RenderProp<ComboboxButtonPartProps> | undefined;
-    partClass?: string | undefined;
-    slot: string;
-  },
-): JSX.Element => {
-  const rest = omit(
-    props,
-    "render",
-    "machineProps",
-    "slot",
-    "partClass",
-    "class",
-    "children",
-  );
-  const merged = (): ComboboxButtonPartProps =>
-    mergePartProps<ComponentProps<"button">>(
-      // The machine sets no class, so the joined one survives the merge.
-      { class: cn(props.partClass, props.class), "data-slot": props.slot },
-      rest,
-      props.machineProps(),
-    );
-  return (
-    <Show
-      fallback={
-        <button type="button" {...merged()}>
-          {props.children}
-        </button>
-      }
-      when={props.render}
-    >
-      {props.render?.(merged)}
-    </Show>
-  );
-};
+type ComboboxButtonProps = ButtonPartProps;
 
 /**
  * Opens and closes the list. Its own button ends with a chevron; a `render`
@@ -144,13 +98,17 @@ const ButtonPart = (
  */
 const ComboboxTrigger = (props: ComboboxButtonProps): JSX.Element => {
   const { api } = useComboboxRoot();
-  const rest = omit(props, "children");
+  const rest = omit(props, "children", "class");
+  // The chevron is the part's own content, beside a caller's `render`, which
+  // then wins. The machine sets no class, so the joined one survives the merge.
   return (
     <ButtonPart
       {...rest}
+      defaults={{
+        class: cn("[&_svg:not([class*='size-'])]:size-4", props.class),
+        "data-slot": "combobox-trigger",
+      }}
       machineProps={() => api.getTriggerProps()}
-      partClass="[&_svg:not([class*='size-'])]:size-4"
-      slot="combobox-trigger"
     >
       {props.children}
       <ChevronsUpDownIcon
@@ -174,8 +132,8 @@ const ComboboxClear = (props: ComboboxButtonProps): JSX.Element => {
   return (
     <ButtonPart
       {...props}
+      defaults={{ "data-slot": "combobox-clear" }}
       machineProps={() => api.getClearTriggerProps()}
-      slot="combobox-clear"
     />
   );
 };

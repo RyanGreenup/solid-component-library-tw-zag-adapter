@@ -5,13 +5,15 @@
  * that hands it to the parts, and the markup.
  */
 import type {
+  ButtonPartElementProps,
+  ButtonPartProps,
   Presence,
-  RenderOrChildren,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/tooltip";
 
 import {
+  ButtonPart,
   createPresence,
   createZag,
   mergePartProps,
@@ -75,7 +77,7 @@ const Tooltip = (props: TooltipProps): JSX.Element => {
 };
 
 /** What a `render` function receives: a button's props, less its children. */
-type TooltipTriggerPartProps = Omit<ComponentProps<"button">, "children">;
+type TooltipTriggerPartProps = ButtonPartElementProps;
 
 /**
  * Button props, and `render`: another element, such as a `Button`, to draw in
@@ -83,8 +85,7 @@ type TooltipTriggerPartProps = Omit<ComponentProps<"button">, "children">;
  * element, which supplies its own children: a part takes `render` or
  * children, never both.
  */
-type TooltipTriggerProps = Omit<ComponentProps<"button">, "children"> &
-  RenderOrChildren<TooltipTriggerPartProps>;
+type TooltipTriggerProps = ButtonPartProps;
 
 /**
  * The element the tooltip describes. Hovering or focusing it opens the
@@ -96,24 +97,12 @@ type TooltipTriggerProps = Omit<ComponentProps<"button">, "children"> &
  */
 const TooltipTrigger = (props: TooltipTriggerProps): JSX.Element => {
   const tooltip = useTooltipContext();
-  const rest = omit(props, "render");
-  const merged = (): TooltipTriggerPartProps =>
-    mergePartProps<ComponentProps<"button">>(
-      { "data-slot": "tooltip-trigger" },
-      rest,
-      tooltip.api.getTriggerProps(),
-    );
   return (
-    <Show
-      fallback={
-        <button type="button" {...merged()}>
-          {props.children}
-        </button>
-      }
-      when={props.render}
-    >
-      {props.render?.(merged)}
-    </Show>
+    <ButtonPart
+      {...props}
+      defaults={{ "data-slot": "tooltip-trigger" }}
+      machineProps={() => tooltip.api.getTriggerProps()}
+    />
   );
 };
 

@@ -7,8 +7,9 @@
  * through Ark UI.
  */
 import type {
+  ButtonPartElementProps,
+  ButtonPartProps,
   Presence,
-  RenderOrChildren,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/popover";
@@ -16,6 +17,7 @@ import type { Api, Props } from "@zag-js/popover";
 import XIcon from "@lucide/solid/icons/x";
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import {
+  ButtonPart,
   createPresence,
   createZag,
   mergePartProps,
@@ -39,7 +41,7 @@ interface PopoverContextValue {
 }
 
 /** What a `render` function receives: a button's props, less its children. */
-type PopoverButtonPartProps = Omit<ComponentProps<"button">, "children">;
+type PopoverButtonPartProps = ButtonPartElementProps;
 
 /**
  * Button props, and `render`: another element, such as a `Button`, to draw in
@@ -47,8 +49,7 @@ type PopoverButtonPartProps = Omit<ComponentProps<"button">, "children">;
  * element, which supplies its own children: a part takes `render` or
  * children, never both.
  */
-type PopoverButtonProps = Omit<ComponentProps<"button">, "children"> &
-  RenderOrChildren<PopoverButtonPartProps>;
+type PopoverButtonProps = ButtonPartProps;
 
 const PopoverContext = createContext<PopoverContextValue>();
 
@@ -85,40 +86,6 @@ const Popover = (props: PopoverProps): JSX.Element => {
 };
 
 /**
- * A button wired to the machine, or the element `render` draws in its place.
- *
- * @param props - Button props, `render`, the part's slot and its machine
- *   props.
- * @returns The button.
- */
-const ButtonPart = (
-  props: PopoverButtonProps & {
-    machineProps: () => PopoverButtonPartProps;
-    slot: string;
-  },
-): JSX.Element => {
-  const rest = omit(props, "render", "machineProps", "slot");
-  const merged = (): PopoverButtonPartProps =>
-    mergePartProps<ComponentProps<"button">>(
-      { "data-slot": props.slot },
-      rest,
-      props.machineProps(),
-    );
-  return (
-    <Show
-      fallback={
-        <button type="button" {...merged()}>
-          {props.children}
-        </button>
-      }
-      when={props.render}
-    >
-      {props.render?.(merged)}
-    </Show>
-  );
-};
-
-/**
  * The element that opens and closes the popover.
  *
  * @param props - Button props, and `render`. Your handlers run before the
@@ -131,7 +98,7 @@ const PopoverTrigger = (props: PopoverButtonProps): JSX.Element => {
     <ButtonPart
       {...props}
       machineProps={() => popover.api.getTriggerProps()}
-      slot="popover-trigger"
+      defaults={{ "data-slot": "popover-trigger" }}
     />
   );
 };
@@ -153,7 +120,7 @@ const PopoverClose = (props: PopoverButtonProps): JSX.Element => {
         // Undefined leaves the caller's label, if any, in place.
         "aria-label": undefined,
       })}
-      slot="popover-close"
+      defaults={{ "data-slot": "popover-close" }}
     />
   );
 };

@@ -10,14 +10,15 @@
  * `dialog-variants.ts`.
  */
 import type {
+  ButtonPartProps,
   Presence,
-  RenderOrChildren,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/dialog";
 
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import {
+  ButtonPart,
   createPresence,
   createZag,
   mergePartProps,
@@ -125,10 +126,8 @@ const Dialog = (props: DialogProps): JSX.Element => {
 };
 
 // The props the machine sets on a button part that a caller's value cannot
-// join. `mergePartProps` runs both handlers and merges both styles, but any other
-// prop takes the machine's value, so a caller's would be dropped without a
-// word. The part's type refuses them instead. Set them on `Dialog`: `ids` for
-// the ids, `dir` for the direction. `tests/owned-props.test.tsx` holds each
+// join; the part's type refuses them (see `ButtonPartProps`). Set them on
+// `Dialog`: `ids` for the ids, `dir` for the direction. `tests/owned-props.test.tsx` holds each
 // list to what the machine returns, so a Zag upgrade cannot drift from it.
 const TRIGGER_OWNED_PROPS = [
   "aria-controls",
@@ -139,24 +138,6 @@ const TRIGGER_OWNED_PROPS = [
   "type",
 ] as const;
 const CLOSE_OWNED_PROPS = ["dir", "type"] as const;
-
-/** What a `render` function receives: a button's props, less its children. */
-type DialogButtonPartProps = Omit<ComponentProps<"button">, "children">;
-
-/**
- * A button part's props: a button's, with the machine's own refused. `never`
- * and not only `Omit`, which lets a hyphenated JSX attribute such as
- * `aria-expanded` through unchecked.
- */
-type ButtonPartProps<Owned extends string> = Omit<
-  ComponentProps<"button">,
-  Owned | "children"
-> &
-  Partial<Record<Owned, never>> &
-  // `render` draws another element, such as a `Button`, in place of the
-  // part's own `<button>`; it supplies its own children, so a part takes
-  // `render` or children, never both.
-  RenderOrChildren<DialogButtonPartProps>;
 
 type DialogTriggerProps = ButtonPartProps<(typeof TRIGGER_OWNED_PROPS)[number]>;
 
@@ -174,20 +155,12 @@ type DialogCloseProps = ButtonPartProps<(typeof CLOSE_OWNED_PROPS)[number]>;
  */
 const DialogTrigger = (props: DialogTriggerProps): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "render");
-  const merged = (): DialogButtonPartProps =>
-    mergePartProps<ComponentProps<"button">>(
-      { "data-slot": "dialog-trigger" },
-      rest,
-      dialog.api.getTriggerProps(),
-    );
   return (
-    <Show
-      fallback={<button {...merged()}>{props.children}</button>}
-      when={props.render}
-    >
-      {props.render?.(merged)}
-    </Show>
+    <ButtonPart
+      {...props}
+      defaults={{ "data-slot": "dialog-trigger" }}
+      machineProps={() => dialog.api.getTriggerProps()}
+    />
   );
 };
 
@@ -202,20 +175,12 @@ const DialogTrigger = (props: DialogTriggerProps): JSX.Element => {
  */
 const DialogClose = (props: DialogCloseProps): JSX.Element => {
   const dialog = useDialogContext();
-  const rest = omit(props, "render");
-  const merged = (): DialogButtonPartProps =>
-    mergePartProps<ComponentProps<"button">>(
-      { "data-slot": "dialog-close" },
-      rest,
-      dialog.api.getCloseTriggerProps(),
-    );
   return (
-    <Show
-      fallback={<button {...merged()}>{props.children}</button>}
-      when={props.render}
-    >
-      {props.render?.(merged)}
-    </Show>
+    <ButtonPart
+      {...props}
+      defaults={{ "data-slot": "dialog-close" }}
+      machineProps={() => dialog.api.getCloseTriggerProps()}
+    />
   );
 };
 

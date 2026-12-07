@@ -2,17 +2,20 @@
  * What opens a menu: a button beside which it opens, or an area that opens
  * it where it is right-clicked.
  */
-import type { RenderOrChildren } from "@ryangreenup/zag-framework-adapter-lib";
-import type { ComponentProps, JSX } from "@solidjs/web";
+import type {
+  ButtonPartElementProps,
+  ButtonPartProps,
+} from "@ryangreenup/zag-framework-adapter-lib";
+import type { JSX } from "@solidjs/web";
 
-import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { ButtonPart } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
-import { Show, omit, onSettled } from "solid-js";
+import { omit, onSettled } from "solid-js";
 
 import { useMenuState } from "./menu.jsx";
 
 /** What a `render` function receives: a button's props, less its children. */
-type MenuButtonPartProps = Omit<ComponentProps<"button">, "children">;
+type MenuButtonPartProps = ButtonPartElementProps;
 
 /**
  * Button props, and `render`: another element, such as a `Button`, to draw in
@@ -20,42 +23,7 @@ type MenuButtonPartProps = Omit<ComponentProps<"button">, "children">;
  * element, which supplies its own children: a part takes `render` or
  * children, never both.
  */
-type MenuButtonProps = Omit<ComponentProps<"button">, "children"> &
-  RenderOrChildren<MenuButtonPartProps>;
-
-/**
- * A button wired to the machine, or the element `render` draws in its place.
- *
- * @param props - Button props, `render`, the part's defaults and its machine
- *   props.
- * @returns The button.
- */
-const ButtonPart = (
-  props: MenuButtonProps & {
-    defaults: MenuButtonPartProps;
-    machineProps: () => MenuButtonPartProps;
-  },
-): JSX.Element => {
-  const rest = omit(props, "render", "machineProps", "defaults");
-  const merged = (): MenuButtonPartProps =>
-    mergePartProps<ComponentProps<"button">>(
-      props.defaults,
-      rest,
-      props.machineProps(),
-    );
-  return (
-    <Show
-      fallback={
-        <button type="button" {...merged()}>
-          {props.children}
-        </button>
-      }
-      when={props.render}
-    >
-      {props.render?.(merged)}
-    </Show>
-  );
-};
+type MenuButtonProps = ButtonPartProps;
 
 /**
  * The element that opens and closes the menu.
