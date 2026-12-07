@@ -29,15 +29,9 @@ catalog:
   "@stylistic/eslint-plugin": ^5.10.0
   "@tsconfig/strictest": ^2.0.8
   "@tailwindcss/vite": ^4.3.3
-  "@tanstack/router-plugin": ^1.169.0
-  "@tanstack/solid-router": 2.0.0-rc.11
   "@types/bun": latest
   "@types/node": ^26.6.5
   "@typescript/native-preview": 7.0.0-dev.20260707.2
-  "@vanilla-extract/css": ^1.21.3
-  "@vanilla-extract/recipes": ^0.5.7
-  "@vanilla-extract/sprinkles": ^1.7.1
-  "@vanilla-extract/vite-plugin": ^5.2.6
   "@vitest/browser-playwright": ^5.0.4
   "@vitest/coverage-v8": ^5.0.4
   "@vitest/eslint-plugin": ^1.6.27
@@ -93,8 +87,6 @@ catalog:
   lefthook: 2.1.14
   react: ^19.3.0
   react-dom: ^19.3.0
-  solid-devtools: ^0.34.5
-  solid-js: ^1.9.17
   storybook: ^10.6.2
   storybook-solidjs-vite: ^10.7.2
   tailwindcss: ^4.3.3
@@ -105,7 +97,6 @@ catalog:
   typescript: ^6.0.3
   typescript-eslint: ^8.71.2
   vite: ^8.3.4
-  vite-plugin-solid: ^2.11.14
   vitest: ^5.0.4
   dependency-cruiser: ^18.7.0
   echarts: ^6.1.0
