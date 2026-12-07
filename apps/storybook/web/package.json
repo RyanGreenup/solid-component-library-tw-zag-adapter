@@ -28,6 +28,7 @@
     "@ryangreenup/echarts": "workspace:*",
     "@ryangreenup/likec4-solid": "workspace:*",
     "@ryangreenup/likec4-solid-model": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-accordion": "workspace:*",
     "@ryangreenup/zag-framework-adapter-badge": "workspace:*",
     "@ryangreenup/zag-framework-adapter-button": "workspace:*",
     "@ryangreenup/zag-framework-adapter-checkbox": "workspace:*",

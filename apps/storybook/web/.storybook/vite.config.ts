@@ -19,7 +19,10 @@ const likeC4Workspace = fileURLToPath(
 const VIA_POPOVER = "@ryangreenup/zag-framework-adapter-popover";
 const LIB = `${VIA_POPOVER} > @ryangreenup/zag-framework-adapter-lib`;
 const SCROLL_AREA = `${VIA_POPOVER} > @ryangreenup/zag-framework-adapter-scroll-area`;
+const VIA_ACCORDION = "@ryangreenup/zag-framework-adapter-accordion";
 const ZAG_MACHINES = [
+  `${VIA_ACCORDION} > @zag-js/accordion`,
+  `${VIA_ACCORDION} > @zag-js/collapsible`,
   "@ryangreenup/zag-framework-adapter-checkbox > @zag-js/checkbox",
   "@ryangreenup/zag-framework-adapter-combobox > @zag-js/combobox",
   `${LIB} > @zag-js/core`,

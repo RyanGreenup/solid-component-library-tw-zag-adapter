@@ -27,6 +27,9 @@ Open <http://localhost:6006> for the component showcase.
 - `apps/zag-framework-adapter/button` is the design system's button, and
   `apps/zag-framework-adapter/scroll-area` is `@zag-js/scroll-area` behind
   `createZag`. The dialog is built from both. See their READMEs.
+- `apps/zag-framework-adapter/accordion` is `@zag-js/accordion` behind
+  `createZag`, with a `@zag-js/collapsible` per item for the panel's motion,
+  vendored from nov-14. Start at its README.
 - `apps/zag-framework-adapter/datatable` is a virtualized data table (sorting,
   fuzzy search, column filters, CSV export), vendored from nov-14. Its parts are
   the adapter's own: `popover` and `number-input` (`@zag-js/popover` and

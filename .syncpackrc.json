@@ -29,6 +29,7 @@
         "@ryangreenup/zag-framework-adapter-sidebar",
         "@ryangreenup/zag-framework-adapter-table",
         "@ryangreenup/zag-framework-adapter-tooltip",
+        "@ryangreenup/zag-framework-adapter-accordion",
         "@ryangreenup/zag-framework-adapter-badge",
         "@ryangreenup/zag-framework-adapter-checkbox",
         "@ryangreenup/zag-framework-adapter-combobox",
