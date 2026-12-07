@@ -20,6 +20,9 @@
   "dependencies": {
     "@lucide/solid": "catalog:solid2",
     "@ryangreenup/architecture": "workspace:*",
+    "@ryangreenup/codemirror-config": "workspace:*",
+    "@ryangreenup/codemirror-editor": "workspace:*",
+    "@ryangreenup/codemirror-org-mode": "workspace:*",
     "@ryangreenup/design-system": "workspace:*",
     "@ryangreenup/diagram": "workspace:*",
     "@ryangreenup/echarts": "workspace:*",
@@ -43,6 +46,7 @@
     "@ryangreenup/zag-framework-adapter-table": "workspace:*",
     "@ryangreenup/zag-framework-adapter-textarea": "workspace:*",
     "@solidjs/web": "catalog:solid2",
+    "cn": "catalog:",
     "solid-js": "catalog:solid2"
   },
   "devDependencies": {

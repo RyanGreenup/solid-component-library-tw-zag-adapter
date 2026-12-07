@@ -37,6 +37,11 @@ Open <http://localhost:6006> for the component showcase.
   `input-group`, `segment-group`, `select`, `checkbox`, `menu`, `dialog`,
   `textarea`, `badge`, `separator` and `button`. It has a top table, a search, a
   sandwich view and diff profiles. Start at its README.
+- `packages/codemirror-editor` is a headless CodeMirror 6 editor for Solid 2,
+  vendored from nov-14 with `packages/codemirror-config` (Markdown, Vim, gutters
+  and a theme read from `--cm-*` variables) and `packages/codemirror-org-mode`
+  (Org-style outline folding and subtree moves on Markdown headings). They
+  export their source and have no build step.
 - `apps/zag-framework-adapter/cli` exposes the `zag-framework-adapter-cli`
   command and depends on `@ryangreenup/zag-framework-adapter-lib` via
   `workspace:*`.
