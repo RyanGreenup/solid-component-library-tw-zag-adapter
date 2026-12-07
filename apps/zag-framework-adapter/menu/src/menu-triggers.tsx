@@ -2,7 +2,7 @@
  * What opens a menu: a button beside which it opens, or an area that opens
  * it where it is right-clicked.
  */
-import type { RenderProp } from "@ryangreenup/zag-framework-adapter-lib";
+import type { RenderOrChildren } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 
 import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
@@ -14,13 +14,14 @@ import { useMenuState } from "./menu.jsx";
 /** What a `render` function receives: a button's props, less its children. */
 type MenuButtonPartProps = Omit<ComponentProps<"button">, "children">;
 
-interface MenuButtonProps extends ComponentProps<"button"> {
-  /**
-   * Render another element in place of the part's own `<button>`. Spread the
-   * props it is given onto that element, which supplies its own children.
-   */
-  render?: RenderProp<MenuButtonPartProps> | undefined;
-}
+/**
+ * Button props, and `render`: another element, such as a `Button`, to draw in
+ * place of the part's own `<button>`. Spread the props it is given onto that
+ * element, which supplies its own children: a part takes `render` or
+ * children, never both.
+ */
+type MenuButtonProps = Omit<ComponentProps<"button">, "children"> &
+  RenderOrChildren<MenuButtonPartProps>;
 
 /**
  * A button wired to the machine, or the element `render` draws in its place.

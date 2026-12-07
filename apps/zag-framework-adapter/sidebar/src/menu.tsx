@@ -2,7 +2,7 @@
  * The sidebar's navigation: a list of buttons. A button with a `tooltip`
  * shows it while the sidebar is a rail of icons, where its label is hidden.
  */
-import type { RenderProp } from "@ryangreenup/zag-framework-adapter-lib";
+import type { RenderOrChildren } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 
 import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
@@ -94,15 +94,19 @@ const sidebarMenuButtonVariants = tv({
 /** What a `render` function receives: the button's props, less its children. */
 type SidebarMenuButtonPartProps = Omit<ComponentProps<"button">, "children">;
 
-interface SidebarMenuButtonProps extends ComponentProps<"button"> {
+/**
+ * Button props, the options below, and `render`: another element, such as a
+ * link, to draw in place of the part's own `<button>`. Spread the props it is
+ * given onto that element, which supplies its own children: the button takes
+ * `render` or children, never both.
+ */
+type SidebarMenuButtonProps = Omit<ComponentProps<"button">, "children"> &
+  RenderOrChildren<SidebarMenuButtonPartProps> &
+  SidebarMenuButtonOptions;
+
+interface SidebarMenuButtonOptions {
   /** Mark the button as the current page. */
   isActive?: boolean | undefined;
-  /**
-   * Render another element in place of the part's own `<button>`, such as a
-   * link. Spread the props it is given onto that element, which supplies its
-   * own children.
-   */
-  render?: RenderProp<SidebarMenuButtonPartProps> | undefined;
   /** Defaults to `md`. */
   size?: "lg" | "md" | "sm" | undefined;
   /** The label to show beside the button while the sidebar is collapsed. */

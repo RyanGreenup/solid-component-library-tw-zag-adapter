@@ -6,7 +6,7 @@
  */
 import type {
   Presence,
-  RenderProp,
+  RenderOrChildren,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/tooltip";
@@ -77,13 +77,14 @@ const Tooltip = (props: TooltipProps): JSX.Element => {
 /** What a `render` function receives: a button's props, less its children. */
 type TooltipTriggerPartProps = Omit<ComponentProps<"button">, "children">;
 
-interface TooltipTriggerProps extends ComponentProps<"button"> {
-  /**
-   * Render another element in place of the part's own `<button>`. Spread the
-   * props it is given onto that element, which supplies its own children.
-   */
-  render?: RenderProp<TooltipTriggerPartProps> | undefined;
-}
+/**
+ * Button props, and `render`: another element, such as a `Button`, to draw in
+ * place of the part's own `<button>`. Spread the props it is given onto that
+ * element, which supplies its own children: a part takes `render` or
+ * children, never both.
+ */
+type TooltipTriggerProps = Omit<ComponentProps<"button">, "children"> &
+  RenderOrChildren<TooltipTriggerPartProps>;
 
 /**
  * The element the tooltip describes. Hovering or focusing it opens the

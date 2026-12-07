@@ -69,14 +69,22 @@ type BadgeVariant = VariantProps<typeof badgeVariants>["variant"];
  */
 type BadgePartProps = Omit<ComponentProps<"span">, "children" | "ref">;
 
-interface BadgeProps
-  extends ComponentProps<"span">, VariantProps<typeof badgeVariants> {
-  /**
-   * Render another element, such as a link, in place of the `<span>`. Spread
-   * the props it is given onto that element, which supplies its own children.
-   */
-  render?: ((props: Accessor<BadgePartProps>) => JSX.Element) | undefined;
-}
+/**
+ * Span props, the variants, and `render`: another element, such as a link, to
+ * draw in place of the `<span>`. Spread the props it is given onto that
+ * element, which supplies its own children: a badge takes `render` or
+ * children, never both. The lib's `RenderOrChildren` is the same rule; the
+ * badge has no machine, so it does not depend on the lib for one type.
+ */
+type BadgeProps = Omit<ComponentProps<"span">, "children"> &
+  VariantProps<typeof badgeVariants> &
+  (
+    | { children?: JSX.Element; render?: undefined }
+    | {
+        children?: never;
+        render: (props: Accessor<BadgePartProps>) => JSX.Element;
+      }
+  );
 
 /**
  * A badge. `variant`, `size` and `pill` pick its look; themes find it by

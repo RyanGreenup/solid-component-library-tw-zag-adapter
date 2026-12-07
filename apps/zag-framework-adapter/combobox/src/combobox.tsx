@@ -4,7 +4,10 @@
  * their classes follow nov-14's `ui-combobox`, which ran the same machine
  * through Ark UI.
  */
-import type { RenderProp } from "@ryangreenup/zag-framework-adapter-lib";
+import type {
+  RenderOrChildren,
+  RenderProp,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 
 import ChevronsUpDownIcon from "@lucide/solid/icons/chevrons-up-down";
@@ -74,13 +77,14 @@ const ComboboxControl = (props: ComponentProps<"div">): JSX.Element => {
 /** What a `render` function receives: a button's props, less its children. */
 type ComboboxButtonPartProps = Omit<ComponentProps<"button">, "children">;
 
-interface ComboboxButtonProps extends ComponentProps<"button"> {
-  /**
-   * Render another element in place of the part's own `<button>`. Spread the
-   * props it is given onto that element, which supplies its own children.
-   */
-  render?: RenderProp<ComboboxButtonPartProps> | undefined;
-}
+/**
+ * Button props, and `render`: another element, such as a `Button`, to draw in
+ * place of the part's own `<button>`. Spread the props it is given onto that
+ * element, which supplies its own children: a part takes `render` or
+ * children, never both.
+ */
+type ComboboxButtonProps = Omit<ComponentProps<"button">, "children"> &
+  RenderOrChildren<ComboboxButtonPartProps>;
 
 /**
  * A button wired to the machine, or the element `render` draws in its place.
@@ -90,8 +94,12 @@ interface ComboboxButtonProps extends ComponentProps<"button"> {
  * @returns The button.
  */
 const ButtonPart = (
-  props: ComboboxButtonProps & {
+  // Looser than `ComboboxButtonProps`: a part may pass its own content, such
+  // as the trigger's chevron, beside a caller's `render`, which then wins.
+  props: ComboboxButtonPartProps & {
+    children?: JSX.Element;
     machineProps: () => ComboboxButtonPartProps;
+    render?: RenderProp<ComboboxButtonPartProps> | undefined;
     partClass?: string | undefined;
     slot: string;
   },

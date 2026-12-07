@@ -1,3 +1,4 @@
+import type { BadgeProps } from "@ryangreenup/zag-framework-adapter-badge";
 /** The badge, ported from nov-14's showcase demos. */
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
@@ -6,14 +7,18 @@ import ExternalLinkIcon from "@lucide/solid/icons/external-link";
 import { Badge } from "@ryangreenup/zag-framework-adapter-badge";
 import { expect, within } from "storybook/test";
 
+// The controls are the badge's look only. The full props take `render` or
+// children, never both, so a story spreads these and adds one of the two.
+type BadgeArgs = Pick<BadgeProps, "pill" | "size" | "variant">;
+
 const meta = {
   title: "Components/Badge",
   component: Badge,
   parameters: { layout: "centered" },
   args: { pill: false, size: "md", variant: "default" },
-} satisfies Meta<typeof Badge>;
+} satisfies Meta<BadgeArgs>;
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<BadgeArgs>;
 
 export const Default: Story = {
   render: (args) => <Badge {...args}>New</Badge>,

@@ -11,7 +11,7 @@
  */
 import type {
   Presence,
-  RenderProp,
+  RenderOrChildren,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/dialog";
@@ -150,16 +150,13 @@ type DialogButtonPartProps = Omit<ComponentProps<"button">, "children">;
  */
 type ButtonPartProps<Owned extends string> = Omit<
   ComponentProps<"button">,
-  Owned
+  Owned | "children"
 > &
-  Partial<Record<Owned, never>> & {
-    /**
-     * Render another element in place of the part's own `<button>`, such as a
-     * `Button`. Spread the props it is given onto that element, which supplies
-     * its own children.
-     */
-    render?: RenderProp<DialogButtonPartProps> | undefined;
-  };
+  Partial<Record<Owned, never>> &
+  // `render` draws another element, such as a `Button`, in place of the
+  // part's own `<button>`; it supplies its own children, so a part takes
+  // `render` or children, never both.
+  RenderOrChildren<DialogButtonPartProps>;
 
 type DialogTriggerProps = ButtonPartProps<(typeof TRIGGER_OWNED_PROPS)[number]>;
 

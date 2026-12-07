@@ -8,7 +8,7 @@
  */
 import type {
   Presence,
-  RenderProp,
+  RenderOrChildren,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, Props } from "@zag-js/popover";
@@ -41,13 +41,14 @@ interface PopoverContextValue {
 /** What a `render` function receives: a button's props, less its children. */
 type PopoverButtonPartProps = Omit<ComponentProps<"button">, "children">;
 
-interface PopoverButtonProps extends ComponentProps<"button"> {
-  /**
-   * Render another element in place of the part's own `<button>`. Spread the
-   * props it is given onto that element, which supplies its own children.
-   */
-  render?: RenderProp<PopoverButtonPartProps> | undefined;
-}
+/**
+ * Button props, and `render`: another element, such as a `Button`, to draw in
+ * place of the part's own `<button>`. Spread the props it is given onto that
+ * element, which supplies its own children: a part takes `render` or
+ * children, never both.
+ */
+type PopoverButtonProps = Omit<ComponentProps<"button">, "children"> &
+  RenderOrChildren<PopoverButtonPartProps>;
 
 const PopoverContext = createContext<PopoverContextValue>();
 

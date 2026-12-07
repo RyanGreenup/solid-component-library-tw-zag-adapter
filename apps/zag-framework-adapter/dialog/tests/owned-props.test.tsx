@@ -21,6 +21,9 @@ import {
 
 vi.setConfig({ testTimeout: 5000 });
 
+/** A `render` function, for the type checks. */
+type Draw = () => JSX.Element;
+
 interface MachineProps {
   close: object;
   trigger: object;
@@ -82,6 +85,14 @@ describe("machine-owned props", () => {
     expectTypeOf<DialogCloseProps["id"]>().not.toEqualTypeOf<undefined>();
     expectTypeOf<DialogTriggerProps>().toHaveProperty("onClick");
     expectTypeOf<DialogCloseProps>().toHaveProperty("onClick");
+
+    // `render` draws its own element, so children beside it would be dropped
+    // without a word: the parts take one or the other.
+    expectTypeOf<{ children: string }>().toExtend<DialogTriggerProps>();
+    expectTypeOf<{ render: Draw }>().toExtend<DialogTriggerProps>();
+    expectTypeOf<{ children: string; render: Draw }>().not.toExtend<
+      DialogTriggerProps | DialogCloseProps
+    >();
 
     expect(TRIGGER_OWNED_PROPS).toContain("id");
   });
