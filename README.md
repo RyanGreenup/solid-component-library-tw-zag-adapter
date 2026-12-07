@@ -27,6 +27,11 @@ Open <http://localhost:6006> for the component showcase.
 - `apps/zag-framework-adapter/button` is the design system's button, and
   `apps/zag-framework-adapter/scroll-area` is `@zag-js/scroll-area` behind
   `createZag`. The dialog is built from both. See their READMEs.
+- `apps/zag-framework-adapter/datatable` is a virtualized data table (sorting,
+  fuzzy search, column filters, CSV export), vendored from nov-14. Its parts are
+  the adapter's own: `popover` and `number-input` (`@zag-js/popover` and
+  `@zag-js/number-input` behind `createZag`), `input` and `button`. It reaches
+  TanStack Table and TanStack Virtual through `packages/tanstack-solid`.
 - `apps/zag-framework-adapter/cli` exposes the `zag-framework-adapter-cli`
   command and depends on `@ryangreenup/zag-framework-adapter-lib` via
   `workspace:*`.

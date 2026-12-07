@@ -29,6 +29,9 @@ catalog:
   "@stylistic/eslint-plugin": ^5.10.0
   "@tsconfig/strictest": ^2.0.8
   "@tailwindcss/vite": ^4.3.3
+  # Framework-free cores; packages/tanstack-solid binds them to Solid 2.
+  "@tanstack/table-core": 9.3.1
+  "@tanstack/virtual-core": 3.19.11
   "@types/bun": latest
   "@types/node": ^26.6.5
   "@typescript/native-preview": 7.0.0-dev.20260707.2
@@ -40,6 +43,7 @@ catalog:
   "@zag-js/core": 2.0.0-next.4
   "@zag-js/dialog": 2.0.0-next.4
   "@zag-js/number-input": 2.0.0-next.4
+  "@zag-js/popover": 2.0.0-next.4
   "@zag-js/presence": 2.0.0-next.4
   "@zag-js/scroll-area": 2.0.0-next.4
   "@zag-js/slider": 2.0.0-next.4
@@ -100,6 +104,7 @@ catalog:
   vitest: ^5.0.4
   dependency-cruiser: ^18.7.0
   echarts: ^6.1.0
+  fuse.js: ^7.5.0
 catalogs:
   # OpenTUI's Solid compiler and runtime must use the same version.
   tui:
@@ -123,6 +128,8 @@ catalogs:
   # The adapter library targets Solid 2; the web apps stay on the default catalog.
   solid2:
     "@solidjs/diagnostics": 2.0.4
+    # The Solid package of Lucide needs Solid 2 from 1.x on.
+    "@lucide/solid": 1.78.0
     "@solidjs/testing-library": 1.0.0-rc.2
     "@solidjs/vite-plugin": 3.0.1
     "@solidjs/web": 2.0.4
