@@ -7,8 +7,8 @@ import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { createSignal, flush } from "solid-js";
 import { describe, expect, it, vi } from "vitest";
 
+import { Toggle } from "./fixtures/toggle.js";
 import { settle, withoutDiagnostics } from "./support/harness.js";
-import { Toggle } from "./toggle.fixture.js";
 
 vi.setConfig({ testTimeout: 5000 });
 

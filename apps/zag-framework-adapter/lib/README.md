@@ -60,13 +60,36 @@ tests/
   merge-props.test.ts        Unit tests for the merge rule.
   presence.test.tsx          Mounting, hiding and unmounting around an exit.
   toggle.test.tsx            A real machine on a real element.
-  toggle.fixture.tsx         The reference caller: a Toggle on createZag.
+  number-input.test.tsx      A controlled field under a parent's action,
+                             optimistic value and <Loading>: the evidence for the
+                             flush after callbacks.
+  accordion.test.tsx         A list value: bursts, remounts, parent control.
+  server-accordion.test.tsx  Async controlled state: load, optimistic save,
+                             revert, refetch without a rebuild.
+  slider.test.tsx            Bounds, a prop change mid-life, a key burst.
+  machines.browser.test.tsx  Chromium: real typing and caret, Tab order, pointer
+                             drags, a prop change mid-drag.
+  server.server.test.tsx     Server rendering: markup from props, no machine run.
   structure.test.ts          Guards for the rules no type can express.
+  fixtures/                  Minimal components on createZag, one per machine.
+                             toggle.tsx is the reference caller.
   support/
     toy-machine.ts    A counter with every kind of prop an adapter must carry.
-    harness.ts        Probe, settle, and the Solid diagnostics guard.
+    harness.ts        Probe, settle, press, deferred, and the Solid diagnostics
+                      guard. No Node imports, so browser tests use it too.
+    pointer.ts        Real mouse input through the DevTools protocol.
     official.ts       createZag on @zag-js/solid, for comparison only.
 ```
+
+`pnpm test` runs three Vitest projects: `jsdom` (`*.test.tsx`), `browser`
+(`*.browser.test.tsx`, Chromium through Playwright; run
+`pnpm exec playwright install chromium` once) and `server` (`*.server.test.tsx`,
+Node with Solid's server build).
+
+Workspace packages that depend on this one read its source, not `dist`: the
+`development` export condition (written by tsdown's `devExports`) points at
+`src/index.ts`, and their Vitest and TypeScript configs ask for it. A published
+copy gets the `dist` exports from `publishConfig`.
 
 ## Reading order
 
@@ -99,6 +122,22 @@ Three decisions read them:
 
 The helpers `createZag` calls (wrapping callbacks, building the machine once,
 projecting the API) take values and own nothing.
+
+## The tests from the 12-05 example
+
+The machine tests come from the 12-05 example app, with its components cut down
+to fixtures here; its Playwright specs became `machines.browser.test.tsx` and
+the dialog package's browser tests. Not brought over:
+
+- `Switch` and `Counter`: no Zag machine.
+- `Popover`: no machine either. It needs the app's `create-controllable` and the
+  Zag DOM helpers, which have no home in this package yet. Its one adapter case,
+  Escape order inside a dialog, is the dialog package's nested-dialog test.
+- `Select`: it needs the app's `key-set`. Its adapter cases (an event burst,
+  re-runs bounded by what changed) are contract clauses and the accordion and
+  slider bursts.
+- The Playwright console guard: `withoutDiagnostics` runs in-process in every
+  project instead.
 
 ## The contract
 
@@ -139,5 +178,4 @@ importing a Zag runtime directly; add that rule where the components live.
 - `connect` returns new prop-getter functions on every update, so each
   `{...api.getXProps()}` spread re-runs on every machine update. That is fine
   for a component's few fixed elements, not for long lists.
-- Server rendering is untested.
-- The tests run in jsdom. No browser test runs a machine on this adapter yet.
+- Server rendering is tested for markup only. Hydration is not tested.
