@@ -38,6 +38,7 @@
     "@ryangreenup/zag-framework-adapter-flamechart": "workspace:*",
     "@ryangreenup/zag-framework-adapter-input": "workspace:*",
     "@ryangreenup/zag-framework-adapter-input-group": "workspace:*",
+    "@ryangreenup/zag-framework-adapter-kbd": "workspace:*",
     "@ryangreenup/zag-framework-adapter-menu": "workspace:*",
     "@ryangreenup/zag-framework-adapter-number-input": "workspace:*",
     "@ryangreenup/zag-framework-adapter-popover": "workspace:*",

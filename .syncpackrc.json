@@ -34,6 +34,7 @@
         "@ryangreenup/zag-framework-adapter-checkbox",
         "@ryangreenup/zag-framework-adapter-combobox",
         "@ryangreenup/zag-framework-adapter-input-group",
+        "@ryangreenup/zag-framework-adapter-kbd",
         "@ryangreenup/zag-framework-adapter-menu",
         "@ryangreenup/zag-framework-adapter-segment-group",
         "@ryangreenup/zag-framework-adapter-select",

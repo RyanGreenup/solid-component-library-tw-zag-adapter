@@ -30,6 +30,9 @@ Open <http://localhost:6006> for the component showcase.
 - `apps/zag-framework-adapter/accordion` is `@zag-js/accordion` behind
   `createZag`, with a `@zag-js/collapsible` per item for the panel's motion,
   vendored from nov-14. Start at its README.
+- `apps/zag-framework-adapter/kbd` draws keyboard keys (`Kbd`) and chords
+  (`KbdGroup`) with the design system's tokens. It has no machine and is
+  vendored from nov-14. Start at its README.
 - `apps/zag-framework-adapter/datatable` is a virtualized data table (sorting,
   fuzzy search, column filters, CSV export), vendored from nov-14. Its parts are
   the adapter's own: `popover` and `number-input` (`@zag-js/popover` and
