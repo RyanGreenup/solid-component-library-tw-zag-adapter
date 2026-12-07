@@ -60,6 +60,7 @@ describe("vanillaExtractSolid oxlint preset behavioral enforcement", () => {
         cwd: testDir,
         encoding: "utf8",
       });
+
       expect(failResult.status).toBe(1);
       expect(failResult.stdout + failResult.stderr).toContain(
         "Component styles must use @rs/contract vars/Sprinkles or @vanilla-extract/recipes.",
@@ -69,6 +70,7 @@ describe("vanillaExtractSolid oxlint preset behavioral enforcement", () => {
         cwd: testDir,
         encoding: "utf8",
       });
+
       expect(passResult.status).toBe(0);
       expect(passResult.stdout + passResult.stderr).not.toContain(
         "Component styles must use @rs/contract",
