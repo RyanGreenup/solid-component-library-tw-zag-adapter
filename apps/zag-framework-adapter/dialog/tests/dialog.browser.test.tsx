@@ -2,7 +2,7 @@ import type { JSX } from "@solidjs/web";
 
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import { cleanup, fireEvent, render, screen } from "@solidjs/testing-library";
-import { createSignal, flush } from "solid-js";
+import { createSignal } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -16,26 +16,9 @@ import {
   DialogTrigger,
   useDialog,
 } from "../src/index.js";
+import { settleFrames } from "./support/harness.js";
 
 vi.setConfig({ testTimeout: 5000 });
-
-// Long enough for a dialog that was going to open or close to have done so.
-// `support/harness.ts` has the same wait, but it imports from Node.
-const nextFrame = async (): Promise<void> => {
-  // oxlint-disable-next-line promise/avoid-new -- requestAnimationFrame has no promise form
-  await new Promise<void>((resolve) => {
-    requestAnimationFrame(() => {
-      resolve();
-    });
-  });
-};
-
-const settleFrames = async (): Promise<void> => {
-  flush();
-  await nextFrame();
-  await nextFrame();
-  flush();
-};
 
 const ProfileContent = (): JSX.Element => (
   <DialogContent>

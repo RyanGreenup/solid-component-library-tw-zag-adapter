@@ -135,12 +135,17 @@ src/
 tests/
   dialog.browser.test.tsx    The parts, in Chromium: focus, outside presses,
                              nesting, nonmodal, hook-backed roots.
+  dialog-page.browser.test.tsx  What a modal does to the page and undoes: focus
+                             trap, scroll lock, hidden siblings, released on
+                             close, on unmount while open and after an exit
+                             animation.
   dialog-lifecycle.test.tsx  Controlled round trips and unmounting, in jsdom,
                              under the Solid diagnostics guard.
   owned-props.test.tsx       The props the button parts refuse are the ones the
                              machine sets.
   structure.test.ts          No source file imports a Zag runtime.
-  support/harness.ts         settleFrames and the Solid diagnostics guard.
+  support/harness.ts         settleFrames and the Solid diagnostics guard. No
+                             Node imports, so the browser tests use it too.
 ```
 
 `pnpm test` runs both projects. The browser one needs Playwright's Chromium
@@ -155,8 +160,7 @@ package is published.
 
 ## Limits
 
-- No test loads the stylesheet, so nothing checks how the dialog looks. Scroll
-  lock is not tested either.
-- `tests/support/harness.ts` copies three helpers from the adapter library's
-  tests. When a third component package needs them, give the library a
-  `./testing` export and delete the copy.
+- No test loads the stylesheet, so nothing checks how the dialog looks.
+- `tests/support/harness.ts` copies two helpers, and the two they are built
+  from, from the adapter library's tests. When a third component package needs
+  them, give the library a `./testing` export and delete the copy.

@@ -1,13 +1,14 @@
 /**
- * Test helpers. These three are copies of the ones in the adapter library's
- * `tests/support/harness.ts`. Two packages do not justify a shared testing
- * entry point; when a third component package needs them, give the library a
- * `./testing` export and delete this file.
+ * Test helpers, copied from the adapter library's `tests/support/harness.ts`:
+ * `settleFrames` (with the `settle` and `nextFrame` it is built from) and
+ * `withoutDiagnostics`. Nothing here imports from Node, so the browser tests
+ * use it too. Two packages do not justify a shared testing entry point; when a
+ * third component package needs these, give the library a `./testing` export
+ * and delete this file.
  */
 import type { DiagnosticCode } from "@solidjs/diagnostics";
 
 import { captureArtifact, expectNoDiagnostics } from "@solidjs/diagnostics";
-import { setTimeout as delay } from "node:timers/promises";
 import { flush } from "solid-js";
 
 // Not failures of the code under test: both depend on how fast the machine
@@ -21,7 +22,10 @@ const TIMING_DEPENDENT: DiagnosticCode[] = ["HOT_SCOPE_TIME", "FALLBACK_FLASH"];
  */
 const settle = async (): Promise<void> => {
   flush();
-  await delay(0);
+  // oxlint-disable-next-line promise/avoid-new -- setTimeout has no promise form in the browser
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve, 0);
+  });
   flush();
 };
 
