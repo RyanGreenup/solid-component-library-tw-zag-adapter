@@ -71,7 +71,7 @@ describe("one seam", () => {
     );
   });
 
-  it("the package exports createPresence, createZag, mergePartProps and nothing else at runtime", async () => {
+  it("the package exports ButtonPart, createPresence, createZag, mergePartProps and nothing else at runtime", async () => {
     expect.hasAssertions();
 
     const entry: object = await import("../src/index.js");
@@ -79,7 +79,7 @@ describe("one seam", () => {
     // A set: a module namespace lists its keys in code-unit order, but
     // Vitest's transform keeps source order, and the test must pass under both.
     expect(new Set(Object.keys(entry))).toStrictEqual(
-      new Set(["createPresence", "createZag", "mergePartProps"]),
+      new Set(["ButtonPart", "createPresence", "createZag", "mergePartProps"]),
     );
   });
 });

@@ -49,21 +49,55 @@ to another element in place of the part's own. `RenderOrChildren` makes a part
 take `render` or `children`, never both: the merged props carry no children, so
 children given beside `render` would be dropped without a word.
 
+### A part drawn as a button
+
+Most parts that take `render` are buttons: a trigger, a close button.
+`ButtonPart` is the whole pattern for one. It merges the part's `defaults`, the
+caller's props and `machineProps`, in that order, and draws a
+`<button type="button">` or, given `render`, the element `render` draws. The
+`type` is a default for its own button only; the machine or the caller may set
+another.
+
+```tsx
+const DialogClose = (props: ButtonPartProps<"dir" | "type">): JSX.Element => {
+  const dialog = useDialogContext();
+  return (
+    <ButtonPart
+      {...props}
+      defaults={{ "data-slot": "dialog-close" }}
+      machineProps={() => dialog.api.getCloseTriggerProps()}
+    />
+  );
+};
+```
+
+`ButtonPartProps<Owned>` is the caller's side: a button's props and `render` or
+children. `Owned` names the props the machine sets that a caller's value cannot
+join; the type refuses them instead of letting the merge drop them without a
+word. `ButtonPartElementProps` is what `render` receives.
+
+`ButtonPart` is written without JSX, as the calls Solid's compiler emits, since
+tsdown builds this package with no Solid JSX transform. It is the one runtime
+import of `@solidjs/web` here.
+
 ## Layout
 
 ```text
 src/
   index.ts            START HERE. The whole public surface: createZag, createPresence,
-                      mergePartProps.
+                      mergePartProps, ButtonPart.
   vanilla.ts          createZag. It owns all of the adapter's mutable state.
   normalize-props.ts  Zag's React-style prop names to Solid's. Pure.
   presence.ts         createPresence: keeps content mounted while it animates out.
   merge-props.ts      mergePartProps: a part's, the caller's and the machine's props
                       on one element. Pure.
+  button-part.ts      ButtonPart: a part drawn as a button, or as what its render
+                      draws, on mergePartProps.
 tests/
   adapter-contract.test.tsx  The eleven-clause contract, run against two adapters.
   normalize-props.test.ts    Unit tests for the prop translation.
   merge-props.test.ts        Unit tests for the merge rule.
+  button-part.test.tsx       ButtonPart: authority order, type, render, updates.
   presence.test.tsx          Mounting, hiding and unmounting around an exit.
   toggle.test.tsx            A real machine on a real element.
   number-input.test.tsx      A controlled field under a parent's action,
@@ -168,8 +202,8 @@ ever passes every clause, this package has no reason left to exist.
   `vanilla` by `vanilla.ts`, `types` by `normalize-props.ts`, `presence` by
   `presence.ts`. A new package fails the test until it is given a home, so an
   upstream move or rename touches one file;
-- the package's runtime exports are exactly `createZag`, `createPresence` and
-  `mergePartProps`;
+- the package's runtime exports are exactly `createZag`, `createPresence`,
+  `mergePartProps` and `ButtonPart`;
 - no file under `src` calls `untrack`;
 - every `@zag-js/*` entry in the workspace catalog is one exact version;
 - `VanillaMachine` still has `start`, `stop`, `updateProps`, `subscribe` and

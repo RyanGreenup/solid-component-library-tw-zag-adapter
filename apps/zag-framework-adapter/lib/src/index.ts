@@ -17,7 +17,14 @@
  *
  * `mergePartProps` is how a part puts its own props, the caller's and the
  * machine's on one element. A spread alone lets the last one replace the rest.
+ * `ButtonPart` is that rule for a part drawn as a button, with its `render`.
  */
+export { ButtonPart } from "./button-part.js";
+export type {
+  ButtonPartElementProps,
+  ButtonPartOptions,
+  ButtonPartProps,
+} from "./button-part.js";
 export { mergePartProps } from "./merge-props.js";
 export type { RenderOrChildren, RenderProp } from "./merge-props.js";
 export { createPresence } from "./presence.js";
