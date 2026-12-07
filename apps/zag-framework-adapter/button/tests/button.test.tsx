@@ -1,7 +1,7 @@
 import type { JSX } from "@solidjs/web";
 
 import { cleanup, fireEvent, render } from "@solidjs/testing-library";
-import { createSignal, onCleanup } from "solid-js";
+import { createSignal, flush, onCleanup } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Button } from "../src/index.js";
@@ -140,5 +140,33 @@ describe("button", () => {
 
     expect(button.dataset["slot"]).toBe("dialog-trigger");
     expect(button.dataset["button"]).toBe("");
+  });
+
+  it("shows loading over a trigger's data-state, and that state otherwise", () => {
+    const [loading, setLoading] = createSignal(true);
+    const screen = render(() => (
+      // What a dialog or popover trigger's props carry when spread on a Button.
+      <Button data-state="closed" isLoading={loading()}>
+        Save
+      </Button>
+    ));
+    const button = screen.getByRole("button", { name: "Save" });
+
+    expect(button.dataset["state"]).toBe("loading");
+    expect(button.hasAttribute("disabled")).toBe(true);
+
+    setLoading(false);
+    flush();
+
+    expect(button.dataset["state"]).toBe("closed");
+    expect(button.hasAttribute("disabled")).toBe(false);
+  });
+
+  it("is idle when nothing gives it a state", () => {
+    const screen = render(() => <Button>Save</Button>);
+
+    expect(screen.getByRole("button", { name: "Save" }).dataset["state"]).toBe(
+      "idle",
+    );
   });
 });

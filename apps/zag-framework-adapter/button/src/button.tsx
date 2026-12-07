@@ -73,6 +73,22 @@ interface ButtonProps
 }
 
 /**
+ * The button's `data-state`. `loading` wins over a `data-state` a machine's
+ * trigger props pass in (`open`, `closed`), so a loading trigger still looks
+ * and acts loading. Otherwise that state shows, or `idle`.
+ *
+ * @param isLoading - The `isLoading` prop.
+ * @param given - The `data-state` the button was given, if any.
+ * @returns The state to show.
+ */
+const stateOf = (isLoading: boolean | undefined, given: unknown): string => {
+  if (isLoading ?? false) {
+    return "loading";
+  }
+  return typeof given === "string" ? given : "idle";
+};
+
+/**
  * A button. `variant` and `size` pick its look; themes find it by
  * `data-button`, `data-variant` and `data-size`.
  *
@@ -109,12 +125,13 @@ const Button = (props: ButtonProps): JSX.Element => {
       data-pill={(props.pill ?? false) || undefined}
       data-size={props.size ?? "md"}
       data-slot="button"
-      data-state={(props.isLoading ?? false) ? "loading" : "idle"}
       data-variant={props.variant ?? "default"}
       disabled={props.disabled === true || (props.isLoading ?? false)}
       type={props.type ?? "button"}
       {...rest}
       aria-busy={(props.isLoading ?? false) ? "true" : undefined}
+      // After the spread, so loading wins over a trigger's `data-state`.
+      data-state={stateOf(props.isLoading, props["data-state"])}
       // Stays put when a caller replaces `data-slot`, as a dialog's close
       // button does, so themes can always find a button.
       data-button=""
