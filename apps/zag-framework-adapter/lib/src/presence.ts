@@ -81,14 +81,13 @@ const createPresence = (options: Accessor<PresenceOptions>): Presence => {
     (previous) => previous === true || api.present,
   );
 
-  const mounted = createMemo(() => {
-    if (api.present) {
-      return true;
-    }
-    return wasPresent()
-      ? options().unmountOnExit !== true
-      : options().lazyMount !== true;
-  });
+  const mounted = createMemo(
+    () =>
+      api.present ||
+      (wasPresent()
+        ? options().unmountOnExit !== true
+        : options().lazyMount !== true),
+  );
 
   // One ref for the life of the presence. Solid's spread calls a ref again
   // whenever its identity changes, so a new ref on every read would hand the

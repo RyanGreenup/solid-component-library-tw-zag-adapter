@@ -31,8 +31,6 @@ const RENAMED: ReadonlyMap<string, string> = new Map([
   ["onFocus", "onFocusIn"],
 ]);
 
-const hyphenated = new Map<string, string>();
-
 /**
  * Hyphenate one CSS property name: `backgroundColor` to `background-color`.
  * Custom properties pass through.
@@ -44,14 +42,8 @@ const cssName = (name: string): string => {
   if (name.startsWith("--")) {
     return name;
   }
-  const cached = hyphenated.get(name);
-  if (cached !== undefined) {
-    return cached;
-  }
   const dashed = name.replaceAll(/[A-Z]/gu, (char) => `-${char.toLowerCase()}`);
-  const result = dashed.startsWith("ms-") ? `-${dashed}` : dashed;
-  hyphenated.set(name, result);
-  return result;
+  return dashed.startsWith("ms-") ? `-${dashed}` : dashed;
 };
 
 /**
@@ -60,15 +52,15 @@ const cssName = (name: string): string => {
  * @param style - The style object a Zag prop getter built.
  * @returns The same declarations under hyphenated names.
  */
-const cssObject = (style: Dict): CssObject => {
-  const css: CssObject = {};
-  for (const [name, value] of Object.entries(style)) {
-    if (typeof value === "string" || typeof value === "number") {
-      css[cssName(name)] = value;
-    }
-  }
-  return css;
-};
+const cssObject = (style: Dict): CssObject =>
+  Object.fromEntries(
+    Object.entries(style)
+      .filter(
+        (entry): entry is [string, number | string] =>
+          typeof entry[1] === "string" || typeof entry[1] === "number",
+      )
+      .map(([name, value]) => [cssName(name), value]),
+  );
 
 const isDict = (value: unknown): value is Dict =>
   typeof value === "object" && value !== null;
@@ -116,17 +108,12 @@ const toSolidProp = (
  * @param props - The props one of Zag's prop getters built.
  * @returns The same props under Solid's names.
  */
-const toSolidProps = (props: Dict): Dict => {
-  const normalized: Dict = {};
-  for (const [key, value] of Object.entries(props)) {
-    const translated = toSolidProp(key, value);
-    if (translated !== undefined) {
-      const [name, next] = translated;
-      normalized[name] = next;
-    }
-  }
-  return normalized;
-};
+const toSolidProps = (props: Dict): Dict =>
+  Object.fromEntries(
+    Object.entries(props)
+      .map(([key, value]) => toSolidProp(key, value))
+      .filter((entry) => entry !== undefined),
+  );
 
 /** The normalizer handed to every machine's `connect`. */
 const normalizeProps: Normalize = createNormalizer<PropTypes>(toSolidProps);
