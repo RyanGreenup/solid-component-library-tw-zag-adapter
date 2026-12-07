@@ -2,8 +2,8 @@
 sops.rops = false # Use the real sops CLI instead of mise's builtin Rust parser
 
 [vars]
-# Set to false to disable CLI building, linking, and completion loading on entry.
-cli_auto_setup = true
+# Opt in through mise.local.toml to build, link, and load completions on entry.
+cli_auto_setup = false
 
 [env]
 '_'.file = { path = ".env.yaml" }

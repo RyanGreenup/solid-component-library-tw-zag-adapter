@@ -15,6 +15,7 @@ dist
 GEMINI.md
 *.log
 .mcp.json
+/mise.local.toml
 node_modules
 opencode.jsonc
 __pycache__

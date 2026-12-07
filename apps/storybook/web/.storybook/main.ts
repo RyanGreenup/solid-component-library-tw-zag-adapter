@@ -52,11 +52,8 @@ const config: StorybookConfig = {
       options: { viteConfigPath: ".storybook/vite.config.ts" },
     },
   },
-  // This app is on Solid 2; the other Storybook apps in the workspace are on
-  // Solid 1. The framework preset, as Storybook loads it, adds the hoisted
-  // Solid 1 `vite-plugin-solid` (seen in its pre-bundle list: `solid-js/web`,
-  // which Solid 2 does not export). This runs after the preset: it drops every
-  // Solid compiler and adds the Solid 2 one, exactly once.
+  // The framework preset can add the Solid 1 compiler, which expects
+  // `solid-js/web`. Replace it with the Solid 2 compiler.
   viteFinal: async (viteConfig) => {
     const plugins = await flattenPlugins(viteConfig.plugins ?? []);
     return {

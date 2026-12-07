@@ -1,6 +1,18 @@
 # Zag Framework Adapter
 
-TypeScript CLI, library, SolidJS web apps, and a Rust-backed OpenTUI example.
+Experimental Solid 2 adapter for Zag's framework-free state machines, with
+example components and a Storybook showcase. APIs can change.
+
+## Quick start
+
+Install Node.js 26 or newer and pnpm 12.11.2, then run from the repository root:
+
+```sh
+pnpm install
+pnpm --dir apps/storybook/web run storybook
+```
+
+Open <http://localhost:6006> for the component showcase.
 
 ## Packages
 
@@ -47,19 +59,6 @@ own incremental cache. A pre-commit hook runs `cargo fmt` when `.rs` files in
 this workspace are staged. Delete the directory and its line in
 `pnpm-workspace.yaml` if you do not need it.
 
-The following independent web apps are included under `apps/storybook/`:
-
-| Directory                                | Stack                                        |
-| ---------------------------------------- | -------------------------------------------- |
-| `web-app`                                | SolidJS + Vite                               |
-| `web-app-with-storybook`                 | SolidJS + Vite + Storybook, plain CSS        |
-| `web-app-with-storybook-tailwind`        | SolidJS + Vite + Storybook + Tailwind CSS    |
-| `web-app-with-storybook-vanilla-extract` | SolidJS + Vite + Storybook + vanilla-extract |
-
-Delete any app directories you do not want, then run `pnpm install` to refresh
-the lockfile. No workspace-glob or shared-package changes are required. Keep
-Node 26+ while using these web apps.
-
 The shared presets inherit `@tsconfig/strictest` and require erasable syntax,
 type-only imports, and explicit exported declaration types. TypeScript checks
 without emitting; `tsdown` emits JavaScript and declarations using the `tsgo`
@@ -91,25 +90,16 @@ Turbo caches `test:coverage` output under each package's `coverage/` directory.
 Lint tasks also track the workspace `.gitignore`; the shared ESLint package
 tracks workspace manifests and Turbo configs because its Turbo rule reads them.
 
-## Web apps and Storybook
+## Storybook
 
-Run one app or Storybook variant at a time; all apps default to Vite port 3000,
-and all Storybooks default to port 6006. Override the port when running more
-than one.
+[`apps/storybook/web`](apps/storybook/web/README.md) uses Solid 2, Vite, and
+Tailwind CSS. To build Storybook or run its browser tests:
 
 ```sh
-pnpm --dir apps/storybook/web-app run dev
-pnpm --dir apps/storybook/web-app-with-storybook run storybook
-pnpm --dir apps/storybook/web-app-with-storybook run build-storybook
-pnpm --dir apps/storybook/web-app-with-storybook exec playwright install chromium
-pnpm --dir apps/storybook/web-app-with-storybook exec vitest run --project storybook
+pnpm --dir apps/storybook/web run build-storybook
+pnpm --dir apps/storybook/web exec playwright install chromium
+pnpm --dir apps/storybook/web exec vitest run --project storybook
 ```
-
-Substitute either styling variant's directory to use Tailwind or
-vanilla-extract. The root build/check tasks include all retained web apps. Build
-Storybooks and run their browser tests separately using the commands above; each
-app README lists its scripts. Linux hosts may need
-`playwright install-deps chromium`.
 
 ## Terminal UI example
 
@@ -141,6 +131,19 @@ run `pnpm install` if you do not need the terminal example or Rust toolchain.
 
 ## Shell completions
 
-`mise` enter hooks build the CLI, `bun link` it, and source
-`zag-framework-adapter-cli complete <shell>` for fish, bash and zsh. Set
-`cli_auto_setup = false` under `[vars]` in `mise.toml` to turn all of that off.
+Automatic CLI setup is off by default. To opt in, add this to `mise.local.toml`
+in the repository root:
+
+```toml
+[vars]
+cli_auto_setup = true
+```
+
+On entry, mise builds the CLI, links it with `bun link`, and loads completions
+for fish, bash, or zsh.
+
+## License
+
+Original project code is [MIT licensed](LICENSE). See the
+[third-party notices](THIRD_PARTY_NOTICES.md) for upstream terms and material
+whose redistribution terms are unverified.
