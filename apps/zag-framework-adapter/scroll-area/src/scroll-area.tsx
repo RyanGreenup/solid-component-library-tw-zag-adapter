@@ -6,7 +6,10 @@
  */
 import type { ComponentProps, JSX } from "@solidjs/web";
 
-import { createZag, mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import {
+  createZag,
+  mergePartProps,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import { connect, machine } from "@zag-js/scroll-area";
 import { cn } from "cn";
 import { createContext, omit, useContext } from "solid-js";
@@ -74,7 +77,7 @@ const ScrollAreaScrollbar = (props: ScrollAreaScrollbarProps): JSX.Element => {
   const vertical = (): boolean => orientation() === "vertical";
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "scroll-area-scrollbar" },
         rest,
         scrollArea.getScrollbarProps({ orientation: orientation() }),
@@ -121,7 +124,7 @@ const ScrollArea = (props: ScrollAreaProps): JSX.Element => {
   return (
     <ScrollAreaContext value={api}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "scroll-area" },
           rest,
           api.getRootProps(),

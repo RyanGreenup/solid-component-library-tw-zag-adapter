@@ -7,7 +7,7 @@ import type { ComponentProps, JSX } from "@solidjs/web";
 import type { CollectionItem } from "@zag-js/select";
 
 import CheckIcon from "@lucide/solid/icons/check";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { Separator } from "@ryangreenup/zag-framework-adapter-separator";
 import { Portal } from "@solidjs/web";
 import { cn } from "cn";
@@ -52,13 +52,13 @@ const SelectContent = (props: ComponentProps<"div">): JSX.Element => {
     <Show when={select.presence.mounted()}>
       <Portal>
         <div
-          {...mergeProps<ComponentProps<"div">>(
+          {...mergePartProps<ComponentProps<"div">>(
             { "data-slot": "select-positioner" },
             select.api.getPositionerProps(),
           )}
         >
           <div
-            {...mergeProps<ComponentProps<"div">>(
+            {...mergePartProps<ComponentProps<"div">>(
               { "data-slot": "select-content" },
               rest,
               select.api.getContentProps(),
@@ -76,7 +76,7 @@ const SelectContent = (props: ComponentProps<"div">): JSX.Element => {
           >
             {/* The list is the listbox: the content only wraps it. */}
             <div
-              {...mergeProps<ComponentProps<"div">>(
+              {...mergePartProps<ComponentProps<"div">>(
                 { "data-slot": "select-list" },
                 select.api.getListProps(),
               )}
@@ -107,7 +107,7 @@ const SelectGroupLabel = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "select-label" },
         rest,
         api.getItemGroupLabelProps({ htmlFor: groupId }),
@@ -138,7 +138,7 @@ const SelectGroup = (props: SelectGroupProps): JSX.Element => {
   return (
     <SelectGroupContext value={id}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "select-group" },
           rest,
           api.getItemGroupProps({ id }),
@@ -181,7 +181,7 @@ const SelectItem = <T extends CollectionItem = CollectionItem>(
   });
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "select-item" },
         rest,
         api.getItemProps(itemProps()),
@@ -194,7 +194,7 @@ const SelectItem = <T extends CollectionItem = CollectionItem>(
       )}
     >
       <span
-        {...mergeProps<ComponentProps<"span">>(
+        {...mergePartProps<ComponentProps<"span">>(
           { "data-slot": "select-item-text" },
           api.getItemTextProps(itemProps()),
         )}
@@ -203,7 +203,7 @@ const SelectItem = <T extends CollectionItem = CollectionItem>(
         {props.children}
       </span>
       <span
-        {...mergeProps<ComponentProps<"span">>(
+        {...mergePartProps<ComponentProps<"span">>(
           { "data-slot": "select-item-indicator" },
           api.getItemIndicatorProps(itemProps()),
         )}
@@ -230,7 +230,7 @@ const SelectEmpty = (props: ComponentProps<"div">): JSX.Element => {
   return (
     <Show when={select.collection().size === 0}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "select-empty" },
           rest,
           select.api.getEmptyProps(),

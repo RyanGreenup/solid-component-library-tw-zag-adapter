@@ -8,7 +8,7 @@ import type { Accessor } from "solid-js";
 import type { VariantProps } from "tailwind-variants";
 
 import CheckIcon from "@lucide/solid/icons/check";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { Separator } from "@ryangreenup/zag-framework-adapter-separator";
 import { cn } from "cn";
 import {
@@ -78,7 +78,7 @@ const ComboboxGroupLabel = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "combobox-group-label" },
         rest,
         api.getItemGroupLabelProps({ htmlFor: group }),
@@ -108,7 +108,7 @@ const ComboboxGroup = (props: ComboboxGroupProps): JSX.Element => {
   return (
     <GroupContext value={id}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "combobox-group" },
           rest,
           api.getItemGroupProps({ id }),
@@ -159,7 +159,7 @@ const ComboboxItemIndicator = (props: ComponentProps<"span">): JSX.Element => {
   const rest = omit(props, "children");
   return (
     <span
-      {...mergeProps<ComponentProps<"span">>(
+      {...mergePartProps<ComponentProps<"span">>(
         { "data-slot": "combobox-item-indicator" },
         rest,
         api.getItemIndicatorProps(item()),
@@ -195,7 +195,7 @@ const ComboboxItem = (props: ComboboxItemProps): JSX.Element => {
   return (
     <ItemContext value={itemProps}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "combobox-item" },
           rest,
           api.getItemProps(itemProps()),
@@ -233,7 +233,7 @@ const ComboboxItemText = (props: ComponentProps<"span">): JSX.Element => {
   const rest = omit(props, "children");
   return (
     <span
-      {...mergeProps<ComponentProps<"span">>(
+      {...mergePartProps<ComponentProps<"span">>(
         { "data-slot": "combobox-item-text" },
         rest,
         api.getItemTextProps(item()),
@@ -257,7 +257,7 @@ const ComboboxEmpty = (props: ComponentProps<"div">): JSX.Element => {
   return (
     <Show when={api.collection.size === 0}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "combobox-empty" },
           rest,
           api.getEmptyProps(),
@@ -284,7 +284,7 @@ const ComboboxList = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "combobox-list" },
         rest,
         api.getListProps(),

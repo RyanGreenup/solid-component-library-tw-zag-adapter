@@ -5,7 +5,7 @@
 import type { ComponentProps, JSX } from "@solidjs/web";
 
 import ChevronRight from "@lucide/solid/icons/chevron-right";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { cn } from "cn";
 import { Show, omit } from "solid-js";
@@ -24,7 +24,7 @@ const MenuPositioner = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "menu-positioner" },
         rest,
         menu.api.getPositionerProps(),
@@ -68,7 +68,7 @@ const MenuPopup = (props: MenuPopupProps): JSX.Element => {
       <Portal>
         <MenuPositioner data-slot={props.positionerSlot}>
           <div
-            {...mergeProps<ComponentProps<"div">>(
+            {...mergePartProps<ComponentProps<"div">>(
               { "data-slot": props.slot },
               rest,
               menu.api.getContentProps(),
@@ -136,7 +136,7 @@ const MenuSubTrigger = (props: ComponentProps<"div">): JSX.Element => {
       : menu.parent.api.getTriggerItemProps(menu.api);
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "menu-sub-trigger" },
         rest,
         itemProps(),
@@ -190,7 +190,7 @@ const MenuArrow = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         {
           "data-slot": "menu-arrow",
           style: {

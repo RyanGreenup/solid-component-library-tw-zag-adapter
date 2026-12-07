@@ -13,7 +13,10 @@ import MinusIcon from "@lucide/solid/icons/minus";
 import PlusIcon from "@lucide/solid/icons/plus";
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import { Input } from "@ryangreenup/zag-framework-adapter-input";
-import { createZag, mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import {
+  createZag,
+  mergePartProps,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import { connect, machine } from "@zag-js/number-input";
 import { cn } from "cn";
 import { createContext, omit, useContext } from "solid-js";
@@ -60,7 +63,7 @@ const NumberInput = (props: NumberInputProps): JSX.Element => {
   return (
     <NumberInputContext value={api}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "number-field" },
           api.getRootProps(),
         )}
@@ -90,7 +93,7 @@ const NumberInputGroup = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "number-field-group" },
         rest,
         api.getControlProps(),
@@ -110,7 +113,7 @@ const NumberInputGroup = (props: ComponentProps<"div">): JSX.Element => {
         props.class,
       )}
     >
-      {/* Apart from the spread: mergeProps never carries children. */}
+      {/* Apart from the spread: mergePartProps never carries children. */}
       {props.children}
     </div>
   );
@@ -127,7 +130,7 @@ const NumberInputDecrement = (props: ComponentProps<"button">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <Button
-      {...mergeProps<ComponentProps<"button">>(
+      {...mergePartProps<ComponentProps<"button">>(
         { "data-slot": "number-field-decrement" },
         rest,
         api.getDecrementTriggerProps(),
@@ -158,7 +161,7 @@ const NumberInputIncrement = (props: ComponentProps<"button">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <Button
-      {...mergeProps<ComponentProps<"button">>(
+      {...mergePartProps<ComponentProps<"button">>(
         { "data-slot": "number-field-increment" },
         rest,
         api.getIncrementTriggerProps(),
@@ -189,7 +192,7 @@ const NumberInputInput = (props: Omit<InputProps, "size">): JSX.Element => {
   const rest = omit(props, "class");
   return (
     <Input
-      {...mergeProps<Omit<ComponentProps<"input">, "size">>(
+      {...mergePartProps<Omit<ComponentProps<"input">, "size">>(
         { "data-slot": "number-field-input" },
         rest,
         api.getInputProps(),
@@ -219,14 +222,14 @@ const NumberInputScrubber = (props: ComponentProps<"label">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "number-field-scrubber" },
         api.getScrubberProps(),
       )}
       class="flex cursor-ew-resize"
     >
       <label
-        {...mergeProps<ComponentProps<"label">>(
+        {...mergePartProps<ComponentProps<"label">>(
           { "data-slot": "number-field-label" },
           rest,
           api.getLabelProps(),

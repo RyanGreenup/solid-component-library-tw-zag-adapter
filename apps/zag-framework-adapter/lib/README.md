@@ -17,11 +17,11 @@ return <button {...api.getRootProps()}>{props.children}</button>;
 A part has three sets of props for one element: its own defaults, what the
 caller passed, and what the machine wants. A spread cannot combine them: a later
 spread replaces an earlier one whole, so the machine's `onClick` would drop the
-caller's. `mergeProps` takes the sources in rising order of authority:
+caller's. `mergePartProps` takes the sources in rising order of authority:
 
 ```tsx
 <button
-  {...mergeProps<ComponentProps<"button">>(
+  {...mergePartProps<ComponentProps<"button">>(
     { "data-slot": "dialog-trigger" },
     rest,
     api.getTriggerProps(),
@@ -48,11 +48,11 @@ to another element in place of the part's own.
 ```text
 src/
   index.ts            START HERE. The whole public surface: createZag, createPresence,
-                      mergeProps.
+                      mergePartProps.
   vanilla.ts          createZag. It owns all of the adapter's mutable state.
   normalize-props.ts  Zag's React-style prop names to Solid's. Pure.
   presence.ts         createPresence: keeps content mounted while it animates out.
-  merge-props.ts      mergeProps: a part's, the caller's and the machine's props
+  merge-props.ts      mergePartProps: a part's, the caller's and the machine's props
                       on one element. Pure.
 tests/
   adapter-contract.test.tsx  The eleven-clause contract, run against two adapters.
@@ -163,7 +163,7 @@ ever passes every clause, this package has no reason left to exist.
   `presence.ts`. A new package fails the test until it is given a home, so an
   upstream move or rename touches one file;
 - the package's runtime exports are exactly `createZag`, `createPresence` and
-  `mergeProps`;
+  `mergePartProps`;
 - no file under `src` calls `untrack`;
 - every `@zag-js/*` entry in the workspace catalog is one exact version;
 - `VanillaMachine` still has `start`, `stop`, `updateProps`, `subscribe` and

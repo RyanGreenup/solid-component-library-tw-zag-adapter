@@ -15,7 +15,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from "@ryangreenup/zag-framework-adapter-input-group";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { Show, omit } from "solid-js";
 
@@ -32,7 +32,7 @@ const ComboboxLabel = (props: ComponentProps<"label">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <label
-      {...mergeProps<ComponentProps<"label">>(
+      {...mergePartProps<ComponentProps<"label">>(
         { "data-slot": "combobox-label" },
         rest,
         api.getLabelProps(),
@@ -55,7 +55,7 @@ const ComboboxControl = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "combobox-control" },
         rest,
         api.getControlProps(),
@@ -106,7 +106,7 @@ const ButtonPart = (
     "children",
   );
   const merged = (): ComboboxButtonPartProps =>
-    mergeProps<ComponentProps<"button">>(
+    mergePartProps<ComponentProps<"button">>(
       // The machine sets no class, so the joined one survives the merge.
       { class: cn(props.partClass, props.class), "data-slot": props.slot },
       rest,
@@ -216,7 +216,7 @@ const ComboboxInput = (props: ComboboxInputProps): JSX.Element => {
       >
         {props.children}
         <InputGroupInput
-          {...mergeProps<ComponentProps<typeof InputGroupInput>>(
+          {...mergePartProps<ComponentProps<typeof InputGroupInput>>(
             { "data-slot": "combobox-input" },
             rest,
             api.getInputProps(),
@@ -278,7 +278,7 @@ const ComboboxFieldInput = (props: ComponentProps<"input">): JSX.Element => {
   const { api } = useComboboxRoot();
   return (
     <input
-      {...mergeProps<ComponentProps<"input">>(
+      {...mergePartProps<ComponentProps<"input">>(
         { "data-slot": "combobox-field-input" },
         props,
         api.getInputProps(),

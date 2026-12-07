@@ -6,7 +6,7 @@ import type { ComponentProps, JSX } from "@solidjs/web";
 import type { OptionItemProps } from "@zag-js/menu";
 
 import CheckIcon from "@lucide/solid/icons/check";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import {
   Show,
@@ -40,7 +40,7 @@ const MenuGroupLabel = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "menu-group-label" },
         rest,
         groupId === ""
@@ -75,7 +75,7 @@ const MenuGroup = (props: MenuGroupProps): JSX.Element => {
   return (
     <MenuGroupContext value={id}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "menu-group" },
           rest,
           api.getItemGroupProps({ id }),
@@ -101,7 +101,7 @@ const MenuSeparator = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "menu-separator" },
         rest,
         api.getSeparatorProps(),
@@ -179,7 +179,7 @@ const ActionItem = (
   );
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "menu-item" },
         rest,
         api.getItemProps({
@@ -235,7 +235,7 @@ const OptionItem = (
   const rest = omit(props, "class", "children", "option", "slot", "textSlot");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": props.slot },
         rest,
         api.getOptionItemProps(props.option),
@@ -249,7 +249,7 @@ const OptionItem = (
         <CheckIcon aria-hidden="true" />
       </span>
       <span
-        {...mergeProps<ComponentProps<"span">>(
+        {...mergePartProps<ComponentProps<"span">>(
           { "data-slot": props.textSlot },
           api.getItemTextProps(props.option),
         )}
@@ -342,7 +342,7 @@ const MenuRadioGroup = (props: MenuRadioGroupProps): JSX.Element => {
         }}
       >
         <div
-          {...mergeProps<ComponentProps<"div">>(
+          {...mergePartProps<ComponentProps<"div">>(
             { "data-slot": "menu-radio-group" },
             rest,
             api.getItemGroupProps({ id }),

@@ -4,7 +4,7 @@
  *
  * A spread cannot do it. A later spread replaces an earlier one whole, so the
  * machine's `onClick` silently drops the caller's, and its `style` and `ref`
- * drop theirs. `mergeProps` is a pure function, so it is unit tested with no
+ * drop theirs. `mergePartProps` is a pure function, so it is unit tested with no
  * machine and no DOM.
  */
 import type { JSX } from "@solidjs/web";
@@ -86,14 +86,14 @@ const mergeValue = (key: string, earlier: unknown, later: unknown): unknown => {
  * Call it where the props are spread, so each read is tracked:
  *
  * @example
- * <button {...mergeProps<ComponentProps<"button">>(rest, api.getTriggerProps())}>
+ * <button {...mergePartProps<ComponentProps<"button">>(rest, api.getTriggerProps())}>
  *   {props.children}
  * </button>
  *
  * @param sources - The props to merge, least authoritative first.
  * @returns One set of props, without `children`.
  */
-const mergeProps = <Props extends object>(
+const mergePartProps = <Props extends object>(
   ...sources: readonly (object | undefined)[]
 ): Omit<Props, "children"> => {
   const merged: Dict = {};
@@ -112,5 +112,5 @@ const mergeProps = <Props extends object>(
   return merged as Omit<Props, "children">;
 };
 
-export { mergeProps };
+export { mergePartProps };
 export type { RenderProp };

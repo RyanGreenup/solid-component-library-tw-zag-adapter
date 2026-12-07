@@ -5,7 +5,7 @@
 import type { RenderProp } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import {
   Tooltip,
   TooltipContent,
@@ -131,7 +131,7 @@ const SidebarMenuButton = (props: SidebarMenuButtonProps): JSX.Element => {
     "render",
   );
   const own = (): SidebarMenuButtonPartProps =>
-    mergeProps<ComponentProps<"button">>(
+    mergePartProps<ComponentProps<"button">>(
       { "data-sidebar": "menu-button", "data-slot": "sidebar-menu-button" },
       rest,
       {

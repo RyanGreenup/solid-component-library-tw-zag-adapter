@@ -1,17 +1,17 @@
 /**
- * `mergeProps` is pure, so these need no machine and no DOM.
+ * `mergePartProps` is pure, so these need no machine and no DOM.
  */
 import { describe, expect, it, vi } from "vitest";
 
-import { mergeProps } from "../src/index.js";
+import { mergePartProps } from "../src/index.js";
 
 vi.setConfig({ testTimeout: 5000 });
 
-describe("mergeProps", () => {
+describe("mergePartProps", () => {
   it("takes the last defined value of a plain prop", () => {
     expect.hasAssertions();
 
-    const merged = mergeProps<Record<string, unknown>>(
+    const merged = mergePartProps<Record<string, unknown>>(
       { "data-slot": "trigger", id: "default", title: "kept" },
       { "data-slot": "mine", id: "caller" },
       { id: "machine", title: undefined },
@@ -28,7 +28,7 @@ describe("mergeProps", () => {
     expect.hasAssertions();
 
     const calls: string[] = [];
-    const merged = mergeProps<{ onClick: (event: string) => void }>(
+    const merged = mergePartProps<{ onClick: (event: string) => void }>(
       { onClick: (event: string) => calls.push(`caller ${event}`) },
       undefined,
       { onClick: (event: string) => calls.push(`machine ${event}`) },
@@ -42,7 +42,7 @@ describe("mergeProps", () => {
     expect.hasAssertions();
 
     const calls: string[] = [];
-    const merged = mergeProps<{ ref: (element: string) => void }>(
+    const merged = mergePartProps<{ ref: (element: string) => void }>(
       { ref: (element: string) => calls.push(`caller ${element}`) },
       { ref: (element: string) => calls.push(`presence ${element}`) },
     );
@@ -56,7 +56,7 @@ describe("mergeProps", () => {
 
     const bound = [vi.fn<() => void>(), "data"];
     const handler = vi.fn<() => void>();
-    const merged = mergeProps<Record<string, unknown>>(
+    const merged = mergePartProps<Record<string, unknown>>(
       { onClick: bound },
       { onClick: handler },
     );
@@ -67,7 +67,7 @@ describe("mergeProps", () => {
   it("merges style objects by declaration, the later source winning", () => {
     expect.hasAssertions();
 
-    const merged = mergeProps<Record<string, unknown>>(
+    const merged = mergePartProps<Record<string, unknown>>(
       { style: { height: "120px", position: "static" } },
       { style: { "--thumb": "8px", position: "relative" } },
     );
@@ -82,7 +82,7 @@ describe("mergeProps", () => {
   it("joins style text and a style object as text, in order", () => {
     expect.hasAssertions();
 
-    const merged = mergeProps<Record<string, unknown>>(
+    const merged = mergePartProps<Record<string, unknown>>(
       { style: "height: 120px" },
       { style: { "--thumb": "8px", position: "relative" } },
     );
@@ -100,7 +100,7 @@ describe("mergeProps", () => {
       },
       id: "caller",
     };
-    const merged = mergeProps<{ children?: string; id: string }>(source, {
+    const merged = mergePartProps<{ children?: string; id: string }>(source, {
       children: "machine",
     });
 

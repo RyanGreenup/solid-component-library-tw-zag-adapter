@@ -4,7 +4,7 @@
  */
 import type { ComponentProps, JSX } from "@solidjs/web";
 
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { cn } from "cn";
 import { Show, omit } from "solid-js";
@@ -23,7 +23,7 @@ const ComboboxPositioner = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "combobox-positioner" },
         rest,
         api.getPositionerProps(),
@@ -51,7 +51,7 @@ const ComboboxContentElement = (
   return (
     <Show when={presence.mounted()}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": props.slot },
           rest,
           api.getContentProps(),

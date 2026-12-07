@@ -14,7 +14,10 @@ import type { Accessor } from "solid-js";
 
 import ChevronDownIcon from "@lucide/solid/icons/chevron-down";
 import ChevronUpIcon from "@lucide/solid/icons/chevron-up";
-import { createZag, mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import {
+  createZag,
+  mergePartProps,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import { connect, machine, props as machineKeys } from "@zag-js/accordion";
 import {
   connect as collapsibleConnect,
@@ -160,7 +163,7 @@ const Accordion = (props: AccordionProps): JSX.Element => {
       }}
     >
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "accordion", id: props.id },
           rest,
           api.getRootProps(),
@@ -207,7 +210,7 @@ const AccordionItem = (props: AccordionItemProps): JSX.Element => {
   return (
     <AccordionItemContext value={{ collapsible, item }}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "accordion-item" },
           rest,
           api.getItemProps(item()),
@@ -238,7 +241,7 @@ const AccordionTrigger = (props: ComponentProps<"button">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <button
-      {...mergeProps<ComponentProps<"button">>(
+      {...mergePartProps<ComponentProps<"button">>(
         {
           "data-slot": "accordion-trigger",
           onKeyDown: (
@@ -310,7 +313,7 @@ const AccordionContent = (props: ComponentProps<"div">): JSX.Element => {
   return (
     <Show when={mounted()}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "accordion-content" },
           rest,
           accordionPanelProps(context.api, item()),

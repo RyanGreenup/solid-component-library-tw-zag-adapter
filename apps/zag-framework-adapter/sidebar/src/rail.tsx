@@ -5,7 +5,7 @@
  */
 import type { ComponentProps, JSX } from "@solidjs/web";
 
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { omit, onCleanup } from "solid-js";
 
@@ -123,7 +123,7 @@ const SidebarRail = (props: ComponentProps<"button">): JSX.Element => {
   const handlers = createRailHandlers(useSidebar());
   return (
     <button
-      {...mergeProps<ComponentProps<"button">>(
+      {...mergePartProps<ComponentProps<"button">>(
         {
           "aria-label": "Resize or toggle sidebar",
           "data-sidebar": "rail",

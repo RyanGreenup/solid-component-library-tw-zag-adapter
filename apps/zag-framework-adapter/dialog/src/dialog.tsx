@@ -20,7 +20,7 @@ import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import {
   createPresence,
   createZag,
-  mergeProps,
+  mergePartProps,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { connect, machine } from "@zag-js/dialog";
@@ -34,7 +34,7 @@ import {
   dialogOverlayVariants,
 } from "./dialog-variants.js";
 
-// Each part puts its props on its element with `mergeProps`: the part's
+// Each part puts its props on its element with `mergePartProps`: the part's
 // defaults, then the caller's props, then the machine's. See that function for
 // the rule, and for why children are rendered apart from the spread.
 
@@ -125,7 +125,7 @@ const Dialog = (props: DialogProps): JSX.Element => {
 };
 
 // The props the machine sets on a button part that a caller's value cannot
-// join. `mergeProps` runs both handlers and merges both styles, but any other
+// join. `mergePartProps` runs both handlers and merges both styles, but any other
 // prop takes the machine's value, so a caller's would be dropped without a
 // word. The part's type refuses them instead. Set them on `Dialog`: `ids` for
 // the ids, `dir` for the direction. `tests/owned-props.test.tsx` holds each
@@ -179,7 +179,7 @@ const DialogTrigger = (props: DialogTriggerProps): JSX.Element => {
   const dialog = useDialogContext();
   const rest = omit(props, "render");
   const merged = (): DialogButtonPartProps =>
-    mergeProps<ComponentProps<"button">>(
+    mergePartProps<ComponentProps<"button">>(
       { "data-slot": "dialog-trigger" },
       rest,
       dialog.api.getTriggerProps(),
@@ -207,7 +207,7 @@ const DialogClose = (props: DialogCloseProps): JSX.Element => {
   const dialog = useDialogContext();
   const rest = omit(props, "render");
   const merged = (): DialogButtonPartProps =>
-    mergeProps<ComponentProps<"button">>(
+    mergePartProps<ComponentProps<"button">>(
       { "data-slot": "dialog-close" },
       rest,
       dialog.api.getCloseTriggerProps(),
@@ -235,7 +235,7 @@ const DialogOverlay = (props: ComponentProps<"div">): JSX.Element => {
   return (
     <Show when={dialog.api.modal}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "dialog-overlay" },
           rest,
           dialog.api.getBackdropProps(),
@@ -260,7 +260,7 @@ const DialogPositioner = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "dialog-positioner" },
         rest,
         dialog.api.getPositionerProps(),
@@ -315,7 +315,7 @@ const DialogContent = (props: DialogContentProps): JSX.Element => {
           )}
         >
           <div
-            {...mergeProps<ComponentProps<"div">>(
+            {...mergePartProps<ComponentProps<"div">>(
               { "data-slot": "dialog-content" },
               rest,
               dialog.api.getContentProps(),

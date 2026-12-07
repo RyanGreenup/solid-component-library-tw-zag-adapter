@@ -71,13 +71,13 @@ describe("one seam", () => {
     );
   });
 
-  it("the package exports createZag, createPresence, mergeProps and nothing else at runtime", async () => {
+  it("the package exports createZag, createPresence, mergePartProps and nothing else at runtime", async () => {
     expect.hasAssertions();
 
     const entry: object = await import("../src/index.js");
 
     expect(Object.keys(entry)).toStrictEqual([
-      "mergeProps",
+      "mergePartProps",
       "createPresence",
       "createZag",
     ]);

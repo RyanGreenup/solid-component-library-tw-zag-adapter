@@ -14,7 +14,7 @@ import {
   DialogTitle,
   useDialogContext,
 } from "@ryangreenup/zag-framework-adapter-dialog";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { cn } from "cn";
 import { Show, omit } from "solid-js";
@@ -64,7 +64,7 @@ const SheetContent = (props: SheetContentProps): JSX.Element => {
           class="fixed inset-0 z-50 h-svh w-screen overflow-hidden"
         >
           <div
-            {...mergeProps<ComponentProps<"div">>(
+            {...mergePartProps<ComponentProps<"div">>(
               { "data-slot": "sheet-content" },
               rest,
               dialog.api.getContentProps(),

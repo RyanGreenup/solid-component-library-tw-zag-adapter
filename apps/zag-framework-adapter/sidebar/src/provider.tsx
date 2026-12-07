@@ -5,7 +5,7 @@
 import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Accessor } from "solid-js";
 
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { createEffect, createSignal, omit } from "solid-js";
 
@@ -167,7 +167,7 @@ const SidebarProvider = (props: SidebarProviderProps): JSX.Element => {
   return (
     <SidebarContext value={state}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           {
             "data-slot": "sidebar-wrapper",
             ref: (element: HTMLDivElement) => {

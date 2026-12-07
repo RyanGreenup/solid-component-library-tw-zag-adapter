@@ -9,7 +9,7 @@ import type { Accessor } from "solid-js";
 import SearchIcon from "@lucide/solid/icons/search";
 import { createVirtualizer } from "@ryangreenup/tanstack-solid/virtual";
 import { InputGroupAddon } from "@ryangreenup/zag-framework-adapter-input-group";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { For, Show, createEffect, createSignal, untrack } from "solid-js";
 
 import { ComboboxItem, ComboboxItemText } from "./combobox-items.jsx";
@@ -198,7 +198,7 @@ const SearchableListList = (props: { children: JSX.Element }): JSX.Element => {
   const { api } = useComboboxRoot();
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "searchable-list-list" },
         api.getListProps(),
       )}

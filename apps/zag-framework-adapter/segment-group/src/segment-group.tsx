@@ -11,7 +11,10 @@ import type { ComponentProps, JSX } from "@solidjs/web";
 import type { Api, ItemProps, Props } from "@zag-js/radio-group";
 import type { Accessor } from "solid-js";
 
-import { createZag, mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import {
+  createZag,
+  mergePartProps,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import { connect, machine, props as machineKeys } from "@zag-js/radio-group";
 import { cn } from "cn";
 import { createContext, omit, useContext } from "solid-js";
@@ -70,7 +73,7 @@ const SegmentGroupIndicator = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "segment-group-indicator" },
         rest,
         api.getIndicatorProps(),
@@ -111,7 +114,7 @@ const SegmentGroup = (props: SegmentGroupProps): JSX.Element => {
   return (
     <SegmentGroupContext value={api}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "segment-group", id: props.id },
           rest,
           api.getRootProps(),
@@ -159,7 +162,7 @@ const SegmentGroupItem = (props: SegmentGroupItemProps): JSX.Element => {
   return (
     <SegmentGroupItemContext value={item}>
       <label
-        {...mergeProps<ComponentProps<"label">>(
+        {...mergePartProps<ComponentProps<"label">>(
           { "data-slot": "segment-group-item" },
           rest,
           api.getItemProps(item()),
@@ -173,7 +176,7 @@ const SegmentGroupItem = (props: SegmentGroupItemProps): JSX.Element => {
         {props.children}
         <div {...api.getItemControlProps(item())} />
         <input
-          {...mergeProps<ComponentProps<"input">>(
+          {...mergePartProps<ComponentProps<"input">>(
             api.getItemHiddenInputProps(item()),
             // An item named by `aria-label` has no text part for the radio
             // to point at.
@@ -198,7 +201,7 @@ const SegmentGroupItemText = (props: ComponentProps<"span">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <span
-      {...mergeProps<ComponentProps<"span">>(
+      {...mergePartProps<ComponentProps<"span">>(
         { "data-slot": "segment-group-item-text" },
         rest,
         api.getItemTextProps(item()),

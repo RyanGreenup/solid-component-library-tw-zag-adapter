@@ -1,6 +1,6 @@
 /**
  * The props a button part refuses are the ones the machine sets on it and
- * `mergeProps` cannot share: everything but handlers and `data-*`. The lists
+ * `mergePartProps` cannot share: everything but handlers and `data-*`. The lists
  * are written by hand in `dialog.tsx`, so this holds them to what Zag returns.
  * A Zag upgrade that adds or drops one fails here.
  */

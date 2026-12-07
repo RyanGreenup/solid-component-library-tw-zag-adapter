@@ -18,7 +18,7 @@ import { Button } from "@ryangreenup/zag-framework-adapter-button";
 import {
   createPresence,
   createZag,
-  mergeProps,
+  mergePartProps,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import { ScrollArea } from "@ryangreenup/zag-framework-adapter-scroll-area";
 import { Portal } from "@solidjs/web";
@@ -98,7 +98,7 @@ const ButtonPart = (
 ): JSX.Element => {
   const rest = omit(props, "render", "machineProps", "slot");
   const merged = (): PopoverButtonPartProps =>
-    mergeProps<ComponentProps<"button">>(
+    mergePartProps<ComponentProps<"button">>(
       { "data-slot": props.slot },
       rest,
       props.machineProps(),
@@ -168,7 +168,7 @@ const PopoverArrow = (): JSX.Element => {
   return (
     <div
       data-slot="popover-arrow"
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         {
           style: {
             "--arrow-background": "var(--popover)",
@@ -209,7 +209,7 @@ const PopoverContent = (props: PopoverContentProps): JSX.Element => {
           class="isolate z-50"
         >
           <div
-            {...mergeProps<ComponentProps<"div">>(
+            {...mergePartProps<ComponentProps<"div">>(
               { "data-slot": "popover-content" },
               rest,
               popover.api.getContentProps(),
@@ -259,7 +259,7 @@ const PopoverTitle = (props: ComponentProps<"h2">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <h2
-      {...mergeProps<ComponentProps<"h2">>(
+      {...mergePartProps<ComponentProps<"h2">>(
         { "data-slot": "popover-title" },
         rest,
         popover.api.getTitleProps(),
@@ -282,7 +282,7 @@ const PopoverDescription = (props: ComponentProps<"p">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <p
-      {...mergeProps<ComponentProps<"p">>(
+      {...mergePartProps<ComponentProps<"p">>(
         { "data-slot": "popover-description" },
         rest,
         popover.api.getDescriptionProps(),

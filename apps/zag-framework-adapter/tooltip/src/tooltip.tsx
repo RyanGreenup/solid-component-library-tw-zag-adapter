@@ -14,7 +14,7 @@ import type { Api, Props } from "@zag-js/tooltip";
 import {
   createPresence,
   createZag,
-  mergeProps,
+  mergePartProps,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import { Portal } from "@solidjs/web";
 import { connect, machine } from "@zag-js/tooltip";
@@ -97,7 +97,7 @@ const TooltipTrigger = (props: TooltipTriggerProps): JSX.Element => {
   const tooltip = useTooltipContext();
   const rest = omit(props, "render");
   const merged = (): TooltipTriggerPartProps =>
-    mergeProps<ComponentProps<"button">>(
+    mergePartProps<ComponentProps<"button">>(
       { "data-slot": "tooltip-trigger" },
       rest,
       tooltip.api.getTriggerProps(),
@@ -135,7 +135,7 @@ const TooltipContent = (props: ComponentProps<"div">): JSX.Element => {
           class="isolate z-50"
         >
           <div
-            {...mergeProps<ComponentProps<"div">>(
+            {...mergePartProps<ComponentProps<"div">>(
               { "data-slot": "tooltip-content" },
               rest,
               tooltip.api.getContentProps(),
@@ -151,7 +151,7 @@ const TooltipContent = (props: ComponentProps<"div">): JSX.Element => {
             {props.children}
             <div
               data-slot="tooltip-arrow"
-              {...mergeProps<ComponentProps<"div">>(
+              {...mergePartProps<ComponentProps<"div">>(
                 {
                   style: {
                     "--arrow-background": "var(--foreground)",

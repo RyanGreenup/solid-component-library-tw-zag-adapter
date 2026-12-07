@@ -6,7 +6,7 @@
 import type { ComponentProps, JSX } from "@solidjs/web";
 
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { ScrollArea } from "@ryangreenup/zag-framework-adapter-scroll-area";
 import { cn } from "cn";
 import { Show, children, omit } from "solid-js";
@@ -24,7 +24,7 @@ const DialogTitle = (props: ComponentProps<"h2">): JSX.Element => {
   const rest = omit(props, "class");
   return (
     <h2
-      {...mergeProps<ComponentProps<"h2">>(
+      {...mergePartProps<ComponentProps<"h2">>(
         { "data-slot": "dialog-title" },
         rest,
         dialog.api.getTitleProps(),
@@ -48,7 +48,7 @@ const DialogDescription = (props: ComponentProps<"p">): JSX.Element => {
   const rest = omit(props, "class");
   return (
     <p
-      {...mergeProps<ComponentProps<"p">>(
+      {...mergePartProps<ComponentProps<"p">>(
         { "data-slot": "dialog-description" },
         rest,
         dialog.api.getDescriptionProps(),

@@ -6,7 +6,7 @@
  */
 import type { ComponentProps, JSX } from "@solidjs/web";
 
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { createContext, createSignal, omit, useContext } from "solid-js";
 
@@ -173,7 +173,7 @@ const CheckboxGroupRoot = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "checkbox-group", role: "group" },
         rest,
       )}

@@ -5,7 +5,7 @@
 import type { RenderProp } from "@ryangreenup/zag-framework-adapter-lib";
 import type { ComponentProps, JSX } from "@solidjs/web";
 
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { Show, omit, onSettled } from "solid-js";
 
@@ -37,7 +37,7 @@ const ButtonPart = (
 ): JSX.Element => {
   const rest = omit(props, "render", "machineProps", "defaults");
   const merged = (): MenuButtonPartProps =>
-    mergeProps<ComponentProps<"button">>(
+    mergePartProps<ComponentProps<"button">>(
       props.defaults,
       rest,
       props.machineProps(),

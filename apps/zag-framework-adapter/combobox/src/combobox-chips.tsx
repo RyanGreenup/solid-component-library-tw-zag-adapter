@@ -6,7 +6,7 @@ import type { ComponentProps, JSX } from "@solidjs/web";
 
 import XIcon from "@lucide/solid/icons/x";
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { Show, children, omit } from "solid-js";
 
@@ -24,7 +24,7 @@ const ComboboxChips = (props: ComponentProps<"div">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "combobox-chips" },
         rest,
         api.getControlProps(),

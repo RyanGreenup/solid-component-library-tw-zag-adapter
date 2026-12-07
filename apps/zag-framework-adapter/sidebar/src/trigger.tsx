@@ -2,7 +2,7 @@ import type { ButtonProps } from "@ryangreenup/zag-framework-adapter-button";
 import type { JSX } from "@solidjs/web";
 
 import { Button } from "@ryangreenup/zag-framework-adapter-button";
-import { mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import { mergePartProps } from "@ryangreenup/zag-framework-adapter-lib";
 import { cn } from "cn";
 import { omit } from "solid-js";
 
@@ -20,7 +20,7 @@ const SidebarTrigger = (props: ButtonProps): JSX.Element => {
   const sidebar = useSidebar();
   return (
     <Button
-      {...mergeProps<ButtonProps>(
+      {...mergePartProps<ButtonProps>(
         {
           clickEffect: false,
           "data-sidebar": "trigger",

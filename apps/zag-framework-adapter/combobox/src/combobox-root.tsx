@@ -18,7 +18,7 @@ import type { Accessor } from "solid-js";
 import {
   createPresence,
   createZag,
-  mergeProps,
+  mergePartProps,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import {
   collection,
@@ -177,7 +177,7 @@ const ComboboxRootProvider = (
   return (
     <RootContext value={root}>
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "combobox" },
           rest,
           root.api.getRootProps(),

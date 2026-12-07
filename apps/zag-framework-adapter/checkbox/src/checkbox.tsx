@@ -16,7 +16,10 @@ import type { Accessor } from "solid-js";
 
 import CheckIcon from "@lucide/solid/icons/check";
 import MinusIcon from "@lucide/solid/icons/minus";
-import { createZag, mergeProps } from "@ryangreenup/zag-framework-adapter-lib";
+import {
+  createZag,
+  mergePartProps,
+} from "@ryangreenup/zag-framework-adapter-lib";
 import { connect, machine, props as machineKeys } from "@zag-js/checkbox";
 import { cn } from "cn";
 import { createContext, omit, useContext } from "solid-js";
@@ -130,7 +133,7 @@ const CheckboxIndicator = (
   const rest = omit(props, "class", "children", "indeterminate");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "checkbox-indicator" },
         rest,
         api.getIndicatorProps(),
@@ -174,7 +177,7 @@ const CheckboxFrame = (
   return (
     <>
       <label
-        {...mergeProps<ComponentProps<"label">>(
+        {...mergePartProps<ComponentProps<"label">>(
           { "data-slot": "checkbox" },
           rest,
           api.getRootProps(),
@@ -185,7 +188,7 @@ const CheckboxFrame = (
         data-checked={api.checked ? "" : undefined}
       >
         <div
-          {...mergeProps<ComponentProps<"div">>(
+          {...mergePartProps<ComponentProps<"div">>(
             { "data-slot": "checkbox-control" },
             api.getControlProps(),
           )}
@@ -226,7 +229,7 @@ const CheckboxLabel = (props: ComponentProps<"label">): JSX.Element => {
   };
   return (
     <label
-      {...mergeProps<ComponentProps<"label">>(
+      {...mergePartProps<ComponentProps<"label">>(
         { "data-slot": "checkbox-label" },
         rest,
         api.getLabelProps(),

@@ -20,7 +20,7 @@ import XIcon from "@lucide/solid/icons/x";
 import {
   createPresence,
   createZag,
-  mergeProps,
+  mergePartProps,
 } from "@ryangreenup/zag-framework-adapter-lib";
 import { collection, connect, machine } from "@zag-js/select";
 import { cn } from "cn";
@@ -128,7 +128,7 @@ const Select = <T extends CollectionItem = CollectionItem>(
       value={{ api, collection: () => props.collection, presence }}
     >
       <div
-        {...mergeProps<ComponentProps<"div">>(
+        {...mergePartProps<ComponentProps<"div">>(
           { "data-slot": "select" },
           api.getRootProps(),
         )}
@@ -168,7 +168,7 @@ const SelectLabel = (props: ComponentProps<"label">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <label
-      {...mergeProps<ComponentProps<"label">>(
+      {...mergePartProps<ComponentProps<"label">>(
         { "data-slot": "select-label" },
         rest,
         api.getLabelProps(),
@@ -195,7 +195,7 @@ const SelectClearTrigger = (props: ComponentProps<"button">): JSX.Element => {
   const rest = omit(props, "class", "children");
   return (
     <button
-      {...mergeProps<ComponentProps<"button">>(
+      {...mergePartProps<ComponentProps<"button">>(
         { "data-slot": "select-clear-trigger" },
         rest,
         api.getClearTriggerProps(),
@@ -238,7 +238,7 @@ const SelectTrigger = (props: SelectTriggerProps): JSX.Element => {
   const size = (): "default" | "sm" => (props.size === "sm" ? "sm" : "default");
   return (
     <div
-      {...mergeProps<ComponentProps<"div">>(
+      {...mergePartProps<ComponentProps<"div">>(
         { "data-slot": "select-control" },
         api.getControlProps(),
       )}
@@ -248,7 +248,7 @@ const SelectTrigger = (props: SelectTriggerProps): JSX.Element => {
       )}
     >
       <button
-        {...mergeProps<ComponentProps<"button">>(
+        {...mergePartProps<ComponentProps<"button">>(
           { "data-slot": "select-trigger" },
           rest,
           api.getTriggerProps(),
@@ -272,7 +272,7 @@ const SelectTrigger = (props: SelectTriggerProps): JSX.Element => {
         {props.children}
         <div class="ms-auto flex items-center gap-1 rtl:me-auto">
           <span
-            {...mergeProps<ComponentProps<"span">>(
+            {...mergePartProps<ComponentProps<"span">>(
               { "data-slot": "select-indicator" },
               api.getIndicatorProps(),
             )}
@@ -315,7 +315,7 @@ const SelectValue = (props: SelectValueProps): JSX.Element => {
     (api.valueAsString === "" ? props.placeholder : api.valueAsString);
   return (
     <span
-      {...mergeProps<ComponentProps<"span">>(
+      {...mergePartProps<ComponentProps<"span">>(
         { "data-slot": "select-value" },
         rest,
         api.getValueTextProps(),

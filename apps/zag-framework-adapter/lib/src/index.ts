@@ -15,10 +15,10 @@
  * `createPresence` is the one helper built on `createZag` that every overlay
  * needs: it keeps content mounted while it animates out.
  *
- * `mergeProps` is how a part puts its own props, the caller's and the
+ * `mergePartProps` is how a part puts its own props, the caller's and the
  * machine's on one element. A spread alone lets the last one replace the rest.
  */
-export { mergeProps } from "./merge-props.js";
+export { mergePartProps } from "./merge-props.js";
 export type { RenderProp } from "./merge-props.js";
 export { createPresence } from "./presence.js";
 export type { Presence, PresenceOptions, PresenceProps } from "./presence.js";
